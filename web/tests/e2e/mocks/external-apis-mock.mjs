@@ -28,11 +28,45 @@ const readBody = (req) =>
     req.on('error', reject);
   });
 
+// Synthetic Dependency-Track contract. Controls exist only in this local test mock.
+let dt = { mode: 'full', token: 'initial' };
+const dtUUID = '11111111-1111-4111-8111-111111111111';
+const dtOtherUUID = '22222222-2222-4222-8222-222222222222';
+const dtProject = (uuid = dtUUID) => ({ uuid, name: `DT E2E ${dt.token}`, version: uuid === dtOtherUUID ? 'other' : dt.mode === 'changed' ? '2.0' : '1.0' });
+
 createServer(async (req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
 
   // Readiness check for Playwright's webServer.
   if (req.method === 'GET' && path === '/') return send(res, 200, { ok: true });
+
+  if (req.method === 'POST' && path === '/__dt-test/config') {
+    dt = { ...dt, ...JSON.parse(await readBody(req)) };
+    return send(res, 200, { ok: true });
+  }
+  if (path.startsWith('/api/v1/project') || path.startsWith('/api/v1/bom/cyclonedx/project/')) {
+    if (req.headers['x-api-key'] !== 'e2e-dt-key') return send(res, 401, { error: 'Unauthorized' });
+    if (dt.mode === 'fail') return send(res, 401, { error: 'upstream body must never reach Shelfmark' });
+    if (path === '/api/v1/project') {
+      const all = [dtProject(), dtProject(dtOtherUUID)];
+      const query = new URL(req.url, 'http://localhost').searchParams;
+      const page = Number(query.get('pageNumber') ?? 1), size = Number(query.get('pageSize') ?? 25);
+      res.setHeader('X-Total-Count', '2');
+      return send(res, 200, all.slice((page - 1) * size, page * size));
+    }
+    if (path === `/api/v1/project/${dtUUID}`) return send(res, 200, dtProject());
+    if (path === `/api/v1/project/${dtOtherUUID}`) return send(res, 200, dtProject(dtOtherUUID));
+    if (path === `/api/v1/bom/cyclonedx/project/${dtUUID}`) {
+      const names = dt.mode === 'empty' ? [] : dt.mode === 'changed' ? ['json-a', 'http-new'] : ['json-a', 'http-old'];
+      return send(res, 200, {
+        bomFormat: 'CycloneDX', specVersion: '1.5', version: 1,
+        metadata: { component: { type: 'application', name: dtProject().name, 'bom-ref': 'root' } },
+        components: names.map((name) => ({ type: 'library', name, 'bom-ref': name, purl: `pkg:maven/com.e2e-dt-${dt.token}/${name}@1` })),
+        // Deliberately no graph: role must remain unknown, never assumed direct.
+      });
+    }
+    return send(res, 404, { error: 'No synthetic project' });
+  }
 
   // deps.dev: /v3/systems/maven/packages/<group>:<artifact>/versions/<version>
   const depsDev = path.match(/^\/v3\/systems\/maven\/packages\/(com\.e2e-[\w-]+):([\w-]+)\/versions\//);

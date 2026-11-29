@@ -18,10 +18,23 @@ var ErrProjectNotFound = errors.New("catalog: project not found")
 // Project is a full projects row: a named, free-text-identified grouping of
 // libraries uploaded together via a project SBOM.
 type Project struct {
-	ID        string    `json:"id"`
-	Name      string    `json:"name"`
-	CreatedBy string    `json:"created_by"`
-	CreatedAt time.Time `json:"created_at"`
+	ID        string                 `json:"id"`
+	Name      string                 `json:"name"`
+	CreatedBy string                 `json:"created_by"`
+	CreatedAt time.Time              `json:"created_at"`
+	Origin    string                 `json:"origin"`
+	Source    *ProjectSourceMetadata `json:"source,omitempty"`
+}
+
+type ProjectSourceMetadata struct {
+	UUID        string     `json:"uuid"`
+	Version     string     `json:"version"`
+	Enabled     bool       `json:"enabled"`
+	LastSuccess *time.Time `json:"last_success_at,omitempty"`
+	Status      string     `json:"status"`
+	Skipped     int        `json:"skipped_count"`
+	Unknown     int        `json:"unknown_count"`
+	URL         string     `json:"url,omitempty"`
 }
 
 // ProjectLibraryEntry is one row to insert into project_libraries, as built
@@ -45,6 +58,8 @@ type ProjectReportRow struct {
 	GithubRepo      *string `json:"github_repo"`
 	Status          string  `json:"status"`
 	IsDirect        bool    `json:"is_direct"`
+	DependencyRole  string  `json:"dependency_role"`
+	RoleSource      string  `json:"role_source"`
 	CategoryID      *string `json:"category_id"`
 	CategoryName    *string `json:"category_name"`
 	Strategic       bool    `json:"strategic"`
@@ -59,7 +74,7 @@ func (s *Store) FindOrCreateProject(ctx context.Context, name, createdBy string)
 	row := s.pool.QueryRow(ctx,
 		`INSERT INTO projects (name, created_by)
 		 VALUES ($1, $2)
-		 ON CONFLICT (lower(name)) DO UPDATE SET updated_at = now()
+		 ON CONFLICT (lower(name)) WHERE origin = 'manual' DO UPDATE SET updated_at = now()
 		 RETURNING id, name, created_by, created_at`,
 		name, createdBy,
 	)
@@ -75,7 +90,7 @@ func (s *Store) FindOrCreateProject(ctx context.Context, name, createdBy string)
 // DeleteProject removes a project and relies on the project_libraries foreign
 // key cascade to remove its library membership.
 func (s *Store) DeleteProject(ctx context.Context, projectID string) error {
-	result, err := s.pool.Exec(ctx, `DELETE FROM projects WHERE id = $1`, projectID)
+	result, err := s.pool.Exec(ctx, `DELETE FROM projects WHERE id = $1 AND origin = 'manual'`, projectID)
 	if err != nil {
 		var pgErr *pgconn.PgError
 		if errors.As(err, &pgErr) && pgErr.Code == pgerrcode.InvalidTextRepresentation {
@@ -84,6 +99,13 @@ func (s *Store) DeleteProject(ctx context.Context, projectID string) error {
 		return fmt.Errorf("catalog: failed to delete project: %w", err)
 	}
 	if result.RowsAffected() == 0 {
+		var exists bool
+		if err := s.pool.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM projects WHERE id=$1)`, projectID).Scan(&exists); err != nil {
+			return err
+		}
+		if exists {
+			return ErrManagedProject
+		}
 		return ErrProjectNotFound
 	}
 	return nil
@@ -134,6 +156,14 @@ func (s *Store) ReplaceProjectLibraries(ctx context.Context, projectID string, e
 		return fmt.Errorf("catalog: failed to begin project library replace: %w", err)
 	}
 	defer tx.Rollback(ctx)
+
+	var origin string
+	if err := tx.QueryRow(ctx, `SELECT origin FROM projects WHERE id=$1 FOR UPDATE`, projectID).Scan(&origin); err != nil {
+		return err
+	}
+	if origin != "manual" {
+		return ErrManagedProject
+	}
 
 	if _, err := tx.Exec(ctx, `DELETE FROM project_libraries WHERE project_id = $1`, projectID); err != nil {
 		return fmt.Errorf("catalog: failed to clear project libraries: %w", err)
@@ -187,7 +217,11 @@ func (s *Store) projectExists(ctx context.Context, projectID string) (bool, erro
 // frontend's project picker.
 func (s *Store) ListProjects(ctx context.Context) ([]Project, error) {
 	rows, err := s.pool.Query(ctx,
-		`SELECT id, name, created_by, created_at FROM projects ORDER BY updated_at DESC`,
+		`SELECT p.id,p.name,p.created_by,p.created_at,p.origin,COALESCE(ps.external_uuid::text,''),COALESCE(ps.source_version,''),
+ COALESCE(ps.enabled,false),ps.last_success_at,COALESCE(r.status,'not_synced'),COALESCE(ps.skipped_count,0),COALESCE(ps.unknown_count,0)
+ FROM projects p LEFT JOIN project_sources ps ON ps.project_id=p.id
+ LEFT JOIN LATERAL(SELECT status FROM project_sync_runs WHERE project_source_id=ps.id ORDER BY created_at DESC,id DESC LIMIT 1)r ON true
+ ORDER BY p.updated_at DESC`,
 	)
 	if err != nil {
 		return nil, fmt.Errorf("catalog: failed to list projects: %w", err)
@@ -197,8 +231,12 @@ func (s *Store) ListProjects(ctx context.Context) ([]Project, error) {
 	projects := []Project{}
 	for rows.Next() {
 		var p Project
-		if err := rows.Scan(&p.ID, &p.Name, &p.CreatedBy, &p.CreatedAt); err != nil {
+		var source ProjectSourceMetadata
+		if err := rows.Scan(&p.ID, &p.Name, &p.CreatedBy, &p.CreatedAt, &p.Origin, &source.UUID, &source.Version, &source.Enabled, &source.LastSuccess, &source.Status, &source.Skipped, &source.Unknown); err != nil {
 			return nil, fmt.Errorf("catalog: failed to scan project: %w", err)
+		}
+		if source.UUID != "" {
+			p.Source = &source
 		}
 		projects = append(projects, p)
 	}
@@ -221,7 +259,8 @@ func (s *Store) ProjectReport(ctx context.Context, projectID string) ([]ProjectR
 	}
 
 	rows, err := s.pool.Query(ctx,
-		`SELECT pl.library_id, l.purl, l.name, l.ecosystem, l.github_repo, l.status, pl.is_direct,
+		`SELECT pl.library_id, l.purl, l.name, l.ecosystem, l.github_repo, l.status, COALESCE(pl.is_direct,false),
+            CASE WHEN pl.is_direct IS NULL THEN 'unknown' WHEN pl.is_direct THEN 'direct' ELSE 'transitive' END, pl.role_source,
 		        c.id, c.name
 		 FROM project_libraries pl
 		 JOIN libraries l ON l.id = pl.library_id
@@ -240,14 +279,14 @@ func (s *Store) ProjectReport(ctx context.Context, projectID string) ([]ProjectR
 	for rows.Next() {
 		var row ProjectReportRow
 		if err := rows.Scan(
-			&row.LibraryID, &row.Purl, &row.Name, &row.Ecosystem, &row.GithubRepo, &row.Status, &row.IsDirect,
+			&row.LibraryID, &row.Purl, &row.Name, &row.Ecosystem, &row.GithubRepo, &row.Status, &row.IsDirect, &row.DependencyRole, &row.RoleSource,
 			&row.CategoryID, &row.CategoryName,
 		); err != nil {
 			return nil, fmt.Errorf("catalog: failed to scan project report row: %w", err)
 		}
 		if row.CategoryID != nil {
 			row.Strategic = marks.isStrategic(row.LibraryID, *row.CategoryID)
-			row.RetireCandidate = marks.isRetireCandidate(row.LibraryID, *row.CategoryID, row.IsDirect)
+			row.RetireCandidate = marks.isRetireCandidate(row.LibraryID, *row.CategoryID, row.IsDirect && row.RoleSource == "graph")
 		}
 		report = append(report, row)
 	}

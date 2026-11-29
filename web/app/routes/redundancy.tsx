@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import type { BatchProgress } from "../lib/catalog";
@@ -25,6 +26,7 @@ import { Badge } from "../components/badge";
 import { LibraryStatusBadge } from "../components/library-status-badge";
 
 function RedundancyContent() {
+  const [searchParams] = useSearchParams();
   const { me } = useAuth();
   const isArchitect = me?.role === "architect";
 
@@ -41,7 +43,7 @@ function RedundancyContent() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [projectsError, setProjectsError] = useState<string | null>(null);
 
-  const [selectedProjectId, setSelectedProjectId] = useState("");
+  const [selectedProjectId, setSelectedProjectId] = useState(searchParams.get("project") ?? "");
   const [report, setReport] = useState<ProjectReportLibrary[]>([]);
   const [reportError, setReportError] = useState<string | null>(null);
   const [reportLoading, setReportLoading] = useState(false);
@@ -94,6 +96,8 @@ function RedundancyContent() {
 
   useEffect(() => {
     refreshProjects();
+    const requested = searchParams.get("project");
+    if (requested) refreshReport(requested);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -288,7 +292,7 @@ function RedundancyContent() {
             <option value="">Select a project…</option>
             {projects.map((project) => (
               <option key={project.id} value={project.id}>
-                {project.name}
+                {project.name}{project.source ? ` · ${project.source.version || "No version"} (DT)` : ""}
               </option>
             ))}
           </select>
@@ -296,7 +300,7 @@ function RedundancyContent() {
 
         {projectsError && <p className="mt-2 text-destructive text-sm">{projectsError}</p>}
         {reportError && <p className="mt-2 text-destructive text-sm">{reportError}</p>}
-        {isArchitect && selectedProjectId && (
+        {isArchitect && selectedProjectId && projects.find((p) => p.id === selectedProjectId)?.origin !== "dependency_track" && (
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <Button
               type="button"
@@ -325,6 +329,16 @@ function RedundancyContent() {
             )}
           </div>
         )}
+        {(() => {
+          const source = projects.find((p) => p.id === selectedProjectId)?.source;
+          return source ? <div className="mt-3 space-y-1 text-sm">
+            <p>Source: Dependency-Track · {source.version || "No version"} · {source.status} · {source.enabled ? "Synchronization enabled" : "Synchronization stopped"}</p>
+            <p>Last successful import: {source.last_success_at ? new Date(source.last_success_at).toLocaleString() : "Never"}. {source.skipped_count} components skipped; {source.unknown_count} dependency roles unknown.</p>
+            {["failed", "interrupted"].includes(source.status) && <p className="text-destructive">The latest synchronization failed or stopped. This report shows the last successful inventory.</p>}
+            {source.url && <a className="text-accent underline" href={source.url} target="_blank" rel="noreferrer">Open source project</a>}
+          </div> : null;
+        })()}
+        {report.some((library) => library.role_source === "legacy") && <p className="mt-3 text-sm text-ink-faint">Dependency roles in this report come from a legacy import and may have been assumed. Import the SBOM again to verify the graph.</p>}
         {deleteError && <p className="mt-2 text-destructive text-sm">{deleteError}</p>}
 
         {selectedProjectId && (
@@ -349,7 +363,7 @@ function RedundancyContent() {
                   return (
                     <tr key={library.id} className="border-b border-rule/50">
                       <td className="py-2 pr-4 font-mono">{library.purl}</td>
-                      <td className="py-2 pr-4">{library.is_direct ? "Yes" : "No"}</td>
+                      <td className="py-2 pr-4">{library.is_direct == null ? "Unknown" : library.is_direct ? "Yes" : "No"}</td>
                       <td className="py-2 pr-4">{library.github_repo ?? "—"}</td>
                       <td className="py-2 pr-4">
                         {categories.length === 0 ? (

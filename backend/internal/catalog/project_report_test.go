@@ -107,7 +107,7 @@ func getProjectReport(t *testing.T, store *Store, projectID string) map[string]r
 		for _, c := range l.Categories {
 			cats[c.CategoryName] = reportCategoryFlags{Strategic: c.Strategic, RetireCandidate: c.RetireCandidate}
 		}
-		byPurl[l.Purl] = reportLibrarySummary{IsDirect: l.IsDirect, Categories: cats}
+		byPurl[l.Purl] = reportLibrarySummary{IsDirect: l.IsDirect != nil && *l.IsDirect, Categories: cats}
 	}
 	return byPurl
 }

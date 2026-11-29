@@ -156,3 +156,21 @@ Last drill: 2026-10-27, full backup `20261027-124033F` restored into `shelfmark-
 - App and DB must both stay in `fra`: cross-region private traffic is billed.
 - Fly health checks don't follow redirects; `/healthz` must keep answering 200 directly.
 - `fly mcp server` is experimental; use plain `flyctl` commands in scripts.
+
+## Dependency-Track: manual synchronization
+
+The optional integration requires `CLASSIFICATION_MODE=organization` and the three settings `DEPENDENCY_TRACK_API_URL`, `DEPENDENCY_TRACK_API_KEY`, `DEPENDENCY_TRACK_INSTANCE_ID`. Incomplete configuration fails startup with a safe configuration error; remote DT availability is never checked during boot. Leave all three empty to keep the integration disabled. Set `DEPENDENCY_TRACK_UI_URL` only for browser links. URLs must use HTTPS; `DEPENDENCY_TRACK_ALLOW_HTTP=true` is an explicit local/internal exception, with no TLS verification bypass.
+
+Use a read-only API key whose visibility is limited to the intended projects. Store/rotate the key only in backend deployment secrets. Rotation takes effect after restart; never paste keys into logs, URLs, or frontend settings. For a private CA, provide a trusted system CA bundle rather than disabling verification. Keep the stable instance ID when the same DT installation changes address; use a new ID for another installation/organization.
+
+Admin can check read access under Dependency-Track. Architect selects each source UUID, then synchronizes it. Same-name projects and different versions remain separate. Managed project reports can be retained by stopping synchronization; manual deletion/replacement of their memberships is rejected. Manual uploads remain separate projects and do not attach to DT projects by name.
+
+The API worker claims durable Postgres jobs without holding a transaction during network requests. A run has a two-minute execution budget and a three-minute lease. An expired lease is marked interrupted and requeued on restart/poll; an old token cannot finalize over a newer run. Stopping a project invalidates queued/running work. Failure retains the previous inventory and last-success time. Empty exports require an explicit, project-bound digest confirmation and a matching re-fetch; a nonempty export containing only unsupported components cannot clear the report.
+
+Only Maven components are imported. Missing/incomplete graphs produce unknown roles, excluded from confirmed direct-library counts and automatic retirement candidates. Existing role data is labelled legacy; re-upload/re-sync to verify it. Library classification is resolved locally and does not determine whether inventory synchronization succeeded.
+
+Initial limits: 10 MiB exports, 50,000 components, 20 s per HTTP request, up to 3 bounded retries for transient errors; 401/403/404 are not retried. Safe error codes replace upstream bodies/URLs. API history returns the latest 50 runs. Automatic scheduling and history retention are a separate phase: leave `DEPENDENCY_TRACK_SYNC_INTERVAL` empty (nonempty values are currently rejected).
+
+Migration 0009 replaces the global name index with uniqueness for manual projects and introduces nullable dependency roles. Downgrade loses sync history/provenance and maps unknown to false. It refuses duplicate project names, requiring an operator decision rather than removing data automatically. Test the migration on an isolated copy before production. This code has been designed/tested against a synthetic contract; verify the organization's own OpenAPI and representative BOM exports before declaring compatibility or starting a pilot.
+
+Local E2E: `cd web && CI=1 E2E_PORT=8187 npx playwright test --config playwright.dt.config.ts tests/e2e/dependency-track-sync.spec.ts`. Separately run the legacy upload/report regression with the default config and DT settings absent. Both use the local E2E database and the repo's mock, never an organizational DT.

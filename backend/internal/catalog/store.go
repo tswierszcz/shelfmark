@@ -128,7 +128,7 @@ func (s *Store) ListTaxonomy(ctx context.Context) ([]Category, error) {
 // optional; an empty filter returns every library.
 func (s *Store) ListLibraries(ctx context.Context, filter LibraryFilter) ([]Library, error) {
 	query := `SELECT DISTINCT l.id, l.purl, l.name, l.ecosystem, l.github_repo, l.status, l.upload_batch_id, l.error_detail,
-	          EXISTS (SELECT 1 FROM project_libraries pl WHERE pl.library_id = l.id AND pl.is_direct) AS is_direct
+	          EXISTS (SELECT 1 FROM project_libraries pl WHERE pl.library_id = l.id AND pl.is_direct AND pl.role_source = 'graph') AS is_direct
 	          FROM libraries l`
 	var (
 		conditions []string

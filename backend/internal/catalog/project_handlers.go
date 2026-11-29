@@ -65,69 +65,23 @@ func ProjectUploadHandler(store *Store, queue Enqueuer) http.HandlerFunc {
 		}
 		defer file.Close()
 
-		libs, isDirect, skipped, err := ParseProjectSBOM(file)
+		inventory, err := ParseProjectInventory(file)
 		if err != nil {
-			writeCatalogError(w, r, http.StatusBadRequest, err.Error(), err)
+			writeCatalogError(w, r, http.StatusBadRequest, err.Error(), nil)
 			return
 		}
-
-		batchID, err := newBatchID()
+		result, err := store.ImportManualProject(r.Context(), projectName, session.Email, inventory)
 		if err != nil {
-			writeCatalogError(w, r, http.StatusInternalServerError, "failed to generate batch id", err)
+			writeCatalogError(w, r, http.StatusInternalServerError, "failed to import project", err)
 			return
 		}
-
-		ctx := r.Context()
-		if err := store.CreateLibraries(ctx, batchID, libs); err != nil {
-			writeCatalogError(w, r, http.StatusInternalServerError, "failed to create libraries", err, "batch_id", batchID)
-			return
-		}
-
-		purls := make([]string, len(libs))
-		for i, lib := range libs {
-			purls[i] = lib.Purl
-		}
-		resolved, err := store.LibrariesByPurls(ctx, purls)
-		if err != nil {
-			writeCatalogError(w, r, http.StatusInternalServerError, "failed to resolve libraries", err, "batch_id", batchID)
-			return
-		}
-
-		// Enqueue only the freshly-inserted (still "pending") libraries.
-		// Queue.process unconditionally reruns the full categorization
-		// cascade for anything enqueued, and AttachCategory upserts, so
-		// enqueueing an already-categorized or manually-corrected library
-		// would silently overwrite its library_categories.source.
-		for _, lib := range resolved {
-			if lib.Status == "pending" {
-				queue.Enqueue(lib)
-			}
-		}
-
-		project, err := store.FindOrCreateProject(ctx, projectName, session.Email)
-		if err != nil {
-			writeCatalogError(w, r, http.StatusInternalServerError, "failed to find or create project", err, "batch_id", batchID)
-			return
-		}
-
-		entries := make([]ProjectLibraryEntry, len(resolved))
-		for i, lib := range resolved {
-			entries[i] = ProjectLibraryEntry{LibraryID: lib.ID, IsDirect: isDirect[lib.Purl]}
-		}
-		if err := store.ReplaceProjectLibraries(ctx, project.ID, entries); err != nil {
-			writeCatalogError(w, r, http.StatusInternalServerError, "failed to record project libraries", err, "batch_id", batchID, "project_id", project.ID)
-			return
+		for _, lib := range result.Pending {
+			queue.Enqueue(lib)
 		}
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		json.NewEncoder(w).Encode(projectUploadResponse{
-			ProjectID:   project.ID,
-			ProjectName: project.Name,
-			BatchID:     batchID,
-			Created:     len(resolved),
-			Skipped:     skipped,
-		})
+		json.NewEncoder(w).Encode(result)
 	}
 }
 
@@ -146,8 +100,10 @@ type projectReportCategory struct {
 // library record.
 type projectReportLibrary struct {
 	Library
-	IsDirect   bool                    `json:"is_direct"`
-	Categories []projectReportCategory `json:"categories"`
+	IsDirect       *bool                   `json:"is_direct"`
+	DependencyRole string                  `json:"dependency_role"`
+	RoleSource     string                  `json:"role_source"`
+	Categories     []projectReportCategory `json:"categories"`
 }
 
 // ProjectReportHandler returns a handler for GET
@@ -197,7 +153,8 @@ func ProjectReportHandler(store *Store) http.HandlerFunc {
 						GithubRepo: row.GithubRepo,
 						Status:     row.Status,
 					},
-					IsDirect:   row.IsDirect,
+					IsDirect:       roleDirect(row.DependencyRole),
+					DependencyRole: row.DependencyRole, RoleSource: row.RoleSource,
 					Categories: []projectReportCategory{},
 				}
 				byID[row.LibraryID] = lib
@@ -230,12 +187,20 @@ func ProjectReportHandler(store *Store) http.HandlerFunc {
 
 // ListProjectsHandler returns a handler for GET /api/projects: it lists
 // every uploaded project for the frontend's project picker.
-func ListProjectsHandler(store *Store) http.HandlerFunc {
+func ListProjectsHandler(store *Store, projectURL ...func(string) string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		projects, err := store.ListProjects(r.Context())
 		if err != nil {
 			writeCatalogError(w, r, http.StatusInternalServerError, "failed to list projects", err)
 			return
+		}
+
+		if len(projectURL) > 0 {
+			for i := range projects {
+				if projects[i].Source != nil {
+					projects[i].Source.URL = projectURL[0](projects[i].Source.UUID)
+				}
+			}
 		}
 
 		w.Header().Set("Content-Type", "application/json")
@@ -250,6 +215,10 @@ func DeleteProjectHandler(store *Store) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		projectID := r.PathValue("projectID")
 		if err := store.DeleteProject(r.Context(), projectID); err != nil {
+			if errors.Is(err, ErrManagedProject) {
+				writeCatalogError(w, r, http.StatusConflict, "disable synchronization to retain this managed project", nil)
+				return
+			}
 			if errors.Is(err, ErrProjectNotFound) {
 				writeCatalogError(w, r, http.StatusNotFound, "project not found", nil)
 				return
@@ -259,4 +228,12 @@ func DeleteProjectHandler(store *Store) http.HandlerFunc {
 		}
 		w.WriteHeader(http.StatusNoContent)
 	}
+}
+
+func roleDirect(role string) *bool {
+	if role == "unknown" {
+		return nil
+	}
+	v := role == "direct"
+	return &v
 }

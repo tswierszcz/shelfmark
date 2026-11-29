@@ -38,7 +38,7 @@ Wspólne klasyfikacje publicznych pakietów, odseparowane dane organizacji i rap
 | A | Lokalny model pakietu, rewizje, nadpisania i organization mode | M-1 | in progress |
 | B | Osobny Catalog Server i podpisane snapshoty | A | planned |
 | C | Lokalny import, podgląd i aktywacja katalogu | B | planned |
-| DT 1–3 | Ręczna synchronizacja projektów i raport | A; mocki do czasu potwierdzenia kontraktu DT | planned |
+| DT 1–3 | Ręczna synchronizacja projektów i raport | A; mocki do czasu potwierdzenia kontraktu DT | implemented on mocks |
 | D / DT 4–5 | Pilotaż, synchronizacja okresowa i pomiary | C, DT 1–3, kontrakt organizacji | planned |
 | E | Firmowe OIDC, jeśli wymagane do pilotażu | Uzgodniony IdP | planned |
 

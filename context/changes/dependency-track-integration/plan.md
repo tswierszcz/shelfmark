@@ -6,7 +6,7 @@ Plan uzupełnia [projekt centralnej wiedzy i lokalnych instancji](../federated-c
 
 ## Cel i wynik dla użytkownika
 
-Architekt wybiera projekty z Dependency-Track (DT), synchronizuje ich zależności i otrzymuje raport Shelfmark bez ręcznego eksportowania oraz wgrywania SBOM-ów. Ponowna synchronizacja aktualizuje dane tego samego projektu. Nowe biblioteki trafiają do istniejącego procesu klasyfikacji, a zapisane klasyfikacje i wybory strategiczne pozostają dostępne.
+Architekt wybiera projekty z Dependency-Track (DT), synchronizuje ich zależności i otrzymuje raport Shelfmark bez ręcznego eksportowania oraz wgrywania SBOM-ów. Ponowna synchronizacja aktualizuje dane tego samego projektu. Nowe biblioteki korzystają z lokalnego resolvera klasyfikacji; nieznane pozostają do ręcznego przeglądu. Zapisane klasyfikacje i wybory strategiczne pozostają dostępne.
 
 **Miejsce zapisu wyników:** Shelfmark, w obrębie wdrożenia danej organizacji. DT pozostaje źródłem danych o projektach i zależnościach. Integracja odczytuje DT i nie zapisuje tam klasyfikacji, standardów ani raportów. Ewentualny zapis zwrotny jest osobnym rozszerzeniem.
 
@@ -42,8 +42,8 @@ flowchart LR
     DT -->|REST API: projekty i CycloneDX| Client[Klient DT w Shelfmark]
     Client --> Import[Wspólna usługa importu]
     Import --> DB[(Postgres Shelfmark organizacji)]
-    Import --> Queue[Kolejka klasyfikacji]
-    Queue --> DB
+    Import --> Resolver[Lokalny resolver klasyfikacji]
+    Resolver --> DB
     DB --> Report[Raporty i standardy Shelfmark]
 ```
 
@@ -80,7 +80,7 @@ Nie zakładamy, że dokumentacja `next` opisuje wersję organizacji. Pierwsza im
 
 ## Model danych
 
-Nowe, kolejne numerowane pary migracji; aktualnie ostatnia migracja to `0007`. Numery ostatecznie dobrać przed implementacją.
+Nowe, kolejne numerowane pary migracji; etap A katalogu dodał `0008`, a wycinek integracyjny dodaje `0009_dependency_track`.
 
 | Element | Proponowany kontrakt |
 | --- | --- |
@@ -214,10 +214,22 @@ Nie wykonano połączenia z DT ani Artifactory organizacji, nie pobrano jej dany
 
 ## Progress
 
-- [x] Przygotowano plan na podstawie kodu i publicznej dokumentacji; implementacja nie rozpoczęta.
+- [x] Przygotowano plan na podstawie kodu i publicznej dokumentacji.
 - [ ] Faza 0: Potwierdzenie kontraktu na danych organizacji.
-- [ ] Faza 1: Wspólny import i model danych.
-- [ ] Faza 2: Klient DT i synchronizacja ręczna.
-- [ ] Faza 3: Interfejs integracji i raporty.
+- [x] Faza 1: Wspólny import i model danych — migracja 0009, atomowy import i role unknown.
+- [x] Faza 2: Klient DT i synchronizacja ręczna — kontrakt zweryfikowany na mockach, trwałe zadania, lease i odzyskiwanie.
+- [x] Faza 3: Interfejs integracji i raporty — role admin/architect/viewer, stany importu, metadane źródła i potwierdzenie pustego inwentarza.
 - [ ] Faza 4: Synchronizacja okresowa i eksploatacja.
 - [ ] Faza 5: Pilotaż i decyzja o rozszerzeniu.
+
+## Wynik wycinka ręcznej synchronizacji — 2026-11-29
+
+Implementacja faz 1–3 jest gotowa do przeglądu. Podstawa kontraktu, limity i ograniczenia: [research.md](research.md). Brak dostępu do organizacji nie został zastąpiony deklaracją kompatybilności; faza 0, migracja na kopii rzeczywistej bazy i pilotaż nadal wymagają danych organizacji. Faza 4 (harmonogram i retencja) jest osobnym kolejnym wycinkiem; niepusty interwał jest obecnie odrzucany.
+
+Weryfikacja:
+
+- `cd backend && go vet ./... && go test ./...` — PASS, rzeczywiste tymczasowe kontenery Postgres; catalog 270 s. Po doprecyzowaniu blokad i przypadków grafu ponowiono testy DT/resolvera/klienta oraz role API.
+- `cd web && npm run typecheck && npm test` — PASS, 9 plików / 84 testy. Produkcyjny build uruchomiony także w obu zestawach E2E — PASS.
+- `CI=1 E2E_PORT=8187 npx playwright test --config playwright.dt.config.ts tests/e2e/dependency-track-sync.spec.ts --reporter=line` — PASS, 2 testy wraz z auth setup; wybór, aktualizacja wersji/składu, unknown, zachowanie raportu po błędzie, odnośnik do DT i potwierdzenie pustego składu. Bez OpenRouter API key.
+- `CI=1 CLASSIFICATION_MODE=legacy E2E_PORT=8187 npx playwright test tests/e2e/sbom-upload-report.spec.ts tests/e2e/project-delete.spec.ts --reporter=line` — PASS, 3 testy wraz z auth setup; ręczny upload, raport, ponowny upload i usunięcie projektu.
+- Testy Postgres obejmują idempotencję, współbieżne enqueue, rollback importu, utrzymanie lokalnej korekty, wygaśnięcie tokenu/odzyskiwanie, wyłączenie zadania w toku, ochronę managed project oraz migrację/downgrade z odmową przy kolizji nazw. Fixture v8 nie jest kopią rzeczywistej bazy.

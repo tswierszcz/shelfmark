@@ -8,17 +8,19 @@ import (
 	"github.com/tswierszcz/shelfmark/backend/internal/auth"
 	"github.com/tswierszcz/shelfmark/backend/internal/catalog"
 	"github.com/tswierszcz/shelfmark/backend/internal/db"
+	"github.com/tswierszcz/shelfmark/backend/internal/integrations"
 )
 
 // deps holds everything the HTTP handlers capture at construction time.
 // Handler constructors only store these, so a denial-path request (rejected
 // by auth.RequireRole before the handler runs) works with nil dependencies.
 type deps struct {
-	Pool      *pgxpool.Pool
-	Users     *auth.UsersStore
-	Catalog   *catalog.Store
-	Queue     catalog.Enqueuer
-	StaticDir string
+	DependencyTrack *integrations.DependencyTrack
+	Pool            *pgxpool.Pool
+	Users           *auth.UsersStore
+	Catalog         *catalog.Store
+	Queue           catalog.Enqueuer
+	StaticDir       string
 }
 
 // route is one registered endpoint. A nil Roles means the route is public;
@@ -59,8 +61,15 @@ func routes(d deps) []route {
 		{"GET", "/api/organization/libraries", architectViewer, catalog.ListOrganizationLibrariesHandler(d.Catalog)},
 		{"POST", "/api/organization/libraries/{libraryID}/categories/{categoryID}/strategic", architect, catalog.MarkStrategicHandler(d.Catalog)},
 		{"DELETE", "/api/organization/libraries/{libraryID}/categories/{categoryID}/strategic", architect, catalog.UnmarkStrategicHandler(d.Catalog)},
+		{"GET", "/api/integrations/dependency-track", adminArchitect, http.HandlerFunc(d.DependencyTrack.Status)},
+		{"POST", "/api/integrations/dependency-track/check", admin, d.DependencyTrack.Handler("check")},
+		{"GET", "/api/integrations/dependency-track/projects", architect, d.DependencyTrack.Handler("list")},
+		{"POST", "/api/integrations/dependency-track/projects", architect, d.DependencyTrack.Handler("select")},
+		{"POST", "/api/integrations/dependency-track/projects/{uuid}/sync", architect, d.DependencyTrack.Handler("sync")},
+		{"PATCH", "/api/integrations/dependency-track/projects/{uuid}", architect, d.DependencyTrack.Handler("enabled")},
+		{"GET", "/api/projects/{projectID}/sync-runs", architectViewer, integrations.SyncRunsHandler(d.Catalog)},
 		{"POST", "/api/projects/upload", architect, catalog.ProjectUploadHandler(d.Catalog, d.Queue)},
-		{"GET", "/api/projects", architectViewer, catalog.ListProjectsHandler(d.Catalog)},
+		{"GET", "/api/projects", architectViewer, catalog.ListProjectsHandler(d.Catalog, d.DependencyTrack.ProjectURL)},
 		{"DELETE", "/api/projects/{projectID}", architect, catalog.DeleteProjectHandler(d.Catalog)},
 		{"GET", "/api/projects/{projectID}/report", architectViewer, catalog.ProjectReportHandler(d.Catalog)},
 		{"GET", "/", nil, spaHandler(d.StaticDir)},

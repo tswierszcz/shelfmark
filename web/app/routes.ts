@@ -7,6 +7,7 @@ export default [
   route("catalog", "routes/catalog.tsx"),
   route("users", "routes/users.tsx"),
   route("organization", "routes/organization.tsx"),
+  route("dependency-track", "routes/dependency-track.tsx"),
   route("redundancy", "routes/redundancy.tsx"),
   ...(import.meta.env.DEV
     ? [route("dev/kitchen-sink-redundancy", "routes/dev.kitchen-sink-redundancy.tsx")]
