@@ -2,6 +2,7 @@ package catalog
 
 import (
 	"fmt"
+	"strings"
 
 	"github.com/package-url/packageurl-go"
 )
@@ -20,6 +21,9 @@ func ParsePurl(raw string) (NewLibrary, error) {
 		return NewLibrary{}, fmt.Errorf("catalog: unsupported purl type %q (only %q is supported): %q", parsed.Type, packageurl.TypeMaven, raw)
 	}
 
+	if parsed.Namespace == "" || strings.ContainsAny(parsed.Namespace+parsed.Name, ":/") {
+		return NewLibrary{}, fmt.Errorf("catalog: invalid Maven coordinates")
+	}
 	name := parsed.Name
 	if parsed.Namespace != "" {
 		name = parsed.Namespace + "/" + parsed.Name

@@ -1,6 +1,7 @@
 import type { Library } from "./catalog";
 
 export type StrategicMark = {
+  requires_review?: boolean;
   category_id: string;
   category_name: string;
   justification: string;

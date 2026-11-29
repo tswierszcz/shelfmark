@@ -25,7 +25,7 @@ Set with `fly secrets set` (stored encrypted, injected as env vars at boot, not 
 |---|---|---|
 | `DATABASE_URL` | yes | Set by `fly mpg attach`. Do not set by hand. |
 | `SESSION_SECRET` | yes | Random, at least 32 bytes, e.g. `openssl rand -base64 48`. Rotating it logs everyone out. |
-| `OPENROUTER_API_KEY` | yes | Must be a **new** key; the old one returns 401 and every library fails categorization. |
+| `OPENROUTER_API_KEY` | legacy only | Must be a **new** key; the old one returns 401 and every library fails categorization. |
 | `OPENROUTER_MODEL` | no | Overrides the default model. |
 | `GITHUB_TOKEN` | no | Raises GitHub API rate limits for the catalog queue. |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` | yes | Seed account (admin). |
@@ -46,6 +46,16 @@ cd backend && go run ./cmd/hashpw
 fly secrets set ADMIN_PASSWORD_HASH='$2a$10$...'   # correct
 fly secrets set ADMIN_PASSWORD_HASH="$2a$10$..."   # WRONG: hash is mangled
 ```
+
+## Classification modes and migration 0008
+
+`CLASSIFICATION_MODE=legacy` is the default and preserves the current external classification pipeline. `organization` uses only the local resolver and does not construct metadata or LLM clients; `OPENROUTER_API_KEY` is unused and optional. Unknown imported libraries settle to `needs_manual` while project import can succeed. Existing legacy classifications remain local version overrides, with original sources, until an admin explicitly restores inheritance. A package override does not supersede a version override.
+
+Migration 0008 adds package identity and revision history, preserving library/project/category IDs, effective attachments and strategic marks. Classification changes that remove a strategic category suspend the affected mark for explicit architect review; returning the category does not reactivate it. The admin catalog editor distinguishes an intentionally empty override from restoring inheritance.
+
+Before production rollout: back up the database, run the migration on an isolated copy, compare effective categories, project reports and strategic marks, then run a smoke upload in organization mode with outbound metadata access disabled. Fixture tests are not evidence of migration on a production copy. Do not set organization mode on the current deployment without this check. No mode switch is made by this change itself.
+
+Downgrading 0008 destroys revision/restoration history, empty overrides, public cache and suspension flags. It retains the current effective categories, converting public provenance to manual for the old schema. Restore from backup if history is needed. Rolling back only the binary does not undo the schema, as described under Deploy.
 
 ## First-time setup
 

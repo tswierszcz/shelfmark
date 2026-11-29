@@ -117,7 +117,7 @@ func (s *Store) DashboardStats(ctx context.Context) (DashboardStats, error) {
 		`SELECT (SELECT count(*) FROM categories),
 		        (SELECT count(DISTINCT category_id) FROM library_categories),
 		        (SELECT count(*) FROM projects),
-		        (SELECT count(*) FROM strategic_marks WHERE active)`,
+		        (SELECT count(*) FROM strategic_marks WHERE active AND NOT requires_review)`,
 	).Scan(&stats.Categories.Total, &stats.Categories.InUse, &stats.Projects, &stats.StrategicMarks); err != nil {
 		return DashboardStats{}, fmt.Errorf("catalog: failed to count dashboard totals: %w", err)
 	}

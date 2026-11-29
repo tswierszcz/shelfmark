@@ -32,10 +32,11 @@ var ErrStrategicMarkBusy = errors.New("catalog: strategic marking is busy, pleas
 // StrategicMark is one active strategic designation of a library against a
 // category, as returned by StrategicMarksByLibrary.
 type StrategicMark struct {
-	CategoryID    string `json:"category_id"`
-	CategoryName  string `json:"category_name"`
-	Justification string `json:"justification"`
-	MarkedBy      string `json:"marked_by"`
+	RequiresReview bool   `json:"requires_review"`
+	CategoryID     string `json:"category_id"`
+	CategoryName   string `json:"category_name"`
+	Justification  string `json:"justification"`
+	MarkedBy       string `json:"marked_by"`
 }
 
 // afterCapCheck is a test seam: when non-nil, MarkStrategic calls it right
@@ -74,6 +75,21 @@ func (s *Store) MarkStrategic(ctx context.Context, libraryID, categoryID, justif
 		return fmt.Errorf("catalog: failed to set strategic lock timeout: %w", err)
 	}
 
+	// Serialize confirmation with classification projection. Otherwise an old
+	// in-flight confirmation could clear a suspension after losing its category.
+	if _, err := tx.Exec(ctx, `SELECT pg_advisory_xact_lock(734002, 8)`); err != nil {
+		return ErrStrategicMarkBusy
+	}
+	var invalidConfirmation bool
+	if err := tx.QueryRow(ctx, `SELECT EXISTS(SELECT 1 FROM strategic_marks sm
+        WHERE sm.library_id = $1 AND sm.category_id = $2 AND sm.requires_review
+          AND NOT EXISTS(SELECT 1 FROM library_categories lc WHERE lc.library_id = $1 AND lc.category_id = $2))`, libraryID, categoryID).Scan(&invalidConfirmation); err != nil {
+		return err
+	}
+	if invalidConfirmation {
+		return ErrInvalidReference
+	}
+
 	// Serialize check-then-insert per (category, ecosystem): at READ
 	// COMMITTED two concurrent marks would otherwise both count below the
 	// cap and both insert. The xact lock is released on commit/rollback.
@@ -96,7 +112,7 @@ func (s *Store) MarkStrategic(ctx context.Context, libraryID, categoryID, justif
 		`SELECT COUNT(DISTINCT sm.library_id)
 		 FROM strategic_marks sm
 		 JOIN libraries l ON l.id = sm.library_id
-		 WHERE sm.active AND sm.category_id = $1 AND l.ecosystem = $2 AND sm.library_id != $3`,
+		 WHERE sm.active AND NOT sm.requires_review AND sm.category_id = $1 AND l.ecosystem = $2 AND sm.library_id != $3`,
 		categoryID, ecosystem, libraryID,
 	).Scan(&count); err != nil {
 		return fmt.Errorf("catalog: failed to count strategic marks: %w", err)
@@ -112,7 +128,7 @@ func (s *Store) MarkStrategic(ctx context.Context, libraryID, categoryID, justif
 		`INSERT INTO strategic_marks (library_id, category_id, active, justification, marked_by)
 		 VALUES ($1, $2, true, $3, $4)
 		 ON CONFLICT (library_id, category_id) DO UPDATE
-		 SET active = true, justification = EXCLUDED.justification, marked_by = EXCLUDED.marked_by, marked_at = now()`,
+		 SET active = true, requires_review = false, justification = EXCLUDED.justification, marked_by = EXCLUDED.marked_by, marked_at = now()`,
 		libraryID, categoryID, justification, markedBy,
 	); err != nil {
 		var pgErr *pgconn.PgError
@@ -162,7 +178,7 @@ func (s *Store) StrategicMarksByLibrary(ctx context.Context, libraryIDs []string
 	}
 
 	rows, err := s.pool.Query(ctx,
-		`SELECT sm.library_id, sm.category_id, c.name, sm.justification, sm.marked_by
+		`SELECT sm.library_id, sm.category_id, c.name, sm.justification, sm.marked_by, sm.requires_review
 		 FROM strategic_marks sm
 		 JOIN categories c ON c.id = sm.category_id
 		 WHERE sm.active AND sm.library_id::text = ANY($1)
@@ -179,7 +195,7 @@ func (s *Store) StrategicMarksByLibrary(ctx context.Context, libraryIDs []string
 			libraryID string
 			mark      StrategicMark
 		)
-		if err := rows.Scan(&libraryID, &mark.CategoryID, &mark.CategoryName, &mark.Justification, &mark.MarkedBy); err != nil {
+		if err := rows.Scan(&libraryID, &mark.CategoryID, &mark.CategoryName, &mark.Justification, &mark.MarkedBy, &mark.RequiresReview); err != nil {
 			return nil, fmt.Errorf("catalog: failed to scan strategic mark: %w", err)
 		}
 		result[libraryID] = append(result[libraryID], mark)
@@ -248,7 +264,7 @@ func (idx strategicIndex) isRetireCandidate(libraryID, categoryID string, isDire
 // with one query.
 func (s *Store) loadStrategicIndex(ctx context.Context) (strategicIndex, error) {
 	rows, err := s.pool.Query(ctx,
-		`SELECT library_id, category_id FROM strategic_marks WHERE active`,
+		`SELECT library_id, category_id FROM strategic_marks WHERE active AND NOT requires_review`,
 	)
 	if err != nil {
 		return strategicIndex{}, fmt.Errorf("catalog: failed to load strategic index: %w", err)
@@ -272,4 +288,4 @@ func (s *Store) loadStrategicIndex(ctx context.Context) (strategicIndex, error) 
 
 // activeStrategicMarkExists is a SQL predicate that is true when the
 // libraries row aliased as l has at least one active strategic mark.
-const activeStrategicMarkExists = `EXISTS (SELECT 1 FROM strategic_marks sm WHERE sm.library_id = l.id AND sm.active)`
+const activeStrategicMarkExists = `EXISTS (SELECT 1 FROM strategic_marks sm WHERE sm.library_id = l.id AND sm.active AND NOT sm.requires_review)`
