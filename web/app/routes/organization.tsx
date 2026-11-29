@@ -226,6 +226,12 @@ function OrganizationContent() {
                     <td className="py-2 pr-4">{library.is_direct ? "Yes" : "No"}</td>
                     <td className="py-2 pr-4">{library.github_repo ?? "—"}</td>
                     <td className="py-2 pr-4">
+                      {strategicMarks.filter((entry) => entry.requires_review).map((entry) => (
+                        <p key={entry.category_id} className="mb-2 text-sm text-ink-faint">
+                          Strategic choice requires review: {entry.category_name}.
+                          Confirm the choice again after verifying its classification.
+                        </p>
+                      ))}
                       {libraryCategories.length === 0 ? (
                         "—"
                       ) : (
@@ -233,7 +239,7 @@ function OrganizationContent() {
                           {libraryCategories.map((categoryName) => {
                             const categoryId = categoryIdForName(categoryName);
                             const mark = strategicMarks.find(
-                              (entry) => entry.category_name === categoryName,
+                              (entry) => entry.category_name === categoryName && !entry.requires_review,
                             );
                             const key = categoryId
                               ? formKey(library.id, categoryId)

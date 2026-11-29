@@ -3,13 +3,13 @@ project: "Shelfmark"
 version: 1
 status: draft
 created: 2026-10-15
-updated: 2026-10-21
+updated: 2026-11-29
 prd_version: 1
 main_goal: speed
 top_blocker: time
-milestone_id: first-usable-redundancy-report
-milestone_seq: 1
-milestone_status: done
+milestone_id: local-knowledge-and-dependency-track
+milestone_seq: 2
+milestone_status: in-progress
 ---
 
 # Roadmap: Shelfmark
@@ -26,6 +26,25 @@ milestone_status: done
 - **Source materials:** `context/foundation/prd.md` (v1)
 - **Done when:** every F-NN and S-NN below is `done`.
 - **Scope anchors:** FR-001–FR-008, US-01, Access Control section.
+
+## Current milestone
+
+**M-2: Lokalna wiedza i synchronizacja Dependency-Track** — in progress (2026-11-29).
+
+Wspólne klasyfikacje publicznych pakietów, odseparowane dane organizacji i raport po synchronizacji DT bez ręcznego uploadu SBOM. M-1 pozostaje ukończony; nie otwieramy ponownie jego zakresu.
+
+| Etap | Wynik | Zależności | Status |
+| --- | --- | --- | --- |
+| A | Lokalny model pakietu, rewizje, nadpisania i organization mode | M-1 | in progress |
+| B | Osobny Catalog Server i podpisane snapshoty | A | planned |
+| C | Lokalny import, podgląd i aktywacja katalogu | B | planned |
+| DT 1–3 | Ręczna synchronizacja projektów i raport | A; mocki do czasu potwierdzenia kontraktu DT | planned |
+| D / DT 4–5 | Pilotaż, synchronizacja okresowa i pomiary | C, DT 1–3, kontrakt organizacji | planned |
+| E | Firmowe OIDC, jeśli wymagane do pilotażu | Uzgodniony IdP | planned |
+
+Najbliższy wycinek: [local-classification-model](../changes/local-classification-model/plan.md).
+Pełne zależności i kryteria: [katalog](../changes/federated-classification-catalog/plan.md), [DT](../changes/dependency-track-integration/plan.md).
+Kamień milowy kończy się działającym pilotażem na uzgodnionych projektach, z zachowaniem lokalnych korekt i bez wysyłania inwentarza organizacji do centrali. Delty, Artifactory i masowe odkrywanie bibliotek są osobnymi późniejszymi rozszerzeniami.
 
 ## Vision recap
 
@@ -156,7 +175,7 @@ This table is the clean handoff to Jira/Linear or any MCP-backed backlog.
 - **Python ecosystem support** — Why parked: PRD NFR marks it nice-to-have; Java/Maven is the must-have ecosystem for this milestone.
 - **SBOM generation and CVE scanning** — Why parked: PRD Non-Goal; Shelfmark consumes SBOMs from existing tools and answers "what is redundant," not "what is vulnerable."
 - **Automatic standard enforcement (CI/PR blocking)** — Why parked: PRD Non-Goal; Shelfmark recommends, it does not block.
-- **Central knowledge base shared across organizations** — Why parked: PRD Non-Goal; this milestone is a single-organization instance.
+- **Central knowledge base shared across organizations** — deferred in M-1; introduced explicitly in M-2, with separate organization databases.
 
 ## Milestone History
 

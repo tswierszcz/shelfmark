@@ -114,3 +114,12 @@ describe("/organization strategic marking by role", () => {
     expect(await screen.findByRole("button", { name: "Mark strategic" })).toBeTruthy();
   });
 });
+
+test("a suspended strategic choice stays visible and requires explicit confirmation", async () => {
+  renderOrganization({ body: [{ ...LIBRARY, strategic: [{
+    category_id: "cat-1", category_name: "String utils", justification: "Old choice", marked_by: "architect", requires_review: true,
+  }] }] }, "architect");
+  expect(await screen.findByText(/Strategic choice requires review: String utils/)).toBeTruthy();
+  expect(within(screen.getByRole("row", { name: /pkg:npm\/left-pad/ })).queryByText("Strategic", { exact: true })).toBeNull();
+  expect(screen.getByRole("button", { name: "Mark strategic" })).toBeTruthy();
+});

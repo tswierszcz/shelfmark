@@ -46,11 +46,12 @@ const StuckLibraryAge = 10 * time.Minute
 // times before giving up to "failed". State does not persist across
 // process restarts; the boot Sweep picks up rows orphaned by a restart.
 type Queue struct {
-	store   *Store
-	finders []RepoFinder
-	topics  TopicsFetcher
-	llm     Categorizer
-	ch      chan Library
+	store     *Store
+	finders   []RepoFinder
+	topics    TopicsFetcher
+	llm       Categorizer
+	localOnly bool
+	ch        chan Library
 
 	// ctx is the parent of every attempt context; cancel aborts in-flight
 	// attempts when Shutdown's deadline expires.
@@ -66,19 +67,28 @@ type Queue struct {
 	inFlight atomic.Int32
 }
 
-// NewQueue constructs a Queue and starts workers goroutines consuming from
-// its internal channel.
+// NewOrganizationQueue starts local resolver workers without external clients.
+func NewOrganizationQueue(store *Store, workers int) *Queue {
+	return newQueue(store, nil, nil, nil, workers, true)
+}
+
+// NewQueue starts the existing external classification pipeline.
 func NewQueue(store *Store, finders []RepoFinder, topics TopicsFetcher, llm Categorizer, workers int) *Queue {
+	return newQueue(store, finders, topics, llm, workers, false)
+}
+
+func newQueue(store *Store, finders []RepoFinder, topics TopicsFetcher, llm Categorizer, workers int, localOnly bool) *Queue {
 	ctx, cancel := context.WithCancel(context.Background())
 	q := &Queue{
-		store:   store,
-		finders: finders,
-		topics:  topics,
-		llm:     llm,
-		ch:      make(chan Library, queueBufferSize),
-		ctx:     ctx,
-		cancel:  cancel,
-		stop:    make(chan struct{}),
+		store:     store,
+		localOnly: localOnly,
+		finders:   finders,
+		topics:    topics,
+		llm:       llm,
+		ch:        make(chan Library, queueBufferSize),
+		ctx:       ctx,
+		cancel:    cancel,
+		stop:      make(chan struct{}),
 	}
 
 	for i := 0; i < workers; i++ {
@@ -241,7 +251,12 @@ func (q *Queue) process(lib Library) {
 		}
 
 		attemptCtx, cancel := context.WithTimeout(q.ctx, processAttemptTimeout)
-		err := ProcessLibrary(attemptCtx, q.store, q.finders, q.topics, q.llm, lib)
+		var err error
+		if q.localOnly {
+			err = q.store.ResolveLibrary(attemptCtx, lib.ID)
+		} else {
+			err = ProcessLibrary(attemptCtx, q.store, q.finders, q.topics, q.llm, lib)
+		}
 		cancel()
 
 		if err == nil {

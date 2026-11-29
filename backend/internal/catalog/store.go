@@ -16,8 +16,9 @@ import (
 // Category is one entry in the curated taxonomy seeded by migration
 // 0002_catalog_schema.
 type Category struct {
-	ID   string `json:"id"`
-	Name string `json:"name"`
+	ID          string `json:"id"`
+	Name        string `json:"name"`
+	TaxonomyKey string `json:"taxonomy_key"`
 }
 
 // NewLibrary holds the fields needed to insert a new libraries row, before
@@ -102,7 +103,7 @@ func (s *Store) CreateLibraries(ctx context.Context, batchID string, libs []NewL
 
 // ListTaxonomy returns every seeded category, ordered by name.
 func (s *Store) ListTaxonomy(ctx context.Context) ([]Category, error) {
-	rows, err := s.pool.Query(ctx, `SELECT id, name FROM categories ORDER BY name`)
+	rows, err := s.pool.Query(ctx, `SELECT id, name, taxonomy_key FROM categories ORDER BY name`)
 	if err != nil {
 		return nil, fmt.Errorf("catalog: failed to list taxonomy: %w", err)
 	}
@@ -111,7 +112,7 @@ func (s *Store) ListTaxonomy(ctx context.Context) ([]Category, error) {
 	categories := []Category{}
 	for rows.Next() {
 		var c Category
-		if err := rows.Scan(&c.ID, &c.Name); err != nil {
+		if err := rows.Scan(&c.ID, &c.Name, &c.TaxonomyKey); err != nil {
 			return nil, fmt.Errorf("catalog: failed to scan category: %w", err)
 		}
 		categories = append(categories, c)
@@ -290,21 +291,10 @@ func (s *Store) UpdateLibraryStatus(ctx context.Context, id string, status strin
 	return nil
 }
 
-// AttachCategory upserts a (library, category) attachment, overwriting the
-// recorded source on a repeat call rather than erroring — re-running the
-// categorization pipeline, or a manual correction, should be idempotent.
+// AttachCategory preserves the additive API through complete classification
+// revisions; the projection is updated atomically with each decision.
 func (s *Store) AttachCategory(ctx context.Context, libraryID, categoryID string, source string) error {
-	_, err := s.pool.Exec(ctx,
-		`INSERT INTO library_categories (library_id, category_id, source)
-		 VALUES ($1, $2, $3)
-		 ON CONFLICT (library_id, category_id) DO UPDATE SET source = EXCLUDED.source`,
-		libraryID, categoryID, source,
-	)
-	if err != nil {
-		return fmt.Errorf("catalog: failed to attach category: %w", err)
-	}
-
-	return nil
+	return s.attachClassificationCategory(ctx, libraryID, categoryID, source, "pipeline")
 }
 
 // BatchProgress returns the count of libraries in each status for batchID.

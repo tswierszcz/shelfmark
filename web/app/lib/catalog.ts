@@ -115,3 +115,36 @@ export async function attachCategory(
     throw new Error("Failed to attach category");
   }
 }
+
+export type Classification = {
+  package_key: string;
+  revision_id: string | null;
+  origin: "local" | "legacy" | "public" | null;
+  state: "reviewed" | "automated" | "withdrawn" | "unclassified";
+  scope: "library" | "package" | "none";
+  author: string | null;
+  reason: string | null;
+  release_id: string | null;
+  category_ids: string[];
+};
+
+export async function getClassification(libraryId: string): Promise<Classification> {
+  const res = await fetch(`/api/catalog/libraries/${encodeURIComponent(libraryId)}/classification`);
+  if (!res.ok) throw new Error("Failed to load classification");
+  return (await res.json()) as Classification;
+}
+
+export async function changeClassification(
+  libraryId: string,
+  scope: "library" | "package",
+  categoryIds: string[],
+  reason: string,
+  restore = false,
+): Promise<void> {
+  const res = await fetch(`/api/catalog/libraries/${encodeURIComponent(libraryId)}/classification`, {
+    method: restore ? "DELETE" : "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ scope, reason, ...(restore ? {} : { category_ids: categoryIds }) }),
+  });
+  if (!res.ok) throw new Error(await errorMessage(res, "Failed to update classification"));
+}

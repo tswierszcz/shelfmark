@@ -215,3 +215,48 @@ describe("/catalog list states", () => {
     expect(screen.queryByText(EMPTY_ROW)).toBeNull();
   });
 });
+
+describe("/catalog classification overrides", () => {
+  const CLASSIFICATION = {
+    package_key: "maven:example:lib", revision_id: "revision-1", origin: "public",
+    state: "reviewed", scope: "package", author: "catalog", reason: "Reviewed public classification",
+    release_id: "release-1", category_ids: ["cat-1"],
+  };
+
+  test("saves an explicit empty package override with an attributed reason", async () => {
+    renderRoute(Catalog, { path: "/catalog", role: "admin", fetch: {
+      ...BASE_FETCH,
+      "GET /api/catalog/libraries/lib-1/classification": { body: CLASSIFICATION },
+      "PUT /api/catalog/libraries/lib-1/classification": { status: 204 },
+    } });
+    fireEvent.click(await screen.findByRole("button", { name: "Edit classification" }));
+    expect(await screen.findByText(/Current: public/)).toBeTruthy();
+    const save = screen.getByRole("button", { name: "Save override" });
+    expect((save as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.change(screen.getByLabelText("Classification scope"), { target: { value: "package" } });
+    fireEvent.click(screen.getByRole("checkbox", { name: "String utils" }));
+    fireEvent.change(screen.getByLabelText("Classification reason"), { target: { value: "Not used for this capability" } });
+    fireEvent.click(save);
+    await screen.findByRole("button", { name: "Edit classification" });
+    const calls = (globalThis.fetch as import("vitest").Mock).mock.calls;
+    const saved = calls.find(([, init]) => init?.method === "PUT");
+    expect(JSON.parse(saved?.[1].body as string)).toEqual({ scope: "package", reason: "Not used for this capability", category_ids: [] });
+  });
+
+  test("restoring inheritance uses a distinct operation and preserves errors", async () => {
+    renderRoute(Catalog, { path: "/catalog", role: "admin", fetch: {
+      ...BASE_FETCH,
+      "GET /api/catalog/libraries/lib-1/classification": { body: { ...CLASSIFICATION, origin: "legacy", scope: "library" } },
+      "DELETE /api/catalog/libraries/lib-1/classification": { status: 500, body: { error: "Try again later" } },
+    } });
+    fireEvent.click(await screen.findByRole("button", { name: "Edit classification" }));
+    await screen.findByText(/Current: legacy/);
+    fireEvent.change(screen.getByLabelText("Classification reason"), { target: { value: "Use the catalog" } });
+    fireEvent.click(screen.getByRole("button", { name: "Restore inheritance" }));
+    expect((await screen.findByRole("alert")).textContent).toContain("Try again later");
+    const calls = (globalThis.fetch as import("vitest").Mock).mock.calls;
+    const restored = calls.find(([, init]) => init?.method === "DELETE");
+    expect(JSON.parse(restored?.[1].body as string)).toEqual({ scope: "library", reason: "Use the catalog" });
+    expect(screen.getByRole("region", { name: "Edit classification" })).toBeTruthy();
+  });
+});

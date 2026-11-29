@@ -18,10 +18,12 @@ import {
   type PollOutcome,
 } from "../lib/batch";
 import { RequireAuth } from "../lib/require-auth";
+import { ClassificationEditor } from "../components/classification-editor";
 import { Button } from "../components/button";
 import { Nav } from "../components/nav";
 
 function CatalogContent() {
+  const [editing, setEditing] = useState<Library | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [kind, setKind] = useState<"sbom" | "csv">("sbom");
   const [uploading, setUploading] = useState(false);
@@ -243,6 +245,16 @@ function CatalogContent() {
         )}
       </section>
 
+      {editing && (
+        <ClassificationEditor
+          key={editing.id}
+          libraryId={editing.id}
+          purl={editing.purl}
+          categories={categories}
+          onSaved={refreshLibraries}
+          onClose={() => setEditing(null)}
+        />
+      )}
       <section className="mt-6 rounded-lg border border-rule bg-bg-soft p-4">
         <h2 className="font-serif text-lg font-medium">Libraries</h2>
 
@@ -323,7 +335,16 @@ function CatalogContent() {
                 const libraryCategories = library.categories ?? [];
                 return (
                   <tr key={library.id} className="border-b border-rule">
-                    <td className="py-2 pr-4 font-mono">{library.purl}</td>
+                    <td className="py-2 pr-4">
+                      <span className="font-mono">{library.purl}</span>
+                      <Button
+                        type="button"
+                        onClick={() => setEditing(library)}
+                        className="mt-1 block px-2 py-1 text-xs"
+                      >
+                        Edit classification
+                      </Button>
+                    </td>
                     <td className="py-2 pr-4">{library.status}</td>
                     <td className="py-2 pr-4">
                       {libraryCategories.length > 0 ? libraryCategories.join(", ") : "—"}

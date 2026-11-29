@@ -332,7 +332,12 @@ func AttachCategoryHandler(store *Store) http.HandlerFunc {
 			return
 		}
 
-		if err := store.AttachCategory(r.Context(), libraryID, req.CategoryID, "manual"); err != nil {
+		session, ok := auth.SessionFromContext(r.Context())
+		author := "manual-api"
+		if ok {
+			author = session.Email
+		}
+		if err := store.attachClassificationCategory(r.Context(), libraryID, req.CategoryID, "manual", author); err != nil {
 			writeCatalogError(w, r, http.StatusInternalServerError, "failed to attach category", err, "library_id", libraryID, "category_id", req.CategoryID)
 			return
 		}

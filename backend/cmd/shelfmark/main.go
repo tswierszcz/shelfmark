@@ -41,12 +41,10 @@ func main() {
 
 	catalogStore := catalog.NewStore(pool)
 
-	openRouterClient, err := catalog.NewOpenRouterClient()
+	catalogQueue, err := newCatalogQueue(catalogStore, envOr("CLASSIFICATION_MODE", "legacy"))
 	if err != nil {
-		fatal("catalog: failed to construct openrouter client", err)
+		fatal("catalog: invalid classification configuration", err)
 	}
-	finders := []catalog.RepoFinder{catalog.NewDepsDevClient(), openRouterClient}
-	catalogQueue := catalog.NewQueue(catalogStore, finders, catalog.NewGitHubClient(), openRouterClient, 5)
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()

@@ -105,7 +105,7 @@ Nowe listy API zwracają `[]`; UI używa `?? []`. Tokeny motywu zamiast surowych
 ## Progress
 
 - [x] Projekt architektury i plan etapów zapisane w repo; implementacja nie rozpoczęta.
-- [ ] A. Lokalny model klasyfikacji.
+- [ ] A. Lokalny model klasyfikacji — kod i weryfikacja lokalna ukończone w [local-classification-model](../local-classification-model/plan.md); przed wdrożeniem pozostaje migracja na kopii rzeczywistej bazy.
 - [ ] B. Catalog Server i pierwsze wydanie.
 - [ ] C. Lokalna synchronizacja i aktywacja.
 - [ ] D. Integracja DT i pilotaż całości.
