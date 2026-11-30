@@ -1,0 +1,60 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:053d7f50-fb37-52fb-b4ba-df14c0cf1829",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "synthetic-root",
+      "group": "com.shelfmark.fixture",
+      "name": "contract-demo",
+      "version": "incomplete-graph"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:maven/org.apache.commons/commons-lang3@3.17.0",
+      "group": "org.apache.commons",
+      "name": "commons-lang3",
+      "version": "3.17.0",
+      "purl": "pkg:maven/org.apache.commons/commons-lang3@3.17.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:maven/com.google.guava/guava@33.3.1-jre",
+      "group": "com.google.guava",
+      "name": "guava",
+      "version": "33.3.1-jre",
+      "purl": "pkg:maven/com.google.guava/guava@33.3.1-jre"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:maven/com.google.guava/failureaccess@1.0.2",
+      "group": "com.google.guava",
+      "name": "failureaccess",
+      "version": "1.0.2",
+      "purl": "pkg:maven/com.google.guava/failureaccess@1.0.2"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "synthetic-root",
+      "dependsOn": [
+        "pkg:maven/org.apache.commons/commons-lang3@3.17.0",
+        "pkg:maven/com.google.guava/guava@33.3.1-jre"
+      ]
+    },
+    {
+      "ref": "pkg:maven/org.apache.commons/commons-lang3@3.17.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:maven/com.google.guava/guava@33.3.1-jre",
+      "dependsOn": [
+        "pkg:maven/com.google.guava/failureaccess@1.0.2"
+      ]
+    }
+  ]
+}

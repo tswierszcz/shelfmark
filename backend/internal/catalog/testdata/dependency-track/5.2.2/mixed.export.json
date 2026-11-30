@@ -1,0 +1,88 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:7789dae0-3527-4e6d-ae8f-46840f477fe8",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-30T12:40:22Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "supplier": {
+            "name": "OWASP"
+          },
+          "name": "Dependency-Track",
+          "version": "5.2.2"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "38383473-b608-4f0c-bbf5-2934d9d22992",
+      "name": "Shelfmark synthetic a2b197fd",
+      "version": "mixed"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "6c4044c4-82d1-416c-bb97-44946fbf4b2c",
+      "group": "org.apache.commons",
+      "name": "commons-lang3",
+      "version": "3.17.0",
+      "purl": "pkg:maven/org.apache.commons/commons-lang3@3.17.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "688a72ce-3645-48ef-96e7-b17d6606ed55",
+      "group": "com.google.guava",
+      "name": "failureaccess",
+      "version": "1.0.2",
+      "purl": "pkg:maven/com.google.guava/failureaccess@1.0.2"
+    },
+    {
+      "type": "library",
+      "bom-ref": "f8aa5353-3361-4a63-9507-b8ed00525e61",
+      "group": "com.google.guava",
+      "name": "guava",
+      "version": "33.3.1-jre",
+      "purl": "pkg:maven/com.google.guava/guava@33.3.1-jre"
+    },
+    {
+      "type": "library",
+      "bom-ref": "79dd5ad2-f49b-48d8-b814-49ebcb2c9e2b",
+      "name": "is-number",
+      "version": "7.0.0",
+      "purl": "pkg:npm/is-number@7.0.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "38383473-b608-4f0c-bbf5-2934d9d22992",
+      "dependsOn": [
+        "f8aa5353-3361-4a63-9507-b8ed00525e61",
+        "6c4044c4-82d1-416c-bb97-44946fbf4b2c",
+        "79dd5ad2-f49b-48d8-b814-49ebcb2c9e2b"
+      ]
+    },
+    {
+      "ref": "6c4044c4-82d1-416c-bb97-44946fbf4b2c",
+      "dependsOn": []
+    },
+    {
+      "ref": "688a72ce-3645-48ef-96e7-b17d6606ed55",
+      "dependsOn": []
+    },
+    {
+      "ref": "f8aa5353-3361-4a63-9507-b8ed00525e61",
+      "dependsOn": [
+        "688a72ce-3645-48ef-96e7-b17d6606ed55"
+      ]
+    },
+    {
+      "ref": "79dd5ad2-f49b-48d8-b814-49ebcb2c9e2b",
+      "dependsOn": []
+    }
+  ]
+}
