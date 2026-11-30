@@ -115,7 +115,13 @@ func (p *PublicCatalog) Status(w http.ResponseWriter, r *http.Request) {
 		jsonResponse(w, 200, map[string]any{"configured": false, "releases": []catalog.PublicRelease{}})
 		return
 	}
-	state, err := p.Store.PublicCatalogStatus(r.Context())
+	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
+	defer cancel()
+	if p.lifecycle != nil {
+		stop := context.AfterFunc(p.lifecycle, cancel)
+		defer stop()
+	}
+	state, err := p.Store.PublicCatalogStatus(ctx)
 	if err != nil {
 		catalogAPIError(w, err)
 		return
