@@ -15,6 +15,8 @@ import (
 	"github.com/tswierszcz/shelfmark/backend/internal/auth"
 	"github.com/tswierszcz/shelfmark/backend/internal/catalog"
 	"github.com/tswierszcz/shelfmark/backend/internal/db"
+	"github.com/tswierszcz/shelfmark/backend/internal/dependencytrack"
+	"github.com/tswierszcz/shelfmark/backend/internal/integrations"
 	"github.com/tswierszcz/shelfmark/backend/internal/obs"
 )
 
@@ -33,6 +35,17 @@ func main() {
 		fatal("db: failed to migrate", err)
 	}
 
+	dtConfig, err := dependencytrack.ConfigFromEnv()
+	if err != nil {
+		fatal("DT configuration invalid", err)
+	}
+	if dtConfig.APIURL != "" && envOr("CLASSIFICATION_MODE", "legacy") != "organization" {
+		fatal("DT requires local organization classification mode", errors.New("set CLASSIFICATION_MODE=organization"))
+	}
+	dt, err := integrations.NewDependencyTrack(context.Background(), catalog.NewStore(pool), dtConfig)
+	if err != nil {
+		fatal("DT initialization failed", err)
+	}
 	usersStore := auth.NewUsersStore(pool)
 	if err := usersStore.SeedFromEnvIfEmpty(context.Background()); err != nil {
 		pool.Close()
@@ -53,13 +66,16 @@ func main() {
 	// background so a large backlog (Enqueue blocks on a full channel) can't
 	// delay serving or the health check.
 	go catalogQueue.Sweep(ctx, catalog.StuckLibraryAge)
+	dtDone := make(chan struct{})
+	go func() { defer close(dtDone); dt.Run(ctx) }()
 
 	mux := newMux(deps{
-		Pool:      pool,
-		Users:     usersStore,
-		Catalog:   catalogStore,
-		Queue:     catalogQueue,
-		StaticDir: staticDir,
+		Pool:            pool,
+		Users:           usersStore,
+		Catalog:         catalogStore,
+		Queue:           catalogQueue,
+		DependencyTrack: dt,
+		StaticDir:       staticDir,
 	})
 
 	srv := &http.Server{
@@ -111,6 +127,10 @@ func main() {
 		}
 	}()
 	wg.Wait()
+	select {
+	case <-dtDone:
+	case <-shutdownCtx.Done():
+	}
 	pool.Close()
 	slog.Info("shutdown complete")
 }

@@ -5,6 +5,8 @@ export type Project = {
   name: string;
   created_by: string;
   created_at: string;
+  origin?: "manual" | "dependency_track";
+  source?: { uuid: string; version: string; enabled: boolean; last_success_at?: string; status: string; skipped_count: number; unknown_count: number; url?: string };
 };
 
 export type ProjectReportCategory = {
@@ -21,7 +23,9 @@ export type ProjectReportLibrary = {
   ecosystem: string;
   github_repo: string | null;
   status: string;
-  is_direct: boolean;
+  is_direct: boolean | null;
+  dependency_role?: "direct" | "transitive" | "unknown";
+  role_source?: "graph" | "legacy" | "unknown";
   categories: ProjectReportCategory[];
 };
 

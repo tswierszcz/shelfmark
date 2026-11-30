@@ -136,7 +136,7 @@ func (s *Store) DashboardStats(ctx context.Context) (DashboardStats, error) {
 		 JOIN categories c ON c.id = lc.category_id
 		 WHERE EXISTS (
 		     SELECT 1 FROM project_libraries pl
-		     WHERE pl.library_id = lc.library_id AND pl.is_direct
+		     WHERE pl.library_id = lc.library_id AND pl.is_direct AND pl.role_source = 'graph'
 		 )
 		 GROUP BY c.id, c.name
 		 HAVING count(DISTINCT lc.library_id) >= 2

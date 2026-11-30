@@ -173,7 +173,7 @@ func TestParseProjectSBOM(t *testing.T) {
 		}
 	})
 
-	t.Run("no dependencies field falls back to all-direct", func(t *testing.T) {
+	t.Run("no dependencies field does not assume direct", func(t *testing.T) {
 		libs, isDirect, skipped, err := ParseProjectSBOM(strings.NewReader(fixtureProjectSBOMNoDependencies))
 		if err != nil {
 			t.Fatalf("ParseProjectSBOM failed: %v", err)
@@ -185,13 +185,13 @@ func TestParseProjectSBOM(t *testing.T) {
 			t.Fatalf("expected 2 parsed libraries, got %d: %+v", len(libs), libs)
 		}
 		for _, lib := range libs {
-			if !isDirect[lib.Purl] {
-				t.Errorf("expected IsDirect[%q] = true (no dependency graph), got false", lib.Purl)
+			if isDirect[lib.Purl] {
+				t.Errorf("expected IsDirect[%q] = false (unknown role), got true", lib.Purl)
 			}
 		}
 	})
 
-	t.Run("unresolvable root falls back to all-direct", func(t *testing.T) {
+	t.Run("unresolvable root does not assume direct", func(t *testing.T) {
 		libs, isDirect, skipped, err := ParseProjectSBOM(strings.NewReader(fixtureProjectSBOMUnresolvableRoot))
 		if err != nil {
 			t.Fatalf("ParseProjectSBOM failed: %v", err)
@@ -203,8 +203,8 @@ func TestParseProjectSBOM(t *testing.T) {
 			t.Fatalf("expected 2 parsed libraries, got %d: %+v", len(libs), libs)
 		}
 		for _, lib := range libs {
-			if !isDirect[lib.Purl] {
-				t.Errorf("expected IsDirect[%q] = true (unresolvable root), got false", lib.Purl)
+			if isDirect[lib.Purl] {
+				t.Errorf("expected IsDirect[%q] = false (unresolvable root), got true", lib.Purl)
 			}
 		}
 	})
@@ -220,8 +220,8 @@ func TestParseProjectSBOM(t *testing.T) {
 		if libs[0].Purl != "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.15.0" {
 			t.Errorf("unexpected parsed purl: %q", libs[0].Purl)
 		}
-		if !isDirect[libs[0].Purl] {
-			t.Errorf("expected IsDirect[%q] = true (no dependency graph), got false", libs[0].Purl)
+		if isDirect[libs[0].Purl] {
+			t.Errorf("expected IsDirect[%q] = false (unknown role), got true", libs[0].Purl)
 		}
 
 		if len(skipped) != 2 {

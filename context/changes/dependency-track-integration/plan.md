@@ -6,7 +6,7 @@ Plan uzupełnia [projekt centralnej wiedzy i lokalnych instancji](../federated-c
 
 ## Cel i wynik dla użytkownika
 
-Architekt wybiera projekty z Dependency-Track (DT), synchronizuje ich zależności i otrzymuje raport Shelfmark bez ręcznego eksportowania oraz wgrywania SBOM-ów. Ponowna synchronizacja aktualizuje dane tego samego projektu. Nowe biblioteki trafiają do istniejącego procesu klasyfikacji, a zapisane klasyfikacje i wybory strategiczne pozostają dostępne.
+Architekt wybiera projekty z Dependency-Track (DT), synchronizuje ich zależności i otrzymuje raport Shelfmark bez ręcznego eksportowania oraz wgrywania SBOM-ów. Ponowna synchronizacja aktualizuje dane tego samego projektu. Nowe biblioteki korzystają z lokalnego resolvera klasyfikacji; nieznane pozostają do ręcznego przeglądu. Zapisane klasyfikacje i wybory strategiczne pozostają dostępne.
 
 **Miejsce zapisu wyników:** Shelfmark, w obrębie wdrożenia danej organizacji. DT pozostaje źródłem danych o projektach i zależnościach. Integracja odczytuje DT i nie zapisuje tam klasyfikacji, standardów ani raportów. Ewentualny zapis zwrotny jest osobnym rozszerzeniem.
 
@@ -42,8 +42,8 @@ flowchart LR
     DT -->|REST API: projekty i CycloneDX| Client[Klient DT w Shelfmark]
     Client --> Import[Wspólna usługa importu]
     Import --> DB[(Postgres Shelfmark organizacji)]
-    Import --> Queue[Kolejka klasyfikacji]
-    Queue --> DB
+    Import --> Resolver[Lokalny resolver klasyfikacji]
+    Resolver --> DB
     DB --> Report[Raporty i standardy Shelfmark]
 ```
 
@@ -80,7 +80,7 @@ Nie zakładamy, że dokumentacja `next` opisuje wersję organizacji. Pierwsza im
 
 ## Model danych
 
-Nowe, kolejne numerowane pary migracji; aktualnie ostatnia migracja to `0007`. Numery ostatecznie dobrać przed implementacją.
+Nowe, kolejne numerowane pary migracji; etap A katalogu dodał `0008`, a wycinek integracyjny dodaje `0009_dependency_track`.
 
 | Element | Proponowany kontrakt |
 | --- | --- |
@@ -214,10 +214,42 @@ Nie wykonano połączenia z DT ani Artifactory organizacji, nie pobrano jej dany
 
 ## Progress
 
-- [x] Przygotowano plan na podstawie kodu i publicznej dokumentacji; implementacja nie rozpoczęta.
+- [x] Przygotowano plan na podstawie kodu i publicznej dokumentacji.
 - [ ] Faza 0: Potwierdzenie kontraktu na danych organizacji.
-- [ ] Faza 1: Wspólny import i model danych.
-- [ ] Faza 2: Klient DT i synchronizacja ręczna.
-- [ ] Faza 3: Interfejs integracji i raporty.
-- [ ] Faza 4: Synchronizacja okresowa i eksploatacja.
+- [x] Faza 1: Wspólny import i model danych — migracja 0009, atomowy import i role unknown.
+- [x] Faza 2: Klient DT i synchronizacja ręczna — kontrakt zweryfikowany na mockach, trwałe zadania, lease i odzyskiwanie.
+- [x] Faza 3: Interfejs integracji i raporty — role admin/architect/viewer, stany importu, metadane źródła i potwierdzenie pustego inwentarza.
+- [x] Faza 4: Synchronizacja okresowa i eksploatacja — opcjonalny harmonogram, retencja, ograniczone odzyskiwanie i logi.
 - [ ] Faza 5: Pilotaż i decyzja o rozszerzeniu.
+
+## Wynik wycinka ręcznej synchronizacji — 2026-11-29
+
+Implementacja faz 1–3 jest gotowa do przeglądu. Podstawa kontraktu, limity i ograniczenia: [research.md](research.md). Brak dostępu do organizacji nie został zastąpiony deklaracją kompatybilności; faza 0, migracja na kopii rzeczywistej bazy i pilotaż nadal wymagają danych organizacji. Faza 4 (harmonogram i retencja) została dodana w kolejnym wycinku opisanym poniżej.
+
+Weryfikacja:
+
+- `cd backend && go vet ./... && go test ./...` — PASS, rzeczywiste tymczasowe kontenery Postgres; catalog 270 s. Po doprecyzowaniu blokad i przypadków grafu ponowiono testy DT/resolvera/klienta oraz role API.
+- `cd web && npm run typecheck && npm test` — PASS, 9 plików / 84 testy. Produkcyjny build uruchomiony także w obu zestawach E2E — PASS.
+- `CI=1 E2E_PORT=8187 npx playwright test --config playwright.dt.config.ts tests/e2e/dependency-track-sync.spec.ts --reporter=line` — PASS, 2 testy wraz z auth setup; wybór, aktualizacja wersji/składu, unknown, zachowanie raportu po błędzie, odnośnik do DT i potwierdzenie pustego składu. Bez OpenRouter API key.
+- `CI=1 CLASSIFICATION_MODE=legacy E2E_PORT=8187 npx playwright test tests/e2e/sbom-upload-report.spec.ts tests/e2e/project-delete.spec.ts --reporter=line` — PASS, 3 testy wraz z auth setup; ręczny upload, raport, ponowny upload i usunięcie projektu.
+- Testy Postgres obejmują idempotencję, współbieżne enqueue, rollback importu, utrzymanie lokalnej korekty, wygaśnięcie tokenu/odzyskiwanie, wyłączenie zadania w toku, ochronę managed project oraz migrację/downgrade z odmową przy kolizji nazw. Fixture v8 nie jest kopią rzeczywistej bazy.
+
+
+## Wynik synchronizacji okresowej i eksploatacji — 2026-11-30
+
+Faza 4 jest zaimplementowana. Migracja `0010_dependency_track_schedule` dodaje trwały termin synchronizacji, interwał źródła i licznik odzyskiwania. Domyślnie harmonogram pozostaje wyłączony; operator może włączyć np. `DEPENDENCY_TRACK_SYNC_INTERVAL=24h` po ręcznej weryfikacji pilotażu. Zmiana interwału resetuje terminy; restart przy tym samym interwale je zachowuje. Nowy/ponownie włączony projekt otrzymuje termin na kolejnym przebiegu maintenance.
+
+Harmonogram blokuje źródło w Postgresie i obsługuje maksymalnie 100 zaległych projektów na przebieg. Zaległość daje jedno zadanie na projekt, a aktywne zadanie ręczne/odzyskane konsumuje termin. Manual i scheduled używają tych samych claim/finalize; scheduled nigdy nie akceptuje pustego składu. Pracownik ma budżet 2 minuty i lease 3 minuty (bez potrzeby odnowienia); maksymalnie dwa odzyskania po wygaśnięciu lease, potem bezpieczny kod `recovery_exhausted`. Kolejny zwykły termin harmonogramu pozostaje niezależny od tej granicy.
+
+Maintenance działa osobno od żądań do DT, na starcie i co minutę: harmonogram, retencja i lokalne odzyskiwanie pending. Retencja usuwa terminalne wykonania starsze niż 90 dni, po maksymalnie 1000 na przebieg, zachowując ostatni terminalny wynik projektu i aktywne zadania. Logi zawierają identyfikatory, powód, czas, liczniki i bezpieczne kody. API/UI pokazują interwał i kolejny termin. Konfiguracja i procedury są opisane w `.env.example` oraz `docs/runbook.md`.
+
+Weryfikacja:
+
+- `cd backend && go vet ./... && go test ./...` — PASS; catalog 241,8 s, tymczasowe kontenery Postgres.
+- `cd backend && go test -race ./internal/catalog -run 'TestProjectSync' -count=1` — PASS; równoległe claim dwóch pracowników oraz harmonogram/retencja na Postgresie.
+- Testy z kontrolowanym czasem obejmują opt-in, współbieżne harmonogramy, brak lawiny zaległych zadań, aktywny manual, wyłączenie/ponowne włączenie, zmianę interwału i zachowanie terminów po restarcie. Postgres weryfikuje też zatrzymanie odzyskiwania, odmowę starego tokenu, pusty scheduled bez zmiany raportu, limit retencji, zachowanie ostatniego wyniku oraz down/up migracji 0010.
+- `cd web && npm run typecheck && npm test` — PASS; 9 plików / 85 testów, w tym prezentacja terminu harmonogramu.
+- `cd web && npm run build` — PASS po uruchomieniu poza sandboxem (prerender wymaga lokalnego portu).
+- `CI=1 E2E_PORT=8187 npx playwright test --config playwright.dt.config.ts tests/e2e/dependency-track-sync.spec.ts --reporter=line` — PASS; 2 testy wraz z auth setup, 25,3 s. Lokalna baza Docker została uruchomiona przed testem. E2E sprawdza regresję ręcznego przepływu przy domyślnie wyłączonym harmonogramie; terminy i współbieżność harmonogramu sprawdzają testy Postgres.
+
+Nie zmieniono konfiguracji produkcji ani nie wykonano połączenia z DT organizacji. Fazy 0 i 5 pozostają otwarte: potwierdzenie kontraktu, próbki organizacji, test na kopii rzeczywistej bazy i pilotaż.
