@@ -39,6 +39,9 @@ node_modules/
 *.swp
 .DS_Store
 
+# Local Python helper caches
+__pycache__/
+
 # Playwright
 **/playwright/.auth/
 test-results/

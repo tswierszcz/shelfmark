@@ -18,6 +18,7 @@ import uuid
 
 BASE = ""
 ROOT = Path(__file__).resolve().parents[2]
+COMPOSE = ["docker", "compose", "-f", str(ROOT / "tools/dependency-track/compose.yaml")]
 FIXTURES = ROOT / "backend/internal/catalog/testdata/dependency-track/5.2.2"
 RUNTIME = Path("/tmp/shelfmark-dt-5.2.2/live.json")
 
@@ -69,7 +70,7 @@ def generate():
 
 def main():
     global BASE
-    container_ip = subprocess.check_output(["docker", "compose", "-f", str(ROOT / "tools/dependency-track/compose.yaml"), "exec", "-T", "api", "hostname", "-i"], text=True).split()[0]
+    container_ip = subprocess.check_output(COMPOSE + ["exec", "-T", "api", "hostname", "-i"], text=True).split()[0]
     BASE = "http://" + container_ip + ":8080"
     generate()
     deadline = time.monotonic() + 120

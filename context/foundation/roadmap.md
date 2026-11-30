@@ -40,7 +40,8 @@ Wspólne klasyfikacje publicznych pakietów, odseparowane dane organizacji i rap
 | C | Lokalny import, podgląd i aktywacja katalogu | B | planned |
 | DT 1–3 | Ręczna synchronizacja projektów i raport | A; mocki do czasu potwierdzenia kontraktu DT | implemented on mocks |
 | DT 4 | Synchronizacja okresowa i eksploatacja | DT 1–3; domyślnie wyłączona do pilotażu | implemented on mocks |
-| D / DT 5 | Pilotaż i pomiary | C, DT 1–4, kontrakt organizacji | planned |
+| DT 5 technical | Odbiór techniczny: aktualizacja, awaria, restart, harmonogram | DT 1–4; rzeczywisty DT 5.2.2 i własne BOM-y | verified; 13 scenarios pass |
+| D / DT 5 product | Pilotaż organizacji i ocena raportów | C, DT 1–4, środowisko organizacji | planned |
 | E | Firmowe OIDC, jeśli wymagane do pilotażu | Uzgodniony IdP | planned |
 
 Najbliższy wycinek: [local-classification-model](../changes/local-classification-model/plan.md).
