@@ -1,6 +1,6 @@
 # Shelfmark — centralna wiedza, lokalne dane organizacji
 
-Status: projekt do implementacji etapami. Data: 2026-11-29.
+Status: implementacja etapami — lokalny model A oraz techniczny Catalog Server B są zaimplementowane. Aktualizacja: 2026-11-30. Pobieranie i aktywacja C pozostają osobnym kolejnym wycinkiem.
 
 ## Decyzja architektoniczna
 

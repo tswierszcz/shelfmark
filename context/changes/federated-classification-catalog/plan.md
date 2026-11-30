@@ -2,7 +2,7 @@
 
 ## Cel
 
-Wdrożyć architekturę opisaną w [design.md](design.md): wspólna wiedza o publicznych bibliotekach, lokalne dane firm, aktualizacje bez utraty korekt i integracja DT korzystająca z tej wiedzy. Plan nie obejmuje rozpoczętej implementacji ani zgody na wdrożenie produkcyjne.
+Wdrożyć architekturę opisaną w [design.md](design.md): wspólna wiedza o publicznych bibliotekach, lokalne dane firm, aktualizacje bez utraty korekt i integracja DT korzystająca z tej wiedzy. Implementacja etapów jest opisana w Progress i wynikach poniżej; plan nie stanowi zgody na wdrożenie produkcyjne.
 
 ## Kolejność i zależności
 
@@ -104,10 +104,28 @@ Nowe listy API zwracają `[]`; UI używa `?? []`. Tokeny motywu zamiast surowych
 
 ## Progress
 
-- [x] Projekt architektury i plan etapów zapisane w repo; implementacja nie rozpoczęta.
+- [x] Projekt architektury i plan etapów zapisane w repo.
 - [ ] A. Lokalny model klasyfikacji — kod i weryfikacja lokalna ukończone w [local-classification-model](../local-classification-model/plan.md); przed wdrożeniem pozostaje migracja na kopii rzeczywistej bazy.
-- [ ] B. Catalog Server i pierwsze wydanie.
+- [x] B. Techniczny Catalog Server, podpisane wydania, przegląd i dystrybucja — pierwsze wydania syntetyczne zweryfikowane lokalnie. Realny publiczny seed pozostaje zbiorem propozycji do jawnego przeglądu przed publikacją produkcyjną.
 - [ ] C. Lokalna synchronizacja i aktywacja.
 - [ ] D. Integracja DT i pilotaż całości.
 - [ ] E. Firmowe logowanie OIDC, termin zależny od wymagań organizacji.
 - [ ] F. Osobne plany rozszerzeń po pomiarach.
+
+
+## Wynik etapu B — 2026-11-30
+
+Dodano osobne `cmd/catalog-server` i `cmd/catalogctl`, bazę katalogu z własną parą migracji 0001/ledgerem oraz wspólny, mały `catalogprotocol` bez zależności od projektów, sesji czy DT. Zmiana nie przełącza istniejącego obrazu/wdrożenia. Oba runnery migracji mają wspólną blokadę sesyjną i odmowę użycia bazy drugiej aplikacji, również przy jednoczesnym starcie na pustej bazie i przy markerze w innym schemacie.
+
+CLI importuje propozycje, pokazuje ich generation i umożliwia jawny przegląd/wycofanie. Nowa propozycja nie zmienia zatwierdzonego headu, a nieaktualna generation nie może zostać zatwierdzona. Publikacja serializuje odczyt/seq, zapisuje niezmienne bajty i podpis Ed25519. Pełny snapshot reviewed/withdrawn zawiera taksonomię, dowody i complete category sets. Jawne wycofanie ma pusty zestaw, bez reaktywacji wcześniejszej wiedzy. Wersja taksonomii jest digestem jej treści. Manifest envelope przenosi oryginalne bajty, a weryfikator sprawdza zaufany klucz, schemat, allowlistę, rozmiary, SHA-256 i referencje.
+
+HTTP udostępnia tylko latest/manifest/dwa pliki i health. Token instalacji ma 256 losowych bitów; baza przechowuje tylko SHA-256, scope, expiry i revocation. Każde pobranie, w tym If-None-Match/304, wymaga aktywnego `catalog:read`. Dwie instalacje otrzymują identyczne bajty i nie mają tras metadanych innych kont. Brak tras SBOM/projektów/użytkowników organizacji. Klucze podpisujące i jednorazowe tokeny są dostarczane do nowych prywatnych plików, bez wypisywania sekretów na stdout.
+
+Publiczny seed to trzy **propozycje** (Commons Lang, Guava, SLF4J) na podstawie oficjalnych źródeł, bez automatycznego importu ani zatwierdzenia. Test CLI opublikował wyłącznie syntetyczną klasyfikację; nie przedstawia jej jako produkcyjnej wiedzy publicznej. Procedury i ograniczenia v1: [docs/catalog-server.md](../../../docs/catalog-server.md).
+
+Lokalny smoke `python3 tools/catalog-server/smoke.py` — PASS: rzeczywiste binaria CLI/HTTP, baza Postgres, niewidoczność propozycji w wydaniu, syntetyczny reviewed release, dwie instalacje, digests/ETag, revoke/disable i brak tokenów w logach. Testy Go obejmują dodatkowo weryfikację Ed25519 z odtworzonych odpowiedzi HTTP, kontrolę scope/expiry/rotation, immutable release, stale review, rollback migracji i tożsamość baz. Detektor wyścigów dla protokołu/serwera/CLI — PASS. `cd backend && go vet ./... && go test ./...` — PASS, catalog 264,4 s, rzeczywiste tymczasowe kontenery Postgres. Po końcowym doprecyzowaniu odmowy niepoprawnego token ID ponowiono testy protokołu/serwera/CLI. Pierwsza próba bramki wykryła regresję bezpiecznego komunikatu parse-error DATABASE_URL; poprawiono kolejność walidacji i ponowiono bramkę w całości.
+
+Następny wycinek C: klient pobierania z jawnie skonfigurowanym trust anchorem, staging i podgląd, transakcyjna aktywacja/rollback oraz UI administratora. Aktualizacja źródła klasyfikacji nie powinna zwiększać inwentarza organizacji ani tracić lokalnych korekt. W tym wycinku nie dodano jeszcze pobierania/aktywacji do instancji organizacji i nie twierdzimy, że samo uruchomienie centrali zwiększa pokrycie raportów.
+
+
+Dodatkowa regresja aplikacji organizacji: `CI=1 CLASSIFICATION_MODE=legacy E2E_PORT=8187 npx playwright test tests/e2e/sbom-upload-report.spec.ts tests/e2e/project-delete.spec.ts --reporter=line` — PASS, 3 testy z auth setup, 15,4 s, wraz z produkcyjnym buildem SPA. Po zmianie importów i kontroli błędnego token ID: `go vet ./...` oraz testy db/protocol/server/CLI — PASS. Nie zmieniano plików frontendu ani zastosowanych migracji organizacji.
