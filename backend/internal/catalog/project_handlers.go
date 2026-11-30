@@ -100,10 +100,12 @@ type projectReportCategory struct {
 // library record.
 type projectReportLibrary struct {
 	Library
-	IsDirect       *bool                   `json:"is_direct"`
-	DependencyRole string                  `json:"dependency_role"`
-	RoleSource     string                  `json:"role_source"`
-	Categories     []projectReportCategory `json:"categories"`
+	ClassificationOrigin *string                 `json:"classification_origin"`
+	CatalogReleaseID     *string                 `json:"catalog_release_id"`
+	IsDirect             *bool                   `json:"is_direct"`
+	DependencyRole       string                  `json:"dependency_role"`
+	RoleSource           string                  `json:"role_source"`
+	Categories           []projectReportCategory `json:"categories"`
 }
 
 // ProjectReportHandler returns a handler for GET
@@ -153,6 +155,7 @@ func ProjectReportHandler(store *Store) http.HandlerFunc {
 						GithubRepo: row.GithubRepo,
 						Status:     row.Status,
 					},
+					ClassificationOrigin: row.ClassificationOrigin, CatalogReleaseID: row.CatalogReleaseID,
 					IsDirect:       roleDirect(row.DependencyRole),
 					DependencyRole: row.DependencyRole, RoleSource: row.RoleSource,
 					Categories: []projectReportCategory{},

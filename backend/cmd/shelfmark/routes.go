@@ -16,6 +16,7 @@ import (
 // by auth.RequireRole before the handler runs) works with nil dependencies.
 type deps struct {
 	DependencyTrack *integrations.DependencyTrack
+	PublicCatalog   *integrations.PublicCatalog
 	Pool            *pgxpool.Pool
 	Users           *auth.UsersStore
 	Catalog         *catalog.Store
@@ -61,6 +62,10 @@ func routes(d deps) []route {
 		{"GET", "/api/organization/libraries", architectViewer, catalog.ListOrganizationLibrariesHandler(d.Catalog)},
 		{"POST", "/api/organization/libraries/{libraryID}/categories/{categoryID}/strategic", architect, catalog.MarkStrategicHandler(d.Catalog)},
 		{"DELETE", "/api/organization/libraries/{libraryID}/categories/{categoryID}/strategic", architect, catalog.UnmarkStrategicHandler(d.Catalog)},
+		{"GET", "/api/public-catalog", everyone, http.HandlerFunc(d.PublicCatalog.Status)},
+		{"POST", "/api/public-catalog/fetch", admin, d.PublicCatalog.Handler("fetch")},
+		{"GET", "/api/public-catalog/releases/{id}/preview", adminArchitect, d.PublicCatalog.Handler("preview")},
+		{"POST", "/api/public-catalog/activate", admin, d.PublicCatalog.Handler("activate")},
 		{"GET", "/api/integrations/dependency-track", adminArchitect, http.HandlerFunc(d.DependencyTrack.Status)},
 		{"POST", "/api/integrations/dependency-track/check", admin, d.DependencyTrack.Handler("check")},
 		{"GET", "/api/integrations/dependency-track/projects", architect, d.DependencyTrack.Handler("list")},

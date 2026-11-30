@@ -52,6 +52,12 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
       timeout: 180_000,
       env: {
+        PUBLIC_CATALOG_URL: '',
+        PUBLIC_CATALOG_SOURCE_ID: '',
+        PUBLIC_CATALOG_TOKEN_FILE: '',
+        PUBLIC_CATALOG_TRUSTED_KEYS_FILE: '',
+        PUBLIC_CATALOG_ALLOW_HTTP: 'false',
+        PUBLIC_CATALOG_CHECK_INTERVAL: '',
         PORT: String(PORT),
         STATIC_DIR: '../web/build/client',
         // A separate local database keeps E2E data out of the dev database.

@@ -102,3 +102,46 @@ From the repository root, `python3 tools/catalog-server/smoke.py` builds/runs th
 Back up the catalog database and signing-key material separately from organization backups. Retain immutable releases referenced by installations; garbage collection is deliberately absent from v1. Catalog migration down loses this catalog's proposals, review history, releases and credential digests and is an operator-only destructive rollback; it does not touch organization tables. The existing Fly image/deploy workflow still builds only `cmd/shelfmark`; deploying a catalog instance is a separate explicit operation.
 
 Protocol reference: [RFC 9110 If-None-Match](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2). Public seed evidence: [Commons Lang](https://commons.apache.org/proper/commons-lang/), [Guava](https://github.com/google/guava), [SLF4J](https://www.slf4j.org/manual.html).
+
+## Organization download, preview and activation (stage C)
+
+Organization Server now provides `/public-catalog` (Knowledge in navigation). Configure it with `CLASSIFICATION_MODE=organization` and:
+
+- `PUBLIC_CATALOG_URL`: catalog origin or reverse-proxy base prefix, for example `https://catalog.example.test`; the client appends fixed `/catalog/v1/...` paths.
+- `PUBLIC_CATALOG_SOURCE_ID`: stable logical catalog identity, unchanged when the same catalog moves URL. A retained cache is pinned to this identity; an unrelated catalog must not silently reuse its namespace.
+- `PUBLIC_CATALOG_TOKEN_FILE`: private regular file, normally mode 0600, holding this installation's token.
+- `PUBLIC_CATALOG_TRUSTED_KEYS_FILE`: JSON map of trusted signing key IDs to public PKIX PEM file paths. Prefer absolute paths, e.g. `{"catalog-2026":"/private/catalog/public.pem"}`. These are operator-provisioned local trust anchors, not files downloaded from the service.
+- `PUBLIC_CATALOG_ALLOW_HTTP`: false by default; explicit local-test/internal exception. HTTPS uses system CA verification with no bypass.
+- `PUBLIC_CATALOG_CHECK_INTERVAL`: empty/0 by default; optional Go duration 5m–720h periodically downloads into staging only. First background check occurs after the interval. It never activates automatically.
+
+All settings absent disables synchronization while preserving retained active classifications. Partial/invalid configuration fails startup with a safe error. Source availability is not checked at startup. Token/key changes take effect on restart; retain old trusted keys while old releases remain eligible for rollback. Removing a key prevents future preview/activation of releases signed by it, but does not erase already activated local knowledge.
+
+The client sends only GETs to the fixed latest, manifest and two full-channel artifact paths, with no project names, PURLs, inventory, query parameters or request bodies. Redirects are refused, including same-host redirects. Each request has a 20 s limit; an overall download/activation handler has a two-minute budget. Active catalog handlers are cancelled with the service lifecycle during shutdown, including when periodic downloads are disabled, so their two-minute request budget cannot hold the database pool past graceful shutdown. Downloaded bytes are bounded after transport decompression. The signature is checked before fetching data files, then the complete bundle's schema, exact file set, hashes, references and pointer/manifest identity are checked again. No network I/O occurs in a database transaction. Concurrent requests in one process receive a safe busy response rather than duplicating work; database constraints/locks coordinate multiple processes.
+
+Migration **0011_public_catalog_cache** belongs to the organization database and keeps exact signed bytes, the highest verified sequence, active release pointer and activation audit. Stage writes are idempotent for identical release ID/sequence/content. Reusing either identity with different content or replaying a lower latest sequence is rejected. A rollback does not lower that high-water mark. Releases are retained, including the active and immediately previous releases in the status view. Retention/garbage collection is not implemented in this release.
+
+Admin workflow:
+
+1. Download latest for preview. A verified bundle enters staging; active categories and reports are untouched.
+2. Preview a retained release. The UI shows changed effective library category sets, preserved local/legacy decisions and standards that will require review. At most 100 changed libraries are displayed, with full counts. The preview digest binds the exact target manifest, active pointer, current library/classification revisions, effective categories and active strategic marks.
+3. Enter an activation reason and activate. The transaction takes the same projection lock as local corrections, new library versions and strategic confirmations, recomputes the preview, and refuses stale state with 409. It maps public taxonomy keys (never category names), replaces the public head set, reprojects current libraries, updates the active pointer and writes actor/reason audit atomically. A conflicting existing category name rolls the whole transaction back. Local/version/package/legacy overrides keep their priority.
+4. For an older release, inspect the rollback preview and explicitly confirm rollback with a reason. Retained signatures are verified against the current configured trust anchors. A previously suspended standard remains suspended after rollback until the architect explicitly confirms it; no automatic retire flags are restored.
+
+Architect can inspect status and impact but cannot fetch/activate. Viewer can inspect active/retained status and report provenance. Role checks are enforced by backend routes as well as the UI. Reports compute categories, strategic flags and public release/origin in one SQL snapshot, avoiding a mixture of old standards and newly activated categories. Each public classification identifies its source release; locally chosen rows identify local origin.
+
+A full snapshot's reviewed empty category set remains a deliberate decision; withdrawn/missing public records do not revive older public heads. Public category records are preserved for historical/local references, never repurposed by name or deleted during activation. Cache-only packages are inserted into package knowledge, **not** into `libraries` or project membership, so dashboard/portfolio inventory counts remain based on actual imports. New versions resolve from the active public head via the existing local trigger, without a package lookup on the network.
+
+Safe failures preserve active data: bad token, untrusted signature/key, oversized/corrupt/unsupported payload, source/identity conflict, sequence rollback, cancelled download, stale preview and activation transaction errors. Last download error/check time is local status metadata; raw upstream bodies and credential values are not returned. Disabling the remote service leaves login, reports, local corrections and imports available from the active cache. Migration down loses retained bundles/download metadata/activation audit but leaves effective public classification revisions and their release IDs; disable synchronization first and treat downgrade as an operator operation.
+
+Validation:
+
+```sh
+cd backend
+go test -race ./internal/catalog -run '^TestPublicCatalog' -count=1
+go test -race ./internal/catalogsync ./cmd/shelfmark -count=1
+cd ../web
+npm run typecheck
+npm test
+```
+
+From the repository root, `python3 tools/catalog-server/organization_smoke.py` provisions one real Catalog Server and two Organization Server processes with separate databases in a temporary Postgres, executes browser E2E (`web/playwright.catalog.config.ts`), then checks independent overrides, withdrawal, rollback, inventory counts, central outage and organization restart offline. It approves only synthetic fixtures. Credentials, logs and results stay in its private `/tmp/shelfmark-catalog-organizations-*` directory; all its servers/containers are stopped on completion. The ordinary Playwright configuration explicitly clears public-catalog settings so regression tests cannot accidentally use a configured organizational catalog.

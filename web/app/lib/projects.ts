@@ -25,6 +25,8 @@ export type ProjectReportLibrary = {
   status: string;
   is_direct: boolean | null;
   dependency_role?: "direct" | "transitive" | "unknown";
+  classification_origin?: "local" | "legacy" | "public" | null;
+  catalog_release_id?: string | null;
   role_source?: "graph" | "legacy" | "unknown";
   categories: ProjectReportCategory[];
 };
