@@ -5,6 +5,7 @@ export type ManagedProject = {
   name: string;
   version: string;
   enabled: boolean;
+  next_sync_at?: string | null;
   last_success_at: string | null;
   status: string;
   error_code: string | null;
@@ -14,7 +15,7 @@ export type ManagedProject = {
   empty_digest?: string;
   url?: string;
 };
-export type DTStatus = { configured: boolean; instance_id?: string; last_error?: string | null; projects: ManagedProject[] };
+export type DTStatus = { configured: boolean; sync_interval_seconds?: number; instance_id?: string; last_error?: string | null; projects: ManagedProject[] };
 export type DTProject = { uuid: string; name: string; version: string };
 export type DTPage = { projects: DTProject[]; total: number; page: number; page_size: number };
 
@@ -53,6 +54,7 @@ export function dtErrorMessage(code?: string | null): string {
     empty_confirmation_changed: "The empty inventory confirmation is no longer current; synchronize again",
     import_failed: "The inventory could not be saved; try again",
     disabled: "Synchronization was stopped",
+    recovery_exhausted: "Automatic recovery stopped after three interrupted attempts; synchronize manually to retry",
     lease_expired: "The previous attempt was interrupted and has been queued again",
     sync_disabled: "Enable synchronization before starting this project",
     project_not_selected: "Select this project before synchronizing it",

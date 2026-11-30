@@ -148,6 +148,23 @@ func TestConfigOptionalAndValidated(t *testing.T) {
 	if _, err := ConfigFromEnv(); err != nil {
 		t.Fatal(err)
 	}
+	for _, raw := range []string{"-1h", "30s", "invalid", "721h", "1.0001s"} {
+		t.Setenv("DEPENDENCY_TRACK_SYNC_INTERVAL", raw)
+		if _, err := ConfigFromEnv(); err == nil {
+			t.Fatalf("accepted interval %s", raw)
+		}
+	}
+	for _, raw := range []string{"", "0", "1m", "24h", "720h"} {
+		t.Setenv("DEPENDENCY_TRACK_SYNC_INTERVAL", raw)
+		c, err := ConfigFromEnv()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if raw == "24h" && c.SyncInterval != 24*time.Hour {
+			t.Fatal(c.SyncInterval)
+		}
+	}
+	t.Setenv("DEPENDENCY_TRACK_SYNC_INTERVAL", "")
 	for _, raw := range []string{"https://key:secret@example.test", "https://example.test?secret=bad", "file:///tmp/foo"} {
 		t.Setenv("DEPENDENCY_TRACK_API_URL", raw)
 		if _, err := ConfigFromEnv(); err == nil || strings.Contains(err.Error(), "secret") {

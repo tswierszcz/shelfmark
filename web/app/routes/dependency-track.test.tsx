@@ -42,6 +42,14 @@ describe("Dependency-Track integration", () => {
     expect(JSON.parse(confirmation?.[1].body as string)).toEqual({ accept_empty_digest: "empty-hash" });
   });
 
+  test("architect sees automatic schedule and next deadline", async () => {
+    renderRoute(DependencyTrack, { path: "/dependency-track", role: "architect", fetch: {
+      "GET /api/integrations/dependency-track": { body: { ...STATUS, sync_interval_seconds: 86400, projects: [{ ...PROJECT, next_sync_at: "2026-12-01T12:00:00Z" }] } },
+      "GET /api/integrations/dependency-track/projects": { body: PAGE },
+    } });
+    expect(await screen.findByText(/Automatic synchronization every 24 hours. Next:/)).toBeTruthy();
+  });
+
   test("active job disables duplicate sync and null lists are safe", async () => {
     renderRoute(DependencyTrack, { path: "/dependency-track", role: "architect", fetch: {
       "GET /api/integrations/dependency-track": { body: { ...STATUS, projects: [{ ...PROJECT, status: "running" }] } },

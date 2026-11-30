@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -35,6 +36,9 @@ func NewDependencyTrack(ctx context.Context, store *catalog.Store, config depend
 	}
 	d.Client = client
 	d.SourceID, err = store.EnsureIntegrationSource(ctx, config.InstanceID)
+	if err == nil {
+		err = store.ConfigureProjectSyncSchedule(ctx, d.SourceID, config.SyncInterval, time.Now())
+	}
 	return d, err
 }
 
@@ -46,24 +50,24 @@ func (d *DependencyTrack) Run(ctx context.Context) {
 	}
 	ticker := time.NewTicker(time.Second)
 	defer ticker.Stop()
-	sweep := time.NewTicker(time.Minute)
-	defer sweep.Stop()
+	var maintenance sync.WaitGroup
+	maintenance.Go(func() {
+		sweep := time.NewTicker(time.Minute)
+		defer sweep.Stop()
+		for {
+			d.maintain(ctx, time.Now())
+			select {
+			case <-ctx.Done():
+				return
+			case <-sweep.C:
+			}
+		}
+	})
+	defer maintenance.Wait()
 	for {
 		select {
 		case <-ctx.Done():
 			return
-		case <-sweep.C:
-			libs, err := d.Store.ListStuckLibraries(ctx, catalog.StuckLibraryAge)
-			if err != nil {
-				slog.Warn("DT classification recovery unavailable")
-			} else {
-				for _, lib := range libs {
-					if err := d.Store.ResolveLibrary(ctx, lib.ID); err != nil {
-						slog.Warn("DT local classification recovery unavailable")
-						break
-					}
-				}
-			}
 		case <-ticker.C:
 		}
 		if err := d.Store.RecoverProjectSyncs(ctx, d.SourceID); err != nil {
@@ -81,7 +85,37 @@ func (d *DependencyTrack) Run(ctx context.Context) {
 		d.process(ctx, *r)
 	}
 }
+
+// Maintenance has its own budget and runs independently of slow DT requests.
+func (d *DependencyTrack) maintain(parent context.Context, now time.Time) {
+	ctx, cancel := context.WithTimeout(parent, 30*time.Second)
+	defer cancel()
+	if n, err := d.Store.ScheduleProjectSyncs(ctx, d.SourceID, now); err != nil {
+		slog.Warn("DT scheduling unavailable", "source_id", d.SourceID)
+	} else if n > 0 {
+		slog.Info("DT scheduled syncs", "source_id", d.SourceID, "count", n)
+	}
+	if n, err := d.Store.PruneProjectSyncRuns(ctx, d.SourceID, now); err != nil {
+		slog.Warn("DT history retention unavailable", "source_id", d.SourceID)
+	} else if n > 0 {
+		slog.Info("DT history pruned", "source_id", d.SourceID, "count", n)
+	}
+	libs, err := d.Store.ListStuckLibraries(ctx, catalog.StuckLibraryAge)
+	if err != nil {
+		slog.Warn("DT classification recovery unavailable")
+		return
+	}
+	for _, lib := range libs {
+		if err := d.Store.ResolveLibrary(ctx, lib.ID); err != nil {
+			slog.Warn("DT local classification recovery unavailable")
+			return
+		}
+	}
+}
 func (d *DependencyTrack) process(ctx context.Context, r catalog.SyncRun) {
+	started := time.Now()
+	logger := slog.With("source_id", d.SourceID, "project_source_id", r.ProjectSourceID, "run_id", r.ID, "reason", r.Reason, "recovery_count", r.RecoveryCount)
+	logger.Info("DT sync started")
 	attempt, cancel := context.WithTimeout(ctx, 2*time.Minute)
 	defer cancel()
 	p, err := d.Client.Project(attempt, r.ExternalUUID)
@@ -109,6 +143,7 @@ func (d *DependencyTrack) process(ctx context.Context, r catalog.SyncRun) {
 	}
 	if err != nil {
 		if ctx.Err() != nil {
+			logger.Info("DT sync interrupted", "duration_ms", time.Since(started).Milliseconds())
 			return
 		}
 		if code == "" {
@@ -121,9 +156,12 @@ func (d *DependencyTrack) process(ctx context.Context, r catalog.SyncRun) {
 			digest = &inventory.Digest
 		}
 		if e := d.Store.FailProjectSync(failureCtx, r, code, digest); e != nil && !errors.Is(e, catalog.ErrStaleSync) {
-			slog.Warn("DT failed to record sync result", "run_id", r.ID)
+			logger.Warn("DT failed to record sync result")
 		}
+		logger.Warn("DT sync failed", "error_code", code, "duration_ms", time.Since(started).Milliseconds())
+		return
 	}
+	logger.Info("DT sync succeeded", "duration_ms", time.Since(started).Milliseconds(), "component_count", inventory.ComponentCount, "imported_count", len(inventory.Libraries), "skipped_count", len(inventory.Skipped), "unknown_count", inventory.UnknownCount)
 }
 func jsonResponse(w http.ResponseWriter, status int, value any) {
 	w.Header().Set("Content-Type", "application/json")
@@ -156,7 +194,7 @@ func (d *DependencyTrack) Status(w http.ResponseWriter, r *http.Request) {
 			jsonResponse(w, 500, map[string]string{"error": "status_unavailable"})
 			return
 		}
-		jsonResponse(w, 200, map[string]any{"configured": true, "instance_id": d.Config.InstanceID, "compatibility": "unverified", "last_error": code, "projects": []catalog.ManagedProject{}})
+		jsonResponse(w, 200, map[string]any{"configured": true, "instance_id": d.Config.InstanceID, "compatibility": "unverified", "sync_interval_seconds": int64(d.Config.SyncInterval / time.Second), "last_error": code, "projects": []catalog.ManagedProject{}})
 		return
 	}
 	projects, err := d.Store.ListManagedProjects(r.Context(), d.SourceID)
@@ -167,7 +205,7 @@ func (d *DependencyTrack) Status(w http.ResponseWriter, r *http.Request) {
 	for i := range projects {
 		projects[i].URL = d.Config.ProjectURL(projects[i].UUID)
 	}
-	jsonResponse(w, 200, map[string]any{"configured": true, "instance_id": d.Config.InstanceID, "compatibility": "unverified", "projects": projects})
+	jsonResponse(w, 200, map[string]any{"configured": true, "instance_id": d.Config.InstanceID, "compatibility": "unverified", "sync_interval_seconds": int64(d.Config.SyncInterval / time.Second), "projects": projects})
 }
 func (d *DependencyTrack) Handler(action string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {

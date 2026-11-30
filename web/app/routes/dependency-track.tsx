@@ -100,6 +100,7 @@ function Content() {
                     <li key={project.uuid} className="space-y-2 border-b border-rule pb-4">
                       <h3 className="font-medium">{project.name} · {project.version || "No version"}</h3>
                       <p className="text-sm">Inventory: {project.status}. Last success: {project.last_success_at ? new Date(project.last_success_at).toLocaleString() : "Never"}.</p>
+                      <p className="text-sm text-ink-faint">{!project.enabled ? "Synchronization stopped." : status.sync_interval_seconds ? `Automatic synchronization every ${status.sync_interval_seconds / 3600} hours. Next: ${project.next_sync_at ? new Date(project.next_sync_at).toLocaleString() : "Waiting for schedule"}.` : "Automatic synchronization is disabled."}</p>
                       <p className="text-sm text-ink-faint">{project.imported_count} libraries imported; {project.skipped_count} components skipped (only Maven is supported); {project.unknown_count} dependency roles unknown. Classification is a separate step; unknown libraries need local review.</p>
                       {project.error_code && <p className="text-sm text-destructive">{dtErrorMessage(project.error_code)}. The last successful inventory is retained.</p>}
                       <div className="flex flex-wrap items-center gap-2">

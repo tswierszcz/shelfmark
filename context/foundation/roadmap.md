@@ -39,7 +39,8 @@ Wspólne klasyfikacje publicznych pakietów, odseparowane dane organizacji i rap
 | B | Osobny Catalog Server i podpisane snapshoty | A | planned |
 | C | Lokalny import, podgląd i aktywacja katalogu | B | planned |
 | DT 1–3 | Ręczna synchronizacja projektów i raport | A; mocki do czasu potwierdzenia kontraktu DT | implemented on mocks |
-| D / DT 4–5 | Pilotaż, synchronizacja okresowa i pomiary | C, DT 1–3, kontrakt organizacji | planned |
+| DT 4 | Synchronizacja okresowa i eksploatacja | DT 1–3; domyślnie wyłączona do pilotażu | implemented on mocks |
+| D / DT 5 | Pilotaż i pomiary | C, DT 1–4, kontrakt organizacji | planned |
 | E | Firmowe OIDC, jeśli wymagane do pilotażu | Uzgodniony IdP | planned |
 
 Najbliższy wycinek: [local-classification-model](../changes/local-classification-model/plan.md).

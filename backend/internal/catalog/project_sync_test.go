@@ -274,6 +274,13 @@ func TestDependencyTrackMigration(t *testing.T) {
 		return string(b)
 	}
 	down, up := read("down"), read("up")
+	scheduleDown, err := os.ReadFile("../db/migrations/0010_dependency_track_schedule.down.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := pool.Exec(ctx, string(scheduleDown)); err != nil {
+		t.Fatal(err)
+	}
 	if _, err := pool.Exec(ctx, down); err != nil {
 		t.Fatal(err)
 	}
@@ -290,6 +297,13 @@ func TestDependencyTrackMigration(t *testing.T) {
 		t.Fatal(err)
 	}
 	if _, err := pool.Exec(ctx, up); err != nil {
+		t.Fatal(err)
+	}
+	scheduleUp, err := os.ReadFile("../db/migrations/0010_dependency_track_schedule.up.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := pool.Exec(ctx, string(scheduleUp)); err != nil {
 		t.Fatal(err)
 	}
 	report, err := s.ProjectReport(ctx, project)

@@ -14,6 +14,7 @@ type ManagedProject struct {
 	UUID        string     `json:"uuid"`
 	Name        string     `json:"name"`
 	Version     string     `json:"version"`
+	NextSync    *time.Time `json:"next_sync_at"`
 	Enabled     bool       `json:"enabled"`
 	LastSuccess *time.Time `json:"last_success_at"`
 	Status      string     `json:"status"`
@@ -26,6 +27,8 @@ type ManagedProject struct {
 }
 type SyncRun struct {
 	ID              string     `json:"id"`
+	Reason          string     `json:"reason"`
+	RecoveryCount   int        `json:"-"`
 	ProjectSourceID string     `json:"project_source_id"`
 	Status          string     `json:"status"`
 	CreatedAt       time.Time  `json:"created_at"`
@@ -71,7 +74,7 @@ func (s *Store) SelectManagedProject(ctx context.Context, source, uuid, name, ve
 	return id, tx.Commit(ctx)
 }
 func (s *Store) ListManagedProjects(ctx context.Context, source string) ([]ManagedProject, error) {
-	rows, err := s.pool.Query(ctx, `SELECT ps.id,ps.project_id,ps.external_uuid,ps.source_name,ps.source_version,ps.enabled,ps.last_success_at,
+	rows, err := s.pool.Query(ctx, `SELECT ps.id,ps.project_id,ps.external_uuid,ps.source_name,ps.source_version,ps.enabled,ps.last_success_at,ps.next_sync_at,
  COALESCE(r.status,'not_synced'),r.error_code,ps.imported_count,ps.skipped_count,ps.unknown_count,ps.empty_digest
  FROM project_sources ps LEFT JOIN LATERAL(SELECT status,error_code FROM project_sync_runs WHERE project_source_id=ps.id ORDER BY created_at DESC,id DESC LIMIT 1)r ON true
  WHERE ps.source_id=$1 ORDER BY ps.source_name,ps.source_version,ps.external_uuid`, source)
@@ -82,7 +85,7 @@ func (s *Store) ListManagedProjects(ctx context.Context, source string) ([]Manag
 	result := make([]ManagedProject, 0)
 	for rows.Next() {
 		var p ManagedProject
-		if err := rows.Scan(&p.ID, &p.ProjectID, &p.UUID, &p.Name, &p.Version, &p.Enabled, &p.LastSuccess, &p.Status, &p.ErrorCode, &p.Imported, &p.Skipped, &p.Unknown, &p.EmptyDigest); err != nil {
+		if err := rows.Scan(&p.ID, &p.ProjectID, &p.UUID, &p.Name, &p.Version, &p.Enabled, &p.LastSuccess, &p.NextSync, &p.Status, &p.ErrorCode, &p.Imported, &p.Skipped, &p.Unknown, &p.EmptyDigest); err != nil {
 			return nil, err
 		}
 		result = append(result, p)
@@ -127,7 +130,7 @@ func (s *Store) SetManagedProjectEnabled(ctx context.Context, source, uuid strin
 	}
 	defer tx.Rollback(ctx)
 	var id string
-	if err = tx.QueryRow(ctx, `UPDATE project_sources SET enabled=$3 WHERE source_id=$1 AND external_uuid=$2 RETURNING id`, source, uuid, enabled).Scan(&id); err != nil {
+	if err = tx.QueryRow(ctx, `UPDATE project_sources SET enabled=$3,next_sync_at=NULL WHERE source_id=$1 AND external_uuid=$2 RETURNING id`, source, uuid, enabled).Scan(&id); err != nil {
 		return err
 	}
 	if !enabled {
@@ -143,11 +146,11 @@ func (s *Store) RecoverProjectSyncs(ctx context.Context, source string) error {
  AND EXISTS(SELECT 1 FROM project_sync_runs r WHERE r.project_source_id=ps.id AND r.status='running' AND r.lease_until<=now())
  FOR UPDATE OF ps SKIP LOCKED
  ), expired AS (
- UPDATE project_sync_runs r SET status='interrupted',error_code='lease_expired',finished_at=now()
+ UPDATE project_sync_runs r SET status='interrupted',error_code=CASE WHEN recovery_count>=2 THEN 'recovery_exhausted' ELSE 'lease_expired' END,finished_at=now()
  FROM locked_sources ps WHERE r.project_source_id=ps.id AND r.status='running' AND r.lease_until<=now()
- RETURNING r.project_source_id,r.requested_by,r.accepted_empty_digest)
- INSERT INTO project_sync_runs(project_source_id,requested_by,accepted_empty_digest)
- SELECT e.project_source_id,e.requested_by,e.accepted_empty_digest FROM expired e JOIN locked_sources ps ON ps.id=e.project_source_id WHERE ps.enabled`, source)
+ RETURNING r.project_source_id,r.requested_by,r.accepted_empty_digest,r.reason,r.recovery_count)
+ INSERT INTO project_sync_runs(project_source_id,requested_by,accepted_empty_digest,reason,recovery_count)
+ SELECT e.project_source_id,e.requested_by,e.accepted_empty_digest,e.reason,e.recovery_count+1 FROM expired e JOIN locked_sources ps ON ps.id=e.project_source_id WHERE ps.enabled AND e.recovery_count<2`, source)
 	return err
 }
 func (s *Store) ClaimProjectSync(ctx context.Context, source string) (*SyncRun, error) {
@@ -157,8 +160,8 @@ func (s *Store) ClaimProjectSync(ctx context.Context, source string) (*SyncRun, 
 	}
 	defer tx.Rollback(ctx)
 	var r SyncRun
-	err = tx.QueryRow(ctx, `SELECT r.id,r.project_source_id,ps.external_uuid,r.accepted_empty_digest FROM project_sync_runs r JOIN project_sources ps ON ps.id=r.project_source_id
- WHERE ps.source_id=$1 AND ps.enabled AND r.status='queued' ORDER BY r.created_at,r.id LIMIT 1 FOR UPDATE OF r SKIP LOCKED`, source).Scan(&r.ID, &r.ProjectSourceID, &r.ExternalUUID, &r.AcceptedEmpty)
+	err = tx.QueryRow(ctx, `SELECT r.id,r.project_source_id,ps.external_uuid,r.accepted_empty_digest,r.reason,r.recovery_count FROM project_sync_runs r JOIN project_sources ps ON ps.id=r.project_source_id
+ WHERE ps.source_id=$1 AND ps.enabled AND r.status='queued' ORDER BY r.created_at,r.id LIMIT 1 FOR UPDATE OF r SKIP LOCKED`, source).Scan(&r.ID, &r.ProjectSourceID, &r.ExternalUUID, &r.AcceptedEmpty, &r.Reason, &r.RecoveryCount)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, nil
 	}
@@ -220,7 +223,7 @@ func (s *Store) FinalizeProjectSync(ctx context.Context, r SyncRun, name, versio
 		if inventory.ComponentCount > 0 {
 			return ErrUnsupportedInventory
 		}
-		if r.AcceptedEmpty == nil || *r.AcceptedEmpty != inventory.Digest {
+		if r.Reason == "scheduled" || r.AcceptedEmpty == nil || *r.AcceptedEmpty != inventory.Digest {
 			return ErrEmptyInventory
 		}
 	}
@@ -246,7 +249,7 @@ func (s *Store) FinalizeProjectSync(ctx context.Context, r SyncRun, name, versio
 	return tx.Commit(ctx)
 }
 func (s *Store) ProjectSyncRuns(ctx context.Context, projectID string) ([]SyncRun, error) {
-	rows, err := s.pool.Query(ctx, `SELECT r.id,r.project_source_id,r.status,r.created_at,r.finished_at,r.error_code,r.imported_count,r.skipped_count,r.unknown_count
+	rows, err := s.pool.Query(ctx, `SELECT r.id,r.project_source_id,r.status,r.reason,r.created_at,r.finished_at,r.error_code,r.imported_count,r.skipped_count,r.unknown_count
  FROM project_sync_runs r JOIN project_sources ps ON ps.id=r.project_source_id WHERE ps.project_id=$1 ORDER BY r.created_at DESC,r.id DESC LIMIT 50`, projectID)
 	if err != nil {
 		return nil, err
@@ -255,7 +258,7 @@ func (s *Store) ProjectSyncRuns(ctx context.Context, projectID string) ([]SyncRu
 	result := make([]SyncRun, 0)
 	for rows.Next() {
 		var r SyncRun
-		if err := rows.Scan(&r.ID, &r.ProjectSourceID, &r.Status, &r.CreatedAt, &r.FinishedAt, &r.ErrorCode, &r.Imported, &r.Skipped, &r.Unknown); err != nil {
+		if err := rows.Scan(&r.ID, &r.ProjectSourceID, &r.Status, &r.Reason, &r.CreatedAt, &r.FinishedAt, &r.ErrorCode, &r.Imported, &r.Skipped, &r.Unknown); err != nil {
 			return nil, err
 		}
 		result = append(result, r)

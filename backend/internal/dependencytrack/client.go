@@ -18,6 +18,7 @@ import (
 type Config struct {
 	APIURL, UIURL, APIKey, InstanceID string
 	AllowHTTP                         bool
+	SyncInterval                      time.Duration
 }
 
 func ConfigFromEnv() (Config, error) {
@@ -31,9 +32,13 @@ func ConfigFromEnv() (Config, error) {
 		c.AllowHTTP = v
 	}
 	if interval := os.Getenv("DEPENDENCY_TRACK_SYNC_INTERVAL"); interval != "" && interval != "0" {
-		return c, errors.New("periodic DT sync is not available yet; leave DEPENDENCY_TRACK_SYNC_INTERVAL empty")
+		v, err := time.ParseDuration(interval)
+		if err != nil || v < time.Minute || v > 30*24*time.Hour || v%time.Second != 0 {
+			return c, errors.New("DEPENDENCY_TRACK_SYNC_INTERVAL must be 0 or a whole-second duration between 1m and 720h")
+		}
+		c.SyncInterval = v
 	}
-	if c.APIURL == "" && c.APIKey == "" && c.InstanceID == "" && c.UIURL == "" && !c.AllowHTTP {
+	if c.APIURL == "" && c.APIKey == "" && c.InstanceID == "" && c.UIURL == "" && !c.AllowHTTP && c.SyncInterval == 0 {
 		return c, nil
 	}
 	if c.APIURL == "" || strings.TrimSpace(c.APIKey) == "" || strings.TrimSpace(c.InstanceID) == "" {
