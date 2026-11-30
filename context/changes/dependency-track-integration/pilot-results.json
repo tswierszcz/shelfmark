@@ -1,0 +1,90 @@
+{
+  "dt_version": "5.2.2",
+  "classification_mode": "organization",
+  "synthetic_only": true,
+  "result": "pass",
+  "events": [
+    {
+      "scenario": "initial-full-graph",
+      "result": "pass",
+      "libraries": 3,
+      "unknown": 0,
+      "classified": 0,
+      "skipped": 0,
+      "seconds": 0.524
+    },
+    {
+      "scenario": "initial-no-graph",
+      "result": "pass",
+      "libraries": 3,
+      "unknown": 3,
+      "classified": 0,
+      "skipped": 0,
+      "seconds": 1.02
+    },
+    {
+      "scenario": "initial-mixed",
+      "result": "pass",
+      "libraries": 3,
+      "unknown": 0,
+      "classified": 0,
+      "skipped": 1,
+      "seconds": 1.02
+    },
+    {
+      "scenario": "update-preserves-local-decisions",
+      "result": "pass",
+      "libraries": 2,
+      "classified": 1,
+      "seconds": 0.526
+    },
+    {
+      "scenario": "upstream-outage-retains-report",
+      "result": "pass",
+      "error_code": "unavailable",
+      "seconds": 39.242
+    },
+    {
+      "scenario": "shelfmark-restarts-while-dt-unavailable",
+      "result": "pass",
+      "seconds": 0.92
+    },
+    {
+      "scenario": "retry-after-outage",
+      "result": "pass"
+    },
+    {
+      "scenario": "expired-lease-recovered-after-restart",
+      "result": "pass"
+    },
+    {
+      "scenario": "real-one-minute-scheduled-sync",
+      "result": "pass",
+      "reason": "scheduled",
+      "libraries": 3,
+      "seconds": 60.459
+    },
+    {
+      "scenario": "scheduled-empty-retains-report",
+      "result": "pass",
+      "accelerated_deadline": true
+    },
+    {
+      "scenario": "manual-empty-confirmation",
+      "result": "pass"
+    },
+    {
+      "scenario": "disabled-project-rejects-sync",
+      "result": "pass"
+    },
+    {
+      "scenario": "no-duplicate-libraries-or-secret-logs",
+      "result": "pass",
+      "catalog_libraries": 4
+    }
+  ],
+  "date": "2026-11-30",
+  "tested_backend_commit": "e40b3b0238c2c8d08efc705a26ffbfc94fb08e99",
+  "scope": "Local synthetic technical pilot; not an organizational production pilot",
+  "timing_method": "Enqueue to observed terminal state, with 0.5-second polling; scheduler includes a real one-minute interval"
+}

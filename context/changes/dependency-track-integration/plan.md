@@ -220,7 +220,8 @@ Nie wykonano połączenia z DT ani Artifactory organizacji, nie pobrano jej dany
 - [x] Faza 2: Klient DT i synchronizacja ręczna — kontrakt zweryfikowany na mockach, trwałe zadania, lease i odzyskiwanie.
 - [x] Faza 3: Interfejs integracji i raporty — role admin/architect/viewer, stany importu, metadane źródła i potwierdzenie pustego inwentarza.
 - [x] Faza 4: Synchronizacja okresowa i eksploatacja — opcjonalny harmonogram, retencja, ograniczone odzyskiwanie i logi.
-- [ ] Faza 5: Pilotaż i decyzja o rozszerzeniu.
+- [x] Faza 5 — odbiór techniczny na DT 5.2.2: pełny backend/API, aktualizacja, awaria, restarty, odzyskiwanie i rzeczywisty harmonogram; 13 scenariuszy PASS.
+- [ ] Faza 5 — pilotaż organizacji i ocena produktowa: środowisko docelowe, istniejąca baza i trafność raportów dla zespołów.
 
 ## Wynik wycinka ręcznej synchronizacji — 2026-11-29
 
@@ -260,3 +261,16 @@ Nie zmieniono konfiguracji produkcji ani nie wykonano połączenia z DT organiza
 Użytkownik zdecydował, aby użyć najnowszego stabilnego DT oraz samodzielnie pobrać lub wygenerować BOM-y. Ten zakres zastępuje wymóg danych organizacji jako warunku technicznej fazy 0. Wybrano **5.2.2**, potwierdzone przez GitHub Releases API i działający serwer. Dodano odizolowany compose, probe upload/eksport, pięć własnych wejść CycloneDX 1.5, ich rzeczywiste eksporty z DT i opcjonalny test klienta/importu na rzeczywistym DT. Szczegóły, uprawnienia i wyniki: [research.md](research.md), instrukcja: [README środowiska](../../../tools/dependency-track/README.md).
 
 Testy eksportów i live — PASS. Referencyjna faza 0 jest zamknięta; techniczny fragment fazy 5 obejmuje teraz rzeczywiste pobranie z DT i powtarzalny import pięciu UUID. Ocena raportów przez organizację, jej sieć/CA, istniejąca baza oraz pilotaż produkcyjny pozostają otwarte. W tym kroku nie zmieniano konfiguracji produkcji ani kontraktu adaptera: potwierdzono istniejące endpointy v1 na 5.2.2.
+
+
+## Odbiór techniczny pilotażu — 2026-11-30
+
+Uruchomiono `python3 tools/dependency-track/pilot.py`: pełny skompilowany backend Shelfmark, osobny Postgres 16, rzeczywisty DT 5.2.2 z Postgres 18 i samodzielnie wygenerowane BOM-y. Żądania przechodzą przez logowanie i publiczne API admin/architect/viewer oraz produkcyjny pracownik synchronizacji. Wynik: **13 scenariuszy PASS**; metryki: [pilot-results.json](pilot-results.json), procedura: [README](../../../tools/dependency-track/README.md#full-workerapi-technical-pilot).
+
+Potwierdzono ręczny import, unknown/pominięcia, zmianę składu i metadanych UUID, zachowanie lokalnej klasyfikacji i wyboru strategicznego, raport viewera po zatrzymaniu DT, start Shelfmark przy niedostępnym źródle, ponowienie po przywróceniu DT i odzyskanie wygasłego lease po restarcie. Jedno rzeczywiste wykonanie harmonogramu `1m` zakończyło się po 60,459 s. Następny termin został przyspieszony w testowej bazie, aby sprawdzić pusty scheduled bez kolejnego oczekiwania; odmowa zachowała raport. Ręczne potwierdzenie pustego składu wyczyściło wyłącznie membership. Wyłączony projekt odrzucił sync; katalog zawierał cztery unikalne biblioteki po zmianach, bez duplikatów. Log nie zawierał klucza DT ani hasła kont pilotażu.
+
+Czasy początkowych importów: 0,524 / 1,020 / 1,020 s; aktualizacja 0,526 s; błąd niedostępności DT 39,242 s w tej sieci; start Shelfmark przy awarii DT 0,920 s. To małe próbki i pomiar enqueue → zaobserwowany terminalny status (polling 0,5 s), nie benchmark przepustowości. Początkowe pokrycie klasyfikacji wyniosło 0/3 w każdej próbce bez cache katalogu; pojedyncza ręczna korekta dała 1/2 po aktualizacji. Brak grafu: 3/3 unknown. Mieszany BOM: 3/4 komponenty obsługiwane, 1/4 pominięty. Tryb `organization`, bez skonfigurowanego OpenRouter.
+
+**Decyzja o kolejnym zakresie:** gotowy jest odbiór techniczny konektora referencyjnego. Najpierw rozwijać aktywny cache klasyfikacji publicznych zgodnie z osobnym planem katalogu, bo sam import nie poprawia pokrycia wiedzy. Artifactory i webhooki pozostają poza tym wycinkiem. Nie włączono harmonogramu produkcyjnego. Ocena trafności konsolidacji wymaga rzeczywistego portfolio i architekta organizacji; syntetyczna kategoria/wybór strategiczny w teście sprawdzają trwałość decyzji, nie ich przydatność biznesową.
+
+Środowisko testowe zostało automatycznie usunięte po pilotażu. Zapisane fixtures w repo pozostają niezmienione; nowe wejścia, logi i manifest z lokalnym kluczem są w `/tmp/shelfmark-dt-pilot/`, poza repo. Poprzednie próby ujawniły dwa błędy skryptu (wybór po skróconej nazwie zamiast PURL i zbyt krótki limit oczekiwania); skrypt poprawiono i pełną weryfikację powtórzono od świeżych baz. Kod produkcyjny nie wymagał zmian.
