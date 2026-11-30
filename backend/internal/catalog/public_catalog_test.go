@@ -194,6 +194,9 @@ func TestPublicCatalogActivationAndRollback(t *testing.T) {
 	if _, err = pool.Exec(ctx, `UPDATE public_catalog_releases SET signature='corrupt' WHERE release_id='release-2'`); err != nil {
 		t.Fatal(err)
 	}
+	if err = s.StagePublicCatalog(ctx, "central", r2, keys); !errors.Is(err, ErrCatalogConflict) {
+		t.Fatal("claimed corrupted retained bytes were identical", err)
+	}
 	if _, err = s.PreviewPublicCatalog(ctx, "release-2", keys); err == nil {
 		t.Fatal("preview accepted corrupt cache")
 	}

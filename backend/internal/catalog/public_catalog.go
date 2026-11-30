@@ -94,10 +94,10 @@ func (s *Store) StagePublicCatalog(ctx context.Context, source string, b protoco
 	if meta.ReleaseSeq < highest {
 		return ErrCatalogRollback
 	}
-	var oldDigest string
-	err = tx.QueryRow(ctx, `SELECT encode(sha256(manifest),'hex') FROM public_catalog_releases WHERE release_id=$1 OR release_seq=$2`, meta.ReleaseID, meta.ReleaseSeq).Scan(&oldDigest)
+	var oldDigest, oldSignature, oldTaxonomy, oldClasses, oldKey, oldSource string
+	err = tx.QueryRow(ctx, `SELECT encode(sha256(manifest),'hex'),encode(sha256(signature),'hex'),encode(sha256(taxonomy),'hex'),encode(sha256(classifications),'hex'),key_id,source_id FROM public_catalog_releases WHERE release_id=$1 OR release_seq=$2`, meta.ReleaseID, meta.ReleaseSeq).Scan(&oldDigest, &oldSignature, &oldTaxonomy, &oldClasses, &oldKey, &oldSource)
 	if err == nil {
-		if oldDigest != protocol.Digest(b.Envelope.Manifest) {
+		if oldDigest != protocol.Digest(b.Envelope.Manifest) || oldSignature != protocol.Digest(b.Envelope.Signature) || oldTaxonomy != protocol.Digest(b.Files["taxonomy.json"]) || oldClasses != protocol.Digest(b.Files["classifications.json"]) || oldKey != b.Envelope.KeyID || oldSource != source {
 			return ErrCatalogConflict
 		}
 	} else if !errors.Is(err, pgx.ErrNoRows) {
@@ -171,6 +171,8 @@ func previewPublicTx(ctx context.Context, tx pgx.Tx, id string, seq int64, manif
 			rows.Close()
 			return result, err
 		}
+		// Compare sets in one canonical order, independent of database collation.
+		slices.Sort(v.Before)
 		v.After = append(make([]string, 0), target[v.Key]...)
 		slices.Sort(v.After)
 		if v.Origin == "local" || v.Origin == "legacy" {
