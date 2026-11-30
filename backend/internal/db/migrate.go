@@ -1,14 +1,18 @@
 package db
 
 import (
+	"context"
 	"embed"
 	"errors"
 	"fmt"
 	"net/url"
+	"time"
 
 	"github.com/golang-migrate/migrate/v4"
 	_ "github.com/golang-migrate/migrate/v4/database/pgx/v5" // registers the "pgx5" database driver
 	"github.com/golang-migrate/migrate/v4/source/iofs"
+
+	"github.com/tswierszcz/shelfmark/backend/internal/dbidentity"
 )
 
 //go:embed migrations
@@ -21,16 +25,23 @@ var migrationsFS embed.FS
 // this takes the connection string directly rather than an existing pool.
 // migrate.ErrNoChange (no pending migrations) is treated as success.
 func Migrate(databaseURL string) error {
-	sourceDriver, err := iofs.New(migrationsFS, "migrations")
-	if err != nil {
-		return fmt.Errorf("db: failed to load embedded migrations: %w", err)
-	}
-
 	// The url.Parse error echoes the input, which would put the password in
 	// logs, so it is deliberately dropped rather than wrapped.
 	dbURL, err := pgx5DatabaseURL(databaseURL)
 	if err != nil {
 		return errors.New("db: failed to parse DATABASE_URL")
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+	defer cancel()
+	release, err := dbidentity.Lock(ctx, databaseURL, "organization")
+	if err != nil {
+		return err
+	}
+	defer release()
+	sourceDriver, err := iofs.New(migrationsFS, "migrations")
+	if err != nil {
+		return fmt.Errorf("db: failed to load embedded migrations: %w", err)
 	}
 
 	m, err := migrate.NewWithSourceInstance("iofs", sourceDriver, dbURL)
