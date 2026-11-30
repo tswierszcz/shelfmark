@@ -1,0 +1,16 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:7f67039f-1ca7-518c-87f9-4b5c0920ebc9",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "synthetic-root",
+      "group": "com.shelfmark.fixture",
+      "name": "contract-demo",
+      "version": "empty"
+    }
+  },
+  "components": []
+}

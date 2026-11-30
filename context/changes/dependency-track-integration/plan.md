@@ -215,7 +215,7 @@ Nie wykonano połączenia z DT ani Artifactory organizacji, nie pobrano jej dany
 ## Progress
 
 - [x] Przygotowano plan na podstawie kodu i publicznej dokumentacji.
-- [ ] Faza 0: Potwierdzenie kontraktu na danych organizacji.
+- [x] Faza 0: Kontrakt referencyjny DT 5.2.2 i samodzielnie wygenerowane BOM-y — zgodnie z decyzją użytkownika; środowisko organizacji pozostaje osobnym odbiorem wdrożeniowym.
 - [x] Faza 1: Wspólny import i model danych — migracja 0009, atomowy import i role unknown.
 - [x] Faza 2: Klient DT i synchronizacja ręczna — kontrakt zweryfikowany na mockach, trwałe zadania, lease i odzyskiwanie.
 - [x] Faza 3: Interfejs integracji i raporty — role admin/architect/viewer, stany importu, metadane źródła i potwierdzenie pustego inwentarza.
@@ -253,3 +253,10 @@ Weryfikacja:
 - `CI=1 E2E_PORT=8187 npx playwright test --config playwright.dt.config.ts tests/e2e/dependency-track-sync.spec.ts --reporter=line` — PASS; 2 testy wraz z auth setup, 25,3 s. Lokalna baza Docker została uruchomiona przed testem. E2E sprawdza regresję ręcznego przepływu przy domyślnie wyłączonym harmonogramie; terminy i współbieżność harmonogramu sprawdzają testy Postgres.
 
 Nie zmieniono konfiguracji produkcji ani nie wykonano połączenia z DT organizacji. Fazy 0 i 5 pozostają otwarte: potwierdzenie kontraktu, próbki organizacji, test na kopii rzeczywistej bazy i pilotaż.
+
+
+## Wybór najnowszej wersji i własnych próbek — 2026-11-30
+
+Użytkownik zdecydował, aby użyć najnowszego stabilnego DT oraz samodzielnie pobrać lub wygenerować BOM-y. Ten zakres zastępuje wymóg danych organizacji jako warunku technicznej fazy 0. Wybrano **5.2.2**, potwierdzone przez GitHub Releases API i działający serwer. Dodano odizolowany compose, probe upload/eksport, pięć własnych wejść CycloneDX 1.5, ich rzeczywiste eksporty z DT i opcjonalny test klienta/importu na rzeczywistym DT. Szczegóły, uprawnienia i wyniki: [research.md](research.md), instrukcja: [README środowiska](../../../tools/dependency-track/README.md).
+
+Testy eksportów i live — PASS. Referencyjna faza 0 jest zamknięta; techniczny fragment fazy 5 obejmuje teraz rzeczywiste pobranie z DT i powtarzalny import pięciu UUID. Ocena raportów przez organizację, jej sieć/CA, istniejąca baza oraz pilotaż produkcyjny pozostają otwarte. W tym kroku nie zmieniano konfiguracji produkcji ani kontraktu adaptera: potwierdzono istniejące endpointy v1 na 5.2.2.

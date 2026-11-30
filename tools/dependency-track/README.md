@@ -1,0 +1,34 @@
+# Reference contract: Dependency-Track 5.2.2
+
+This disposable environment verifies Shelfmark against the stable DT release selected on 2026-11-30. It uses PostgreSQL 18 and the official `ghcr.io/dependencytrack/apiserver:5.2.2` image. It never uses organizational data. The internal Docker network blocks container egress; there is no public API binding or frontend. The probe resolves the dedicated API container's IP and connects from the Docker host. Run on a local Docker Engine host with container IP routing.
+
+```sh
+docker compose -f tools/dependency-track/compose.yaml up -d
+python3 tools/dependency-track/probe.py
+cd backend
+SHELFMARK_DT_LIVE_MANIFEST=/tmp/shelfmark-dt-5.2.2/live.json go test ./internal/catalog -run 'TestDependencyTrack(522Exports|Live)$' -count=1 -v
+```
+
+The probe creates synthetic CycloneDX 1.5 inputs, uploads them, waits for processing, exports inventory version 1.5 and captures the actual results in `backend/internal/catalog/testdata/dependency-track/5.2.2/`. It verifies two-item pagination with `X-Total-Count`, project metadata, and a dedicated API key with only `VIEW_PORTFOLIO`. A write using that key must return 403. The login account and password are disposable and specific to this environment. The generated API key stays in the mode-0600 runtime manifest under `/tmp`; do not commit that file. Repeated probes create another isolated set of projects within this disposable database and replace the captured samples.
+
+The Go live test uses Shelfmark's actual HTTP adapter against DT, then imports each retrieved inventory into a temporary PostgreSQL 16 container. It verifies separate UUID/version identities, repeat import without duplicate libraries, report contents, refusal of unconfirmed empty inventories and preservation after a recorded failure. Failure preservation here tests the store; upstream outage behavior is covered by the existing mock E2E. Ordinary CI runs `TestDependencyTrack522Exports` against the captured exports and skips the live test unless the manifest variable is explicitly set. No live DT is required for normal CI.
+
+| Sample | DT components | Shelfmark Maven libraries | Skipped | Direct | Transitive | Unknown |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| full-graph | 3 | 3 | 0 | 2 | 1 | 0 |
+| no-graph | 3 | 3 | 0 | 0 | 0 | 3 |
+| incomplete-graph | 3 | 3 | 0 | 2 | 1 | 0 |
+| mixed | 4 | 3 | 1 | 2 | 1 | 0 |
+| empty | 0 | 0 | 0 | 0 | 0 | 0 |
+
+DT rewrites component references to its own UUIDs and supplies dependency entries for all components. In the incomplete input the leaf entry is absent; DT emits an explicit leaf and Shelfmark consequently recognizes a complete graph. An input without graph edges remains unreachable from the exported root and all three roles stay unknown. These are observations for this exact release and these fixtures, not a guarantee of reconstructing missing edges in arbitrary inventories. The empty sample is parsed but cannot replace a report without manual digest confirmation.
+
+Stop and remove this disposable environment after testing:
+
+```sh
+docker compose -f tools/dependency-track/compose.yaml down -v
+```
+
+The database has no persistent named volume. Removing these containers removes only the synthetic contract data. This environment verifies the reference release; an organization's network, TLS/CA, access-control configuration and existing database migration remain deployment-specific checks.
+
+Sources: [5.2.2 release](https://github.com/DependencyTrack/dependency-track/releases/tag/5.2.2), [versioned BOM endpoint](https://github.com/DependencyTrack/dependency-track/blob/5.2.2/apiserver/src/main/java/org/dependencytrack/resources/v1/BomResource.java), [versioned project endpoint](https://github.com/DependencyTrack/dependency-track/blob/5.2.2/apiserver/src/main/java/org/dependencytrack/resources/v1/ProjectResource.java). `openapi-operations.json` is an excerpt of the GET operations from this running server's `/api/openapi.json`, not a standalone full schema; referenced schemas remain in the server's full specification.

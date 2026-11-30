@@ -1,6 +1,6 @@
-# Dependency-Track — kontrakt implementacji na mockach
+# Dependency-Track — kontrakt referencyjny 5.2.2
 
-Data: 2026-11-29. Stan: kontrakt publiczny i syntetyczne fixtures; zgodność z instancją organizacji niepotwierdzona. Nie wykonano połączenia z jej DT i nie pobrano danych ani sekretów.
+Aktualizacja: 2026-11-30. Zgodnie z decyzją użytkownika wybrano najnowsze stabilne wydanie **5.2.2** (opublikowane 2026-11-18) i samodzielnie wygenerowano syntetyczne BOM-y. Kontrakt został potwierdzony na rzeczywistej lokalnej instancji tego wydania, nie tylko na mockach. Nie korzystano z danych ani sekretów organizacji.
 
 ## Podstawa adaptera
 
@@ -24,7 +24,7 @@ Aktualizacja 2026-11-30: faza 4 dodaje opcjonalny harmonogram (`DEPENDENCY_TRACK
 
 ## Przed pilotem nadal wymagane
 
-OpenAPI i wersja faktycznej instancji, uprawnienia odczytu, topologia sieci/CA, dopuszczone przykłady BOM, projekty pilotażu i reprezentatywne wielkości. Faza 0 pozostaje otwarta. Migracja na fixture nie zastępuje sprawdzenia na odseparowanej kopii rzeczywistej bazy.
+Techniczna faza 0 dla wybranej wersji referencyjnej jest zakończona: 5.2.2, OpenAPI z działającego serwera, klucz VIEW_PORTFOLIO i samodzielnie wygenerowane dane. Przed wdrożeniem do organizacji pozostają jej sieć/CA, widoczność projektów, reprezentatywne wielkości oraz migracja na odseparowanej kopii rzeczywistej bazy. Nie blokują testów referencyjnej wersji ani pracy na syntetycznych próbkach.
 
 
 ## Dane do zamknięcia fazy 0 i uruchomienia pilotażu
@@ -38,4 +38,25 @@ OpenAPI i wersja faktycznej instancji, uprawnienia odczytu, topologia sieci/CA, 
 | Projekty i biblioteki wewnętrzne | Lista UUID/wersji pilotażu i reguła rozpoznawania współrzędnych wewnętrznych | Zatwierdzony zakres; lokalne `organization` bez automatycznych usług zewnętrznych |
 | Migracja i odbiór | Odseparowana kopia rzeczywistej bazy oraz porównanie raportu z eksportem DT | Migracje 0009/0010 przechodzą; ponowny import bez duplikatów; błąd zachowuje dane |
 
-Kolejność pilotażu: potwierdzić powyższe materiały → wykonać ręczny import kilku wybranych UUID → porównać inwentarze i role → przetestować aktualizację i awarię → uzgodnić interwał i dopiero wtedy włączyć harmonogram. Zapisać pokrycie klasyfikacji, udział unknown/pominięć, czas synchronizacji oraz ocenę trafności raportu przez architekta. Na obecnym etapie te pola pozostają niepotwierdzone; nie są zastępowane wynikami syntetycznych testów.
+Kolejność pilotażu: potwierdzić powyższe materiały → wykonać ręczny import kilku wybranych UUID → porównać inwentarze i role → przetestować aktualizację i awarię → uzgodnić interwał i dopiero wtedy włączyć harmonogram. Zapisać pokrycie klasyfikacji, udział unknown/pominięć, czas synchronizacji oraz ocenę trafności raportu przez architekta. Wersja, kontrakt, odczyt i przykładowe BOM-y są już zweryfikowane dla lokalnej instancji referencyjnej. Pozostałe pola dotyczą przyszłego wdrożenia organizacji i oceny produktowej.
+
+
+## Potwierdzenie na działającym DT 5.2.2 — 2026-11-30
+
+Najnowsze stabilne wydanie ustalono przez GitHub Releases API (`releases/latest`): [5.2.2](https://github.com/DependencyTrack/dependency-track/releases/tag/5.2.2), nie prerelease. Oficjalny obraz pobrany jako `ghcr.io/dependencytrack/apiserver:5.2.2`, digest `sha256:cd5bed12ff30fd36980dbee2d6c3b177c37b99c63b60f5a5b15fbca0b31d0f38`. `/api/version` potwierdziło 5.2.2. Osobny Postgres 18, sieć Docker internal, wyłączone telemetry i task scheduler; brak połączeń z DT organizacji.
+
+Powtarzalne środowisko i komendy: [tools/dependency-track](../../../tools/dependency-track/README.md). Wejścia i rzeczywiste eksporty: `backend/internal/catalog/testdata/dependency-track/5.2.2/`. Zapisano też wycinek GET OpenAPI z działającego serwera. Wygenerowany klucz odczytu pozostaje wyłącznie w `/tmp`, poza repo.
+
+Potwierdzono wszystkie trzy używane endpointy v1, X-Api-Key, paginację z X-Total-Count, format/variant/version eksportu i odczyt samych metadanych. `VIEW_PORTFOLIO` wystarcza w domyślnej konfiguracji kontroli dostępu; próba utworzenia projektu tym kluczem daje 403. Nie deklarujemy tą próbą zachowania niestandardowych reguł ACL organizacji. V1 jest oznaczone w OpenAPI jako maintenance mode; migracja do v2 jest przyszłym zakresem, a v1 w 5.2.2 działa.
+
+| Wygenerowany BOM | Komponenty DT | Maven w Shelfmark | Pominięte | Direct / transitive / unknown |
+| --- | ---: | ---: | ---: | --- |
+| pełny graf | 3 | 3 | 0 | 2 / 1 / 0 |
+| brak grafu | 3 | 3 | 0 | 0 / 0 / 3 |
+| niepełny graf | 3 | 3 | 0 | 2 / 1 / 0 |
+| mieszany Maven/npm | 4 | 3 | 1 | 2 / 1 / 0 |
+| pusty | 0 | 0 | 0 | 0 / 0 / 0; wymaga ręcznego potwierdzenia |
+
+DT zmienia referencje na własne UUID i emituje jawny węzeł liścia, którego brakowało w próbce niepełnego grafu. Wynikowe role dotyczą eksportu DT; nie są kopią ról wyliczonych z wejścia. Przy całkowitym braku grafu eksport zawiera puste krawędzie korzenia i komponentów, a Shelfmark zachowuje unknown.
+
+Weryfikacja: probe — PASS, upload/poll/export pięciu BOM-ów, paginacja i odmowa zapisu dla klucza odczytu. `SHELFMARK_DT_LIVE_MANIFEST=/tmp/shelfmark-dt-5.2.2/live.json go test ./internal/catalog -run 'TestDependencyTrack(522Exports|Live)$' -count=1 -v` — PASS, 4,39 s; rzeczywisty klient HTTP DT oraz tymczasowy Postgres Shelfmark. Pięć osobnych UUID z wersjami, dwukrotny import, brak duplikatów bibliotek, poprawne raporty i zachowanie po zapisanym błędzie. Normalne CI korzysta z zapisanych eksportów; live test jest jawnie opcjonalny.
