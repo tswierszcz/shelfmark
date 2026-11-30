@@ -16,10 +16,14 @@ import (
 // table in research.md. A nil value marks a public route. Changing a route's
 // role set must be a deliberate edit here, reviewed against the PRD.
 var expectedRoles = map[string][]auth.Role{
-	"GET /healthz":     nil,
-	"POST /api/login":  nil,
-	"POST /api/logout": nil,
-	"GET /":            nil,
+	"GET /api/public-catalog":                       {auth.RoleAdmin, auth.RoleArchitect, auth.RoleViewer},
+	"POST /api/public-catalog/fetch":                {auth.RoleAdmin},
+	"GET /api/public-catalog/releases/{id}/preview": {auth.RoleAdmin, auth.RoleArchitect},
+	"POST /api/public-catalog/activate":             {auth.RoleAdmin},
+	"GET /healthz":                                  nil,
+	"POST /api/login":                               nil,
+	"POST /api/logout":                              nil,
+	"GET /":                                         nil,
 
 	"GET /api/me":                                                                      {auth.RoleAdmin, auth.RoleArchitect, auth.RoleViewer},
 	"POST /api/users":                                                                  {auth.RoleAdmin},
@@ -52,6 +56,7 @@ var expectedRoles = map[string][]auth.Role{
 // pathValues are concrete values substituted for pattern wildcards so the
 // request matches the registered route.
 var pathValues = map[string]string{
+	"{id}":         "release-1",
 	"{uuid}":       "11111111-1111-1111-1111-111111111111",
 	"{batchID}":    "3f2b8c1e-6a4d-4e1f-9b7a-1c2d3e4f5a6b",
 	"{libraryID}":  "7a1c9e2b-4d3f-4a8e-b6c5-2e1f0a9b8c7d",

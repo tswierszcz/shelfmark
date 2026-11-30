@@ -107,7 +107,7 @@ Nowe listy API zwracają `[]`; UI używa `?? []`. Tokeny motywu zamiast surowych
 - [x] Projekt architektury i plan etapów zapisane w repo.
 - [ ] A. Lokalny model klasyfikacji — kod i weryfikacja lokalna ukończone w [local-classification-model](../local-classification-model/plan.md); przed wdrożeniem pozostaje migracja na kopii rzeczywistej bazy.
 - [x] B. Techniczny Catalog Server, podpisane wydania, przegląd i dystrybucja — pierwsze wydania syntetyczne zweryfikowane lokalnie. Realny publiczny seed pozostaje zbiorem propozycji do jawnego przeglądu przed publikacją produkcyjną.
-- [ ] C. Lokalna synchronizacja i aktywacja.
+- [x] C. Lokalna synchronizacja, staging, podgląd, transakcyjna aktywacja/rollback i UI — zweryfikowane na rzeczywistym katalogu i dwóch organizacjach; bez aktywacji produkcyjnej.
 - [ ] D. Integracja DT i pilotaż całości.
 - [ ] E. Firmowe logowanie OIDC, termin zależny od wymagań organizacji.
 - [ ] F. Osobne plany rozszerzeń po pomiarach.
@@ -129,3 +129,26 @@ Następny wycinek C: klient pobierania z jawnie skonfigurowanym trust anchorem, 
 
 
 Dodatkowa regresja aplikacji organizacji: `CI=1 CLASSIFICATION_MODE=legacy E2E_PORT=8187 npx playwright test tests/e2e/sbom-upload-report.spec.ts tests/e2e/project-delete.spec.ts --reporter=line` — PASS, 3 testy z auth setup, 15,4 s, wraz z produkcyjnym buildem SPA. Po zmianie importów i kontroli błędnego token ID: `go vet ./...` oraz testy db/protocol/server/CLI — PASS. Nie zmieniano plików frontendu ani zastosowanych migracji organizacji.
+
+
+## Wynik etapu C — 2026-11-30
+
+Organization Server pobiera teraz pełny kanał przez klienta `catalogsync`, z jawnie provisionowanym tokenem i pierścieniem zaufanych publicznych PEM-ów. Brak ustawień wyłącza integrację, a niedostępność centrali nie blokuje startu. Konfiguracja wymaga trybu organization. Opcjonalny timer 5m–720h wykonuje tylko staging, nigdy aktywację. Żądania wychodzące są GET-ami po stałych ścieżkach, bez projektów/PURL/SBOM/query/body i bez redirectów. Podpis jest sprawdzany przed pobraniem plików i ponownie z integralnością całej paczki.
+
+Migracja `0011_public_catalog_cache` przechowuje oryginalne bajty, źródło, najwyższą zweryfikowaną sekwencję, aktywny wskaźnik i audyt aktywacji. Staging jest idempotentny dla identycznych tożsamości/bajtów; konflikt ID/seq i niższy latest są odrzucane. Aktywacja weryfikuje zapisany podpis i przelicza podgląd pod wspólną blokadą projekcji. Skrót wiąże manifest, aktywne wydanie, lokalne rewizje/kategorie, biblioteki i standardy. Nieaktualny podgląd daje 409. Pełny publiczny head set i projekcja, zawieszenia standardów, wskaźnik i audyt przełączają się w jednej transakcji. Lokalna korekta i legacy mają pierwszeństwo. Rollback jest osobną jawną decyzją z uzasadnieniem, nie obniża high-water mark i nie czyści wcześniejszych zawieszeń.
+
+Ekran Knowledge: admin pobiera/przegląda/aktywuje, architekt przegląda wpływ, viewer widzi aktywny stan. Raport projektu pokazuje pochodzenie i release ID przy publicznej klasyfikacji. Kategorie, flagi strategiczne i źródło raportu są obliczane w jednym zapytaniu/snapshocie; dashboard agreguje dane w transakcji read-only Repeatable Read. Cache dodaje pakiety wiedzy, nie rekordy libraries ani członkostwa projektu. Nowe wersje dziedziczą aktywną wiedzę lokalnie. Zachowane kategorie publiczne nie są usuwane ani mapowane po podobieństwie nazw; kolizja etykiety z kategorią lokalną wycofuje całą aktywację.
+
+Weryfikacja:
+
+- `go vet ./... && go test ./...` — PASS przed ostatnim doprecyzowaniem spójności dashboardu; catalog 236,8 s. Pełną bramkę uruchomiono ponownie po tej zmianie — PASS, catalog 228,0 s.
+- `go test -race ./internal/catalog -run '^TestPublicCatalog' -count=1` i `go test -race ./internal/catalogsync ./cmd/shelfmark -count=1` — PASS. Obejmuje staging bez efektów, cache-only counts, nową wersję z cache, stare podglądy, jednoczesną korektę/aktywację, dwa requesty aktywacji, uszkodzony cache, replay/source conflict, zachowanie standardów przy rollback i down/up 0011. Klient sprawdza redirect, błędne/za duże dane, token/trust config i brak danych organizacji w requestach.
+- Typecheck i Vitest — PASS, 10 plików / 90 testów; 5 nowych testów ekranu (role, pobranie bez aktywacji, podgląd/uzasadnienie, rollback i stale preview).
+- Produkcyjny build SPA — PASS poza sandboxem (port prerendera).
+- `python3 tools/catalog-server/organization_smoke.py` — PASS: rzeczywisty katalog i dwa osobne procesy/bazy organizacji, test przeglądarkowy download → preview → activate → report provenance, niezależna lokalna korekta/wycofanie, rollback z zachowaniem review standardu, dwa raporty przy wyłączonej centrali i restart organizacji offline. Playwright: 1 test, 2,5 s; pełny scenariusz i artefakty lokalne poza repo, kontenery usunięte. [Zapis wyniku](organization-smoke-results.json).
+- Regresja legacy `sbom-upload-report.spec.ts` / `project-delete.spec.ts` — PASS, 3 testy z auth setup, 12,5 s, wraz z buildem. Standardowy config Playwright czyści PUBLIC_CATALOG_* żeby nie używać centrali organizacji.
+
+Instrukcja konfiguracji/rotacji, ograniczenia i odtworzenie testu: [docs/catalog-server.md](../../../docs/catalog-server.md#organization-download-preview-and-activation-stage-c). Nie aktywowano produkcyjnego katalogu i nie zatwierdzano rzeczywistych propozycji seeda automatycznie. Następny etap D to pilotaż wspólnej wiedzy z DT na uzgodnionym portfolio; techniczny przepływ dwóch organizacji jest już powtarzalny. OIDC pozostaje osobną decyzją wdrożeniową, delty/OAuth osobnym dalszym zakresem.
+
+
+Końcowe doprecyzowanie etapu C: aktywne handlery pobierania/podglądu/aktywacji są anulowane wraz z cyklem życia usługi przy shutdown, również bez timera. `TestPublicCatalogShutdownCancelsActiveFetch` sprawdza przerwanie aktywnego requestu bez oczekiwania na dwuminutowy budżet. Ponowiono pełną bramkę backendu oraz test z detektorem wyścigów integracji.

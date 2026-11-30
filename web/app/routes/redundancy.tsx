@@ -362,7 +362,7 @@ function RedundancyContent() {
 
                   return (
                     <tr key={library.id} className="border-b border-rule/50">
-                      <td className="py-2 pr-4 font-mono">{library.purl}</td>
+                      <td className="py-2 pr-4 font-mono">{library.purl}{library.catalog_release_id && <span className="mt-1 block text-xs text-ink-faint">Public catalog: {library.catalog_release_id}</span>}{library.classification_origin === "local" && <span className="mt-1 block text-xs text-ink-faint">Local classification</span>}</td>
                       <td className="py-2 pr-4">{library.is_direct == null ? "Unknown" : library.is_direct ? "Yes" : "No"}</td>
                       <td className="py-2 pr-4">{library.github_repo ?? "—"}</td>
                       <td className="py-2 pr-4">

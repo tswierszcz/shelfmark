@@ -51,19 +51,21 @@ type ProjectLibraryEntry struct {
 // (still processing, needs_manual or failed) produces one row with nil
 // CategoryID/CategoryName, so it is never hidden from the report.
 type ProjectReportRow struct {
-	LibraryID       string  `json:"library_id"`
-	Purl            string  `json:"purl"`
-	Name            string  `json:"name"`
-	Ecosystem       string  `json:"ecosystem"`
-	GithubRepo      *string `json:"github_repo"`
-	Status          string  `json:"status"`
-	IsDirect        bool    `json:"is_direct"`
-	DependencyRole  string  `json:"dependency_role"`
-	RoleSource      string  `json:"role_source"`
-	CategoryID      *string `json:"category_id"`
-	CategoryName    *string `json:"category_name"`
-	Strategic       bool    `json:"strategic"`
-	RetireCandidate bool    `json:"retire_candidate"`
+	LibraryID            string  `json:"library_id"`
+	ClassificationOrigin *string `json:"classification_origin"`
+	CatalogReleaseID     *string `json:"catalog_release_id"`
+	Purl                 string  `json:"purl"`
+	Name                 string  `json:"name"`
+	Ecosystem            string  `json:"ecosystem"`
+	GithubRepo           *string `json:"github_repo"`
+	Status               string  `json:"status"`
+	IsDirect             bool    `json:"is_direct"`
+	DependencyRole       string  `json:"dependency_role"`
+	RoleSource           string  `json:"role_source"`
+	CategoryID           *string `json:"category_id"`
+	CategoryName         *string `json:"category_name"`
+	Strategic            bool    `json:"strategic"`
+	RetireCandidate      bool    `json:"retire_candidate"`
 }
 
 // FindOrCreateProject looks up a project by case-insensitive name, creating
@@ -250,20 +252,20 @@ func (s *Store) ListProjects(ctx context.Context) ([]Project, error) {
 // ProjectReport computes projectID's redundancy report: one row per
 // (library, category) pair of every library recorded against the project,
 // plus one category-less row for each library with no categories. Strategic
-// and RetireCandidate come from strategicIndex (see isStrategic and
-// isRetireCandidate); a category-less row is never either.
+// and RetireCandidate are computed in the same SQL snapshot as categories and
+// provenance, so a concurrent catalog activation cannot mix old standards with
+// new category sets. A category-less row is never either.
 func (s *Store) ProjectReport(ctx context.Context, projectID string) ([]ProjectReportRow, error) {
-	marks, err := s.loadStrategicIndex(ctx)
-	if err != nil {
-		return nil, err
-	}
 
 	rows, err := s.pool.Query(ctx,
 		`SELECT pl.library_id, l.purl, l.name, l.ecosystem, l.github_repo, l.status, COALESCE(pl.is_direct,false),
             CASE WHEN pl.is_direct IS NULL THEN 'unknown' WHEN pl.is_direct THEN 'direct' ELSE 'transitive' END, pl.role_source,
-		        c.id, c.name
+		        c.id, c.name,e.origin,e.release_id,
+ EXISTS(SELECT 1 FROM strategic_marks sm WHERE sm.library_id=l.id AND sm.category_id=c.id AND sm.active AND NOT sm.requires_review),
+ (pl.is_direct IS TRUE AND pl.role_source='graph' AND EXISTS(SELECT 1 FROM strategic_marks sm WHERE sm.category_id=c.id AND sm.active AND NOT sm.requires_review) AND NOT EXISTS(SELECT 1 FROM strategic_marks sm WHERE sm.library_id=l.id AND sm.category_id=c.id AND sm.active AND NOT sm.requires_review))
 		 FROM project_libraries pl
 		 JOIN libraries l ON l.id = pl.library_id
+		 LEFT JOIN effective_library_classifications e ON e.library_id=l.id
 		 LEFT JOIN library_categories lc ON lc.library_id = l.id
 		 LEFT JOIN categories c ON c.id = lc.category_id
 		 WHERE pl.project_id = $1
@@ -280,13 +282,9 @@ func (s *Store) ProjectReport(ctx context.Context, projectID string) ([]ProjectR
 		var row ProjectReportRow
 		if err := rows.Scan(
 			&row.LibraryID, &row.Purl, &row.Name, &row.Ecosystem, &row.GithubRepo, &row.Status, &row.IsDirect, &row.DependencyRole, &row.RoleSource,
-			&row.CategoryID, &row.CategoryName,
+			&row.CategoryID, &row.CategoryName, &row.ClassificationOrigin, &row.CatalogReleaseID, &row.Strategic, &row.RetireCandidate,
 		); err != nil {
 			return nil, fmt.Errorf("catalog: failed to scan project report row: %w", err)
-		}
-		if row.CategoryID != nil {
-			row.Strategic = marks.isStrategic(row.LibraryID, *row.CategoryID)
-			row.RetireCandidate = marks.isRetireCandidate(row.LibraryID, *row.CategoryID, row.IsDirect && row.RoleSource == "graph")
 		}
 		report = append(report, row)
 	}

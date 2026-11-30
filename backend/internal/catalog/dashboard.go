@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"net/http"
 
+	"github.com/jackc/pgx/v5"
+
 	"github.com/tswierszcz/shelfmark/backend/internal/obs"
 )
 
@@ -62,6 +64,12 @@ type DashboardStats struct {
 // library count descending, then category name, and truncated to
 // maxDashboardHotspots; UnreviewedHotspots counts every hotspot category.
 func (s *Store) DashboardStats(ctx context.Context) (DashboardStats, error) {
+	tx, err := s.pool.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly})
+	if err != nil {
+		return DashboardStats{}, err
+	}
+	defer tx.Rollback(ctx)
+
 	stats := DashboardStats{
 		Libraries: DashboardLibraries{
 			ByStatus:    make(map[string]int, len(libraryStatuses)),
@@ -73,7 +81,7 @@ func (s *Store) DashboardStats(ctx context.Context) (DashboardStats, error) {
 		stats.Libraries.ByStatus[status] = 0
 	}
 
-	statusRows, err := s.pool.Query(ctx, `SELECT status, count(*) FROM libraries GROUP BY status`)
+	statusRows, err := tx.Query(ctx, `SELECT status, count(*) FROM libraries GROUP BY status`)
 	if err != nil {
 		return DashboardStats{}, fmt.Errorf("catalog: failed to count libraries by status: %w", err)
 	}
@@ -94,7 +102,7 @@ func (s *Store) DashboardStats(ctx context.Context) (DashboardStats, error) {
 		return DashboardStats{}, fmt.Errorf("catalog: failed to count libraries by status: %w", err)
 	}
 
-	ecosystemRows, err := s.pool.Query(ctx,
+	ecosystemRows, err := tx.Query(ctx,
 		`SELECT ecosystem, count(*) FROM libraries GROUP BY ecosystem ORDER BY count(*) DESC, ecosystem`,
 	)
 	if err != nil {
@@ -113,7 +121,7 @@ func (s *Store) DashboardStats(ctx context.Context) (DashboardStats, error) {
 		return DashboardStats{}, fmt.Errorf("catalog: failed to count libraries by ecosystem: %w", err)
 	}
 
-	if err := s.pool.QueryRow(ctx,
+	if err := tx.QueryRow(ctx,
 		`SELECT (SELECT count(*) FROM categories),
 		        (SELECT count(DISTINCT category_id) FROM library_categories),
 		        (SELECT count(*) FROM projects),
@@ -122,16 +130,11 @@ func (s *Store) DashboardStats(ctx context.Context) (DashboardStats, error) {
 		return DashboardStats{}, fmt.Errorf("catalog: failed to count dashboard totals: %w", err)
 	}
 
-	idx, err := s.loadStrategicIndex(ctx)
-	if err != nil {
-		return DashboardStats{}, err
-	}
-
 	// A library counts toward a category only when it is a direct
 	// dependency of at least one project; catalog-only and transitive-only
 	// libraries are not redundancy the organization ships.
-	hotspotRows, err := s.pool.Query(ctx,
-		`SELECT c.id, c.name, count(DISTINCT lc.library_id) AS library_count
+	hotspotRows, err := tx.Query(ctx,
+		`SELECT c.id, c.name, count(DISTINCT lc.library_id) AS library_count, EXISTS(SELECT 1 FROM strategic_marks sm WHERE sm.category_id=c.id AND sm.active AND NOT sm.requires_review)
 		 FROM library_categories lc
 		 JOIN categories c ON c.id = lc.category_id
 		 WHERE EXISTS (
@@ -149,10 +152,9 @@ func (s *Store) DashboardStats(ctx context.Context) (DashboardStats, error) {
 
 	for hotspotRows.Next() {
 		var h Hotspot
-		if err := hotspotRows.Scan(&h.CategoryID, &h.CategoryName, &h.LibraryCount); err != nil {
+		if err := hotspotRows.Scan(&h.CategoryID, &h.CategoryName, &h.LibraryCount, &h.Reviewed); err != nil {
 			return DashboardStats{}, fmt.Errorf("catalog: failed to scan hotspot: %w", err)
 		}
-		h.Reviewed = idx.isReviewed(h.CategoryID)
 		if !h.Reviewed {
 			stats.UnreviewedHotspots++
 		}
@@ -164,7 +166,8 @@ func (s *Store) DashboardStats(ctx context.Context) (DashboardStats, error) {
 		return DashboardStats{}, fmt.Errorf("catalog: failed to list hotspots: %w", err)
 	}
 
-	return stats, nil
+	hotspotRows.Close()
+	return stats, tx.Commit(ctx)
 }
 
 // DashboardHandler returns a handler for GET /api/dashboard: it reports the

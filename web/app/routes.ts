@@ -4,6 +4,7 @@ export default [
   index("routes/home.tsx"),
   route("login", "routes/login.tsx"),
   route("dashboard", "routes/dashboard.tsx"),
+  route("public-catalog", "routes/public-catalog.tsx"),
   route("catalog", "routes/catalog.tsx"),
   route("users", "routes/users.tsx"),
   route("organization", "routes/organization.tsx"),
