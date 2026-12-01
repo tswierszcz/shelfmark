@@ -1,0 +1,36 @@
+{
+  "name": "Northstar Commerce — synthetic organization",
+  "synthetic_only": true,
+  "description": "Invented packages and architecture decisions. Teams are scenario metadata, not Shelfmark permissions or tenancy.",
+  "categories": [
+    {"key": "public:demo-http", "name": "Demo HTTP client"},
+    {"key": "public:demo-json", "name": "Demo JSON processing"},
+    {"key": "public:demo-stream", "name": "Demo JSON streaming"},
+    {"key": "public:demo-log-api", "name": "Demo logging facade"},
+    {"key": "public:demo-log-provider", "name": "Demo logging provider"}
+  ],
+  "packages": {
+    "http-classic": {"group": "example.public", "category": "public:demo-http"},
+    "http-core": {"group": "example.public", "category": "public:demo-http"},
+    "json-basic": {"group": "example.public", "category": "public:demo-json"},
+    "json-stream": {"group": "example.public", "category": "public:demo-json", "review_category": "public:demo-stream"},
+    "logging-api": {"group": "example.public", "category": "public:demo-log-api"},
+    "logging-provider": {"group": "example.public", "category": "public:demo-log-provider"},
+    "cache-only": {"group": "example.public", "category": "public:demo-http"},
+    "ledger-sdk": {"group": "example.internal", "category": null}
+  },
+  "projects": [
+    {"name": "checkout", "team": "Commerce", "direct": ["http-classic", "http-core", "json-basic", "logging-api"], "transitive": ["logging-provider"], "graph": true},
+    {"name": "cart", "team": "Commerce", "direct": ["http-core", "json-basic", "logging-api"], "transitive": [], "graph": true},
+    {"name": "payments", "team": "Finance", "direct": ["http-core", "json-stream", "logging-api", "ledger-sdk"], "transitive": [], "graph": true},
+    {"name": "billing", "team": "Finance", "direct": ["http-classic", "json-stream", "logging-api"], "transitive": [], "graph": true},
+    {"name": "warehouse", "team": "Operations", "direct": ["http-classic", "json-basic", "logging-api"], "transitive": ["http-core", "logging-provider"], "graph": true},
+    {"name": "analytics", "team": "Data", "direct": ["http-classic", "json-basic", "json-stream", "logging-api"], "transitive": [], "graph": false}
+  ],
+  "decisions": {
+    "http_standard": "http-core",
+    "http_candidate": "http-classic",
+    "migrate_projects": ["checkout", "billing", "warehouse"],
+    "note": "The scenario stipulates HTTP substitutability. Replacing a BOM entry simulates a completed code migration; no compatibility or savings are inferred. JSON streaming is a distinct capability; logging facade and provider are complementary."
+  }
+}

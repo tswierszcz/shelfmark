@@ -1,0 +1,490 @@
+{
+  "result": "pass",
+  "synthetic_only": true,
+  "organization": "Northstar Commerce \u2014 synthetic organization",
+  "teams_are_scenario_metadata": true,
+  "dt_version": "5.2.2",
+  "events": [
+    {
+      "scenario": "six-projects-four-teams-imported",
+      "result": "pass",
+      "projects": 6,
+      "teams": 4,
+      "memberships": 24
+    },
+    {
+      "scenario": "signed-cache-reveals-two-unreviewed-capabilities",
+      "result": "pass",
+      "classified": 23,
+      "memberships": 24,
+      "unique_libraries": 7,
+      "hotspots": 2
+    },
+    {
+      "scenario": "architect-standard-identifies-three-project-actions",
+      "result": "pass",
+      "candidate_projects": 3,
+      "unknown_graph_excluded": true
+    },
+    {
+      "scenario": "architecture-review-removes-json-false-positive",
+      "result": "pass",
+      "remaining_hotspots": 1,
+      "local_override_survives_release": true
+    },
+    {
+      "scenario": "three-simulated-migrations-clear-direct-http-hotspot-offline",
+      "result": "pass",
+      "candidate_projects": 0,
+      "hotspots": 0,
+      "historic_libraries": 7
+    },
+    {
+      "scenario": "viewer-can-read-but-cannot-choose-standards",
+      "result": "pass"
+    }
+  ],
+  "initial_sync_seconds": {
+    "checkout": 1.018,
+    "cart": 0.511,
+    "payments": 1.014,
+    "billing": 1.013,
+    "warehouse": 0.512,
+    "analytics": 1.016
+  },
+  "limitations": [
+    "Invented package capabilities and stipulated HTTP substitutability; no compatibility analysis.",
+    "No savings, real adoption, classification precision or organization endorsement measured.",
+    "Unknown graph and private SDK intentionally remain review items.",
+    "Teams are fixture metadata, not product authorization boundaries."
+  ],
+  "stages": {
+    "imported": {
+      "dashboard": {
+        "libraries": {
+          "total": 7,
+          "by_status": {
+            "categorized": 0,
+            "failed": 0,
+            "needs_manual": 7,
+            "pending": 0,
+            "processing": 0
+          },
+          "by_ecosystem": [
+            {
+              "ecosystem": "maven",
+              "count": 7
+            }
+          ]
+        },
+        "categories": {
+          "total": 14,
+          "in_use": 0
+        },
+        "projects": 6,
+        "strategic_marks": 0,
+        "hotspots": [],
+        "unreviewed_hotspots": 0
+      },
+      "memberships": 24,
+      "classified_memberships": 0,
+      "unknown_roles": 4,
+      "candidates": [],
+      "projects": {
+        "checkout": {
+          "libraries": 5,
+          "classified": 0,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "cart": {
+          "libraries": 3,
+          "classified": 0,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "payments": {
+          "libraries": 4,
+          "classified": 0,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "billing": {
+          "libraries": 3,
+          "classified": 0,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "warehouse": {
+          "libraries": 5,
+          "classified": 0,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "analytics": {
+          "libraries": 4,
+          "classified": 0,
+          "unknown_roles": 4,
+          "candidates": []
+        }
+      }
+    },
+    "classified": {
+      "dashboard": {
+        "libraries": {
+          "total": 7,
+          "by_status": {
+            "categorized": 6,
+            "failed": 0,
+            "needs_manual": 1,
+            "pending": 0,
+            "processing": 0
+          },
+          "by_ecosystem": [
+            {
+              "ecosystem": "maven",
+              "count": 7
+            }
+          ]
+        },
+        "categories": {
+          "total": 19,
+          "in_use": 4
+        },
+        "projects": 6,
+        "strategic_marks": 0,
+        "hotspots": [
+          {
+            "category_id": "db682e04-0407-405c-adde-6cdd26e1f385",
+            "category_name": "Demo HTTP client",
+            "library_count": 2,
+            "reviewed": false
+          },
+          {
+            "category_id": "6b2dbfee-7288-4681-ba8f-4f349a08c5bb",
+            "category_name": "Demo JSON processing",
+            "library_count": 2,
+            "reviewed": false
+          }
+        ],
+        "unreviewed_hotspots": 2
+      },
+      "memberships": 24,
+      "classified_memberships": 23,
+      "unknown_roles": 4,
+      "candidates": [],
+      "projects": {
+        "checkout": {
+          "libraries": 5,
+          "classified": 5,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "cart": {
+          "libraries": 3,
+          "classified": 3,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "payments": {
+          "libraries": 4,
+          "classified": 3,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "billing": {
+          "libraries": 3,
+          "classified": 3,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "warehouse": {
+          "libraries": 5,
+          "classified": 5,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "analytics": {
+          "libraries": 4,
+          "classified": 4,
+          "unknown_roles": 4,
+          "candidates": []
+        }
+      }
+    },
+    "http_standard": {
+      "dashboard": {
+        "libraries": {
+          "total": 7,
+          "by_status": {
+            "categorized": 6,
+            "failed": 0,
+            "needs_manual": 1,
+            "pending": 0,
+            "processing": 0
+          },
+          "by_ecosystem": [
+            {
+              "ecosystem": "maven",
+              "count": 7
+            }
+          ]
+        },
+        "categories": {
+          "total": 19,
+          "in_use": 4
+        },
+        "projects": 6,
+        "strategic_marks": 1,
+        "hotspots": [
+          {
+            "category_id": "db682e04-0407-405c-adde-6cdd26e1f385",
+            "category_name": "Demo HTTP client",
+            "library_count": 2,
+            "reviewed": true
+          },
+          {
+            "category_id": "6b2dbfee-7288-4681-ba8f-4f349a08c5bb",
+            "category_name": "Demo JSON processing",
+            "library_count": 2,
+            "reviewed": false
+          }
+        ],
+        "unreviewed_hotspots": 1
+      },
+      "memberships": 24,
+      "classified_memberships": 23,
+      "unknown_roles": 4,
+      "candidates": [
+        {
+          "project": "checkout",
+          "purl": "pkg:maven/example.public/http-classic@1.0.0",
+          "category": "Demo HTTP client"
+        },
+        {
+          "project": "billing",
+          "purl": "pkg:maven/example.public/http-classic@1.0.0",
+          "category": "Demo HTTP client"
+        },
+        {
+          "project": "warehouse",
+          "purl": "pkg:maven/example.public/http-classic@1.0.0",
+          "category": "Demo HTTP client"
+        }
+      ],
+      "projects": {
+        "checkout": {
+          "libraries": 5,
+          "classified": 5,
+          "unknown_roles": 0,
+          "candidates": [
+            "pkg:maven/example.public/http-classic@1.0.0"
+          ]
+        },
+        "cart": {
+          "libraries": 3,
+          "classified": 3,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "payments": {
+          "libraries": 4,
+          "classified": 3,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "billing": {
+          "libraries": 3,
+          "classified": 3,
+          "unknown_roles": 0,
+          "candidates": [
+            "pkg:maven/example.public/http-classic@1.0.0"
+          ]
+        },
+        "warehouse": {
+          "libraries": 5,
+          "classified": 5,
+          "unknown_roles": 0,
+          "candidates": [
+            "pkg:maven/example.public/http-classic@1.0.0"
+          ]
+        },
+        "analytics": {
+          "libraries": 4,
+          "classified": 4,
+          "unknown_roles": 4,
+          "candidates": []
+        }
+      }
+    },
+    "taxonomy_reviewed": {
+      "dashboard": {
+        "libraries": {
+          "total": 7,
+          "by_status": {
+            "categorized": 6,
+            "failed": 0,
+            "needs_manual": 1,
+            "pending": 0,
+            "processing": 0
+          },
+          "by_ecosystem": [
+            {
+              "ecosystem": "maven",
+              "count": 7
+            }
+          ]
+        },
+        "categories": {
+          "total": 19,
+          "in_use": 5
+        },
+        "projects": 6,
+        "strategic_marks": 1,
+        "hotspots": [
+          {
+            "category_id": "db682e04-0407-405c-adde-6cdd26e1f385",
+            "category_name": "Demo HTTP client",
+            "library_count": 2,
+            "reviewed": true
+          }
+        ],
+        "unreviewed_hotspots": 0
+      },
+      "memberships": 24,
+      "classified_memberships": 23,
+      "unknown_roles": 4,
+      "candidates": [
+        {
+          "project": "checkout",
+          "purl": "pkg:maven/example.public/http-classic@1.0.0",
+          "category": "Demo HTTP client"
+        },
+        {
+          "project": "billing",
+          "purl": "pkg:maven/example.public/http-classic@1.0.0",
+          "category": "Demo HTTP client"
+        },
+        {
+          "project": "warehouse",
+          "purl": "pkg:maven/example.public/http-classic@1.0.0",
+          "category": "Demo HTTP client"
+        }
+      ],
+      "projects": {
+        "checkout": {
+          "libraries": 5,
+          "classified": 5,
+          "unknown_roles": 0,
+          "candidates": [
+            "pkg:maven/example.public/http-classic@1.0.0"
+          ]
+        },
+        "cart": {
+          "libraries": 3,
+          "classified": 3,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "payments": {
+          "libraries": 4,
+          "classified": 3,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "billing": {
+          "libraries": 3,
+          "classified": 3,
+          "unknown_roles": 0,
+          "candidates": [
+            "pkg:maven/example.public/http-classic@1.0.0"
+          ]
+        },
+        "warehouse": {
+          "libraries": 5,
+          "classified": 5,
+          "unknown_roles": 0,
+          "candidates": [
+            "pkg:maven/example.public/http-classic@1.0.0"
+          ]
+        },
+        "analytics": {
+          "libraries": 4,
+          "classified": 4,
+          "unknown_roles": 4,
+          "candidates": []
+        }
+      }
+    },
+    "after_simulated_migrations": {
+      "dashboard": {
+        "libraries": {
+          "total": 7,
+          "by_status": {
+            "categorized": 6,
+            "failed": 0,
+            "needs_manual": 1,
+            "pending": 0,
+            "processing": 0
+          },
+          "by_ecosystem": [
+            {
+              "ecosystem": "maven",
+              "count": 7
+            }
+          ]
+        },
+        "categories": {
+          "total": 19,
+          "in_use": 5
+        },
+        "projects": 6,
+        "strategic_marks": 1,
+        "hotspots": [],
+        "unreviewed_hotspots": 0
+      },
+      "memberships": 22,
+      "classified_memberships": 21,
+      "unknown_roles": 4,
+      "candidates": [],
+      "projects": {
+        "checkout": {
+          "libraries": 4,
+          "classified": 4,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "cart": {
+          "libraries": 3,
+          "classified": 3,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "payments": {
+          "libraries": 4,
+          "classified": 3,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "billing": {
+          "libraries": 3,
+          "classified": 3,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "warehouse": {
+          "libraries": 4,
+          "classified": 4,
+          "unknown_roles": 0,
+          "candidates": []
+        },
+        "analytics": {
+          "libraries": 4,
+          "classified": 4,
+          "unknown_roles": 4,
+          "candidates": []
+        }
+      }
+    }
+  }
+}
