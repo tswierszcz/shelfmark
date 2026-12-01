@@ -80,6 +80,9 @@ func TestDashboardStats_EmptyDatabase(t *testing.T) {
 	if stats.Hotspots == nil || len(stats.Hotspots) != 0 {
 		t.Errorf("expected empty non-nil hotspots, got %#v", stats.Hotspots)
 	}
+	if stats.VersionDrift == nil || len(stats.VersionDrift) != 0 || stats.VersionDriftPackages != 0 {
+		t.Errorf("expected empty non-nil version drift, got %+v", stats.VersionDrift)
+	}
 	if stats.Categories.Total != 14 || stats.Categories.InUse != 0 {
 		t.Errorf("expected categories 14 total / 0 in use, got %+v", stats.Categories)
 	}

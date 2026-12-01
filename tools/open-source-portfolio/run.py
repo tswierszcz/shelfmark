@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Run the source-reviewed public Maven study against disposable real services."""
 from collections import Counter, defaultdict
+import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -27,6 +29,11 @@ def package_key(purl):
 
 
 class Study(catalog_pilot.CatalogPilot):
+    def __init__(self, verify_package_signals=False, browser=False):
+        super().__init__()
+        self.verify_package_signals = verify_package_signals
+        self.browser = browser
+
     def snapshot(self):
         result = {'projects': {}, 'dashboard': self.api('GET', '/api/dashboard', role='viewer')}
         all_rows, candidates = [], []
@@ -88,6 +95,20 @@ class Study(catalog_pilot.CatalogPilot):
         assert classified['classified_memberships'] == classified['memberships']
         assert classified['candidates'] == []
         self.event('source-reviewed-signed-catalog-classifies-observed-packages', packages=classified['classified_packages'], memberships=classified['memberships'])
+        if self.verify_package_signals:
+            dashboard = classified['dashboard']
+            assert len(dashboard['hotspots']) == 1 and dashboard['hotspots'][0]['category_name'] == 'Study / HTTP client'
+            assert dashboard['hotspots'][0]['package_count'] == 3
+            assert dashboard['unreviewed_hotspots'] == 1
+            expected_drift = {'maven:commons-logging:commons-logging': 3, 'maven:commons-io:commons-io': 2, 'maven:org.apache.commons:commons-lang3': 2}
+            assert dashboard['version_drift_packages'] == 3
+            assert {d['package_key']: len(d['versions']) for d in dashboard['version_drift']} == expected_drift
+            self.event('package-hotspot-and-three-version-drift-groups', hotspots=1, drift_packages=3)
+        if self.browser:
+            subprocess.run(['npm', 'run', 'build'], cwd=pilot.ROOT / 'web', check=True, stdout=subprocess.DEVNULL)
+            browser_env = {**os.environ, 'SOURCE_STUDY_E2E_URL': self.base, 'SOURCE_STUDY_E2E_PASSWORD': self.password, 'SOURCE_STUDY_ARTIFACTS': str(pilot.WORK)}
+            subprocess.run(['npx', 'playwright', 'test', '--config', 'playwright.portfolio.config.ts'], cwd=pilot.ROOT / 'web', env=browser_env, check=True)
+            self.event('browser-package-hotspot-version-project-links-and-admin-access')
         # Deliberately counterfactual policy: compute flags, do not claim approval to migrate.
         standards = {'http-client': 'org.apache.httpcomponents.client5:httpclient5', 'logging-facade': 'org.slf4j:slf4j-api'}
         excluded_standards = []
@@ -130,9 +151,13 @@ class Study(catalog_pilot.CatalogPilot):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--verify-package-signals', action='store_true', help='Assert the package/versions regression on the three real inputs')
+    parser.add_argument('--browser', action='store_true', help='Build the SPA and check dashboard/project navigation with Playwright')
+    args = parser.parse_args()
     pilot.WORK = Path(tempfile.mkdtemp(prefix='shelfmark-public-source-study-'))
     pilot.COMPOSE = ['docker', 'compose', '-p', 'public-study-' + uuid.uuid4().hex[:8], '-f', str(pilot.ROOT / 'tools/dependency-track/compose.yaml'), '-f', str(pilot.ROOT / 'tools/dependency-track/pilot.compose.yaml')]
-    run = Study()
+    run = Study(verify_package_signals=args.verify_package_signals, browser=args.browser)
     try:
         result = run.run()
         (pilot.WORK / 'results.json').write_text(json.dumps(result, indent=2) + '\n')
