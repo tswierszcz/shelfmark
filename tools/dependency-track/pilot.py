@@ -127,7 +127,7 @@ class Pilot:
         uploaded, _ = probe.request('PUT', '/api/v1/bom', {'project': external_id, 'bom': base64.b64encode(json.dumps(bom).encode()).decode()}, token=token)
         wait_for(lambda: not probe.request('GET', '/api/v1/bom/token/' + uploaded['token'], token=token)[0]['processing'], 'DT BOM processing', 120)
 
-    def run(self):
+    def prepare(self):
         WORK.mkdir(parents=True, exist_ok=True)
         subprocess.run(COMPOSE + ['up', '-d', '--wait'], check=True, stdout=subprocess.DEVNULL)
         probe.COMPOSE = COMPOSE
@@ -150,6 +150,10 @@ class Pilot:
             self.env[role + '_EMAIL'] = role.lower() + '@pilot.example.test'
             self.env[role + '_PASSWORD_HASH'] = password_hash
         self.start()
+        return manifest
+
+    def run(self):
+        manifest = self.prepare()
         token, _ = probe.request('POST', '/api/v1/user/login', {'username': 'admin', 'password': 'Shelfmark-local-contract-5.2.2!'}, form=True)
         selected = {}
         for name in ['full-graph', 'no-graph', 'mixed']:
