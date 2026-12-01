@@ -47,3 +47,21 @@ All five direct multi-package groups are reviewed in `review.json` using 20 pinn
 There are **zero policy flags before a standard is selected**. Explicitly counterfactual PostgreSQL/Ehcache standards then produce three Petclinic flags (H2, MySQL and Caffeine). They are input for review, not accepted migrations or evidence of waste. Cache is a justified investigation topic; database profiles, framework family and broad utility labels explain misleading substitution signals. Logging requires runtime routing evidence. No savings, compatibility or approved migrations are claimed.
 
 The readable report, actual measurements and repeat-collection observation are in `context/changes/maven-application-study/`.
+
+## Runtime cache follow-up
+
+```sh
+python3 tools/application-portfolio/cache_runtime.py
+# Optional: reuse archives from a previous collection; hashes are still verified.
+python3 tools/application-portfolio/cache_runtime.py --archives /absolute/path/to/collection
+```
+
+Requires Python, Docker Engine, network access and host routing to the disposable Postgres container. A Maven/JDK 17 image builds both unchanged backends using explicit resources/compiler/classpath goals; it omits frontend asset generation and the upstream test lifecycle. The resolved image digest, full build commands, source file hashes and runtime JAR digests are recorded. Each run starts a new Postgres database and launches complete Spring application contexts with embedded HTTP servers bound to loopback/random ports. The external `CacheRuntimeProbe.java` observer does not replace application beans or edit upstream sources. JHipster runs its actual prod profile and Liquibase schema.
+
+Hibernate statistics and health exposure are diagnostic overrides; devtools restart and Docker Compose discovery are disabled. The launcher invokes `SpringApplication.run` on the real application class instead of the upstream main wrapper. This tests the full backend context on a Maven runtime classpath, not the packaged executable or browser bundle. Do not equate this local setup with a production deployment.
+
+Baseline scenarios identify the Spring manager, native policies, JCache provider and Hibernate L2/query-cache settings. Actual repository calls verify cold SQL, a warm read without SQL, and query execution after clearing Spring cache. For JHipster, separate EntityManagers verify an L2 hit, no additional SQL on the warm entity read, visibility of an ORM update, and object identity of the JCache manager shared by Hibernate and Spring.
+
+Two separate controlled scenarios change JHipster cache properties: a 1-second TTL checks expiry after 1.5 seconds; a 10-entry heap limit with the original 1-hour TTL checks eviction after 200 writes. Neither is the upstream default or a load benchmark. The latter is a capacity observation, not a claim about a specific eviction algorithm. Runtime results also compare all JAR identities with the original BOM and preserve discrepancies: four JAXB artifacts appear in JHipster's generated BOM but belong to Maven's provided tree and are absent from its runtime classpath. No missing artifact is injected just to match the inventory.
+
+Private logs, downloaded archives, compiled classes and complete measurements stay under `/tmp/shelfmark-cache-runtime-*`. The script removes its uniquely named containers on success/failure, including timed-out JVMs. The readable runtime report and captured successful measurements live under `context/changes/cache-runtime-study/`. This follow-up leaves the original BOMs and historical study results unchanged.
