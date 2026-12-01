@@ -65,3 +65,15 @@ Baseline scenarios identify the Spring manager, native policies, JCache provider
 Two separate controlled scenarios change JHipster cache properties: a 1-second TTL checks expiry after 1.5 seconds; a 10-entry heap limit with the original 1-hour TTL checks eviction after 200 writes. Neither is the upstream default or a load benchmark. The latter is a capacity observation, not a claim about a specific eviction algorithm. Runtime results also compare all JAR identities with the original BOM and preserve discrepancies: four JAXB artifacts appear in JHipster's generated BOM but belong to Maven's provided tree and are absent from its runtime classpath. No missing artifact is injected just to match the inventory.
 
 Private logs, downloaded archives, compiled classes and complete measurements stay under `/tmp/shelfmark-cache-runtime-*`. The script removes its uniquely named containers on success/failure, including timed-out JVMs. The readable runtime report and captured successful measurements live under `context/changes/cache-runtime-study/`. This follow-up leaves the original BOMs and historical study results unchanged.
+
+## Comparative Petclinic migration
+
+```sh
+python3 tools/application-portfolio/cache_migration.py
+```
+
+The optional `--archives` argument reuses the original archive after hash verification. This follow-up pins the Maven/JDK image by digest. It compares original Petclinic, Caffeine configured with a research contract, and a patched Ehcache/JCache copy with the same contract: expire-after-write 3600 seconds, maximum 1000 entries, object references, explicit whole-cache invalidation. This is a deliberate change from the original unlimited policy and not approved organizational policy.
+
+The deterministic patch modifies only the POM and cache configuration. The actual engine is replaced; the candidate classpath must contain no Caffeine. The Java observer checks repository list/pages, cached reference identity, null handling, SQL cold/warm/after invalidation, stale reads after an external H2 update, and byte-identical actual HTTP JSON. Each baseline runs eight cold concurrent requests and 400 warm requests across eight clients. Separate TTL and capacity controls for each engine produce seven scenarios. Caffeine capacity control explicitly completes native maintenance; eviction timing and algorithms are not claimed equivalent.
+
+The runner records source/JAR/launcher/patch hashes and the runtime inventory delta, and cleans up its unique containers in `finally`. Results, the exact patch and a report live under `context/changes/petclinic-cache-migration/`. Measurements cover one local backend context, not production throughput, financial savings, a packaged application, multi-node consistency or the full upstream regression suite. The policy-only Caffeine control is essential: achieving a TTL/size limit alone does not require migrating engines.
