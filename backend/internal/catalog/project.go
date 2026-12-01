@@ -43,6 +43,7 @@ type ProjectSourceMetadata struct {
 type ProjectLibraryEntry struct {
 	LibraryID string
 	IsDirect  bool
+	Scope     ComponentScope
 }
 
 // ProjectReportRow is one (library, category) pair of a project's
@@ -62,6 +63,8 @@ type ProjectReportRow struct {
 	IsDirect             bool    `json:"is_direct"`
 	DependencyRole       string  `json:"dependency_role"`
 	RoleSource           string  `json:"role_source"`
+	DependencyScope      string  `json:"dependency_scope"`
+	ScopeEvidence        string  `json:"scope_evidence"`
 	CategoryID           *string `json:"category_id"`
 	CategoryName         *string `json:"category_name"`
 	Strategic            bool    `json:"strategic"`
@@ -174,9 +177,13 @@ func (s *Store) ReplaceProjectLibraries(ctx context.Context, projectID string, e
 	if len(entries) > 0 {
 		batch := &pgx.Batch{}
 		for _, entry := range entries {
+			scope := entry.Scope
+			if scope == (ComponentScope{}) {
+				scope = ComponentScope{Value: "unknown", Evidence: "legacy"}
+			}
 			batch.Queue(
-				`INSERT INTO project_libraries (project_id, library_id, is_direct) VALUES ($1, $2, $3)`,
-				projectID, entry.LibraryID, entry.IsDirect,
+				`INSERT INTO project_libraries (project_id, library_id, is_direct, dependency_scope, scope_evidence) VALUES ($1, $2, $3, $4, $5)`,
+				projectID, entry.LibraryID, entry.IsDirect, scope.Value, scope.Evidence,
 			)
 		}
 
@@ -261,7 +268,7 @@ func (s *Store) ProjectReport(ctx context.Context, projectID string) ([]ProjectR
 
 	rows, err := s.pool.Query(ctx,
 		`SELECT pl.library_id, l.purl, l.name, l.ecosystem, l.github_repo, l.status, COALESCE(pl.is_direct,false),
-            CASE WHEN pl.is_direct IS NULL THEN 'unknown' WHEN pl.is_direct THEN 'direct' ELSE 'transitive' END, pl.role_source,
+            CASE WHEN pl.is_direct IS NULL THEN 'unknown' WHEN pl.is_direct THEN 'direct' ELSE 'transitive' END, pl.role_source,pl.dependency_scope,pl.scope_evidence,
 		        c.id, c.name,e.origin,e.release_id,
  EXISTS(SELECT 1 FROM strategic_marks sm WHERE sm.library_id=l.id AND sm.category_id=c.id AND sm.active AND NOT sm.requires_review),
  (pl.is_direct IS TRUE AND pl.role_source='graph' AND EXISTS(SELECT 1 FROM strategic_marks sm WHERE sm.category_id=c.id AND sm.active AND NOT sm.requires_review) AND NOT EXISTS(SELECT 1 FROM strategic_marks sm JOIN libraries chosen ON chosen.id=sm.library_id WHERE chosen.package_id=l.package_id AND sm.category_id=c.id AND sm.active AND NOT sm.requires_review))
@@ -283,7 +290,7 @@ func (s *Store) ProjectReport(ctx context.Context, projectID string) ([]ProjectR
 	for rows.Next() {
 		var row ProjectReportRow
 		if err := rows.Scan(
-			&row.LibraryID, &row.Purl, &row.Name, &row.Ecosystem, &row.GithubRepo, &row.Status, &row.IsDirect, &row.DependencyRole, &row.RoleSource,
+			&row.LibraryID, &row.Purl, &row.Name, &row.Ecosystem, &row.GithubRepo, &row.Status, &row.IsDirect, &row.DependencyRole, &row.RoleSource, &row.DependencyScope, &row.ScopeEvidence,
 			&row.CategoryID, &row.CategoryName, &row.ClassificationOrigin, &row.CatalogReleaseID, &row.Strategic, &row.RetireCandidate,
 		); err != nil {
 			return nil, fmt.Errorf("catalog: failed to scan project report row: %w", err)

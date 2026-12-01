@@ -77,7 +77,11 @@ func importProjectTx(ctx context.Context, tx pgx.Tx, id, name string, inventory 
 		} else {
 			roleSource = "unknown"
 		}
-		if _, err = tx.Exec(ctx, `INSERT INTO project_libraries(project_id,library_id,is_direct,role_source) VALUES($1,$2,$3,$4)`, id, l.ID, direct, roleSource); err != nil {
+		scope := inventory.Scopes[lib.Purl]
+		if scope == (ComponentScope{}) {
+			scope = ComponentScope{Value: "unknown", Evidence: "missing"}
+		}
+		if _, err = tx.Exec(ctx, `INSERT INTO project_libraries(project_id,library_id,is_direct,role_source,dependency_scope,scope_evidence) VALUES($1,$2,$3,$4,$5,$6)`, id, l.ID, direct, roleSource, scope.Value, scope.Evidence); err != nil {
 			return result, err
 		}
 		result.Created++

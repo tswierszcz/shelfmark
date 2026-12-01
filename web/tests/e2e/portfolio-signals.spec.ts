@@ -27,3 +27,24 @@ test('real Maven portfolio separates package redundancy and version drift with r
   await expect(adminDrift.getByText('commons-logging/commons-logging', { exact: true })).toBeVisible();
   await expect(adminDrift.getByRole('link')).toHaveCount(0);
 });
+
+test('optional scope remains visible and qualifies real HTTP replacement candidates', async ({ page }) => {
+  test.skip(process.env.SOURCE_STUDY_VERIFY_SCOPE !== 'true', 'Run the portfolio with --verify-scope --browser');
+  const password = process.env.SOURCE_STUDY_E2E_PASSWORD!;
+  await page.request.post('/api/login', { data: { email: 'viewer@pilot.example.test', password } });
+  const projects = await (await page.request.get('/api/projects')).json();
+  const vfs = projects.find((p: { name: string }) => p.name === 'Public source study / commons-vfs');
+  expect(vfs).toBeTruthy();
+  await page.goto(`/redundancy?project=${vfs.id}`);
+  for (const purl of ['pkg:maven/commons-httpclient/commons-httpclient@3.1', 'pkg:maven/org.apache.httpcomponents/httpclient@4.5.14']) {
+    const row = page.getByRole('row').filter({ has: page.getByRole('cell', { name: purl + '?type=jar', exact: false }) });
+    await expect(row.getByText('Optional', { exact: true })).toBeVisible();
+    await expect(row.getByText('Check use', { exact: true })).toBeVisible();
+    await expect(row.getByText('Conditional candidate', { exact: true })).toBeVisible();
+    await expect(row.getByText('Check use first', { exact: true })).toBeVisible();
+    await expect(row.getByText('Retire?', { exact: true })).toHaveCount(0);
+  }
+  if (process.env.SOURCE_STUDY_ARTIFACTS) {
+    await page.screenshot({ path: `${process.env.SOURCE_STUDY_ARTIFACTS}/optional-scope-report.png`, fullPage: true });
+  }
+});
