@@ -3,7 +3,7 @@ project: "Shelfmark"
 version: 1
 status: draft
 created: 2026-10-15
-updated: 2026-11-29
+updated: 2026-12-01
 prd_version: 1
 main_goal: speed
 top_blocker: time
@@ -35,16 +35,18 @@ Wspólne klasyfikacje publicznych pakietów, odseparowane dane organizacji i rap
 
 | Etap | Wynik | Zależności | Status |
 | --- | --- | --- | --- |
-| A | Lokalny model pakietu, rewizje, nadpisania i organization mode | M-1 | in progress |
+| A | Lokalny model pakietu, rewizje, nadpisania i organization mode | M-1 | implemented locally; migration of a real database copy pending |
 | B | Osobny Catalog Server i podpisane snapshoty | A | implemented; local signed releases verified, real seed proposals await review |
 | C | Lokalny import, podgląd i aktywacja katalogu | B | implemented; two-organization/browser validation passed |
-| DT 1–3 | Ręczna synchronizacja projektów i raport | A; mocki do czasu potwierdzenia kontraktu DT | implemented on mocks |
-| DT 4 | Synchronizacja okresowa i eksploatacja | DT 1–3; domyślnie wyłączona do pilotażu | implemented on mocks |
+| DT 1–3 | Ręczna synchronizacja projektów i raport | A | verified on DT 5.2.2 |
+| DT 4 | Synchronizacja okresowa i eksploatacja | DT 1–3; domyślnie wyłączona do pilotażu | verified on DT 5.2.2 |
 | DT 5 technical | Odbiór techniczny: aktualizacja, awaria, restart, harmonogram | DT 1–4; rzeczywisty DT 5.2.2 i własne BOM-y | verified; 13 scenarios pass |
 | D / DT 5 product | Pilotaż organizacji i ocena raportów | C, DT 1–4, środowisko organizacji | planned |
+| D simulated | Fikcyjna organizacja: 4 zespoły, 6 usług i decyzje architekta | C, DT 1–4 | verified; 6 scenarios pass |
+| D public-source study | Rzeczywiste SBOM-y 3 projektów Maven, 34 klasyfikacje i ocena wskazań | C, DT 1–4 | verified; version drift and optional-provider context require follow-up |
 | E | Firmowe OIDC, jeśli wymagane do pilotażu | Uzgodniony IdP | planned |
 
-Najbliższy wycinek: [local-classification-model](../changes/local-classification-model/plan.md).
+Najbliższy proponowany wycinek: rozdzielić redundancję różnych pakietów od dryftu wersji, zgodnie z [wynikiem badania open source](../changes/open-source-portfolio/report.md). Następnie zachować kontekst opcjonalności komponentów. Techniczny odbiór i symulacje nie zamykają odbioru rzeczywistej organizacji.
 Pełne zależności i kryteria: [katalog](../changes/federated-classification-catalog/plan.md), [DT](../changes/dependency-track-integration/plan.md).
 Kamień milowy kończy się działającym pilotażem na uzgodnionych projektach, z zachowaniem lokalnych korekt i bez wysyłania inwentarza organizacji do centrali. Delty, Artifactory i masowe odkrywanie bibliotek są osobnymi późniejszymi rozszerzeniami.
 
