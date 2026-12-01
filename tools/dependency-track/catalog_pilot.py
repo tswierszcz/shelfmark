@@ -35,15 +35,17 @@ class CatalogPilot(pilot.Pilot):
     def ctl(self, *args):
         return subprocess.check_output([str(pilot.WORK / 'catalogctl'), *args], env=self.catalog_env, text=True)
 
-    def setup_catalog(self):
+    def setup_catalog(self, seed=None):
         self.sql('CREATE DATABASE public_catalog')
         self.catalog_env = {**self.env, 'CATALOG_DATABASE_URL': self.env['DATABASE_URL'].replace('/shelfmark?', '/public_catalog?'), 'CATALOG_ADDR': '127.0.0.1:' + str(port())}
         for binary in ['catalogctl', 'catalog-server']:
             subprocess.run(['go', 'build', '-o', str(pilot.WORK / binary), './cmd/' + binary], cwd=pilot.ROOT / 'backend', check=True)
         self.ctl('keygen', '-private-file', str(pilot.WORK / 'private.pem'), '-public-file', str(pilot.WORK / 'public.pem'))
         self.at = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-        packages = ['maven:org.apache.commons:commons-lang3', 'maven:com.google.guava:guava', 'maven:example:cache-only']
-        seed = {'categories': [{'key': 'public:synthetic-utility', 'name': 'Synthetic catalog utility'}], 'proposals': [{'package_key': key, 'category_keys': ['public:synthetic-utility'], 'evidence': [{'url': 'https://example.test/synthetic', 'summary': 'Synthetic pilot classification; no claim of product accuracy'}]} for key in packages]}
+        if seed is None:
+            packages = ['maven:org.apache.commons:commons-lang3', 'maven:com.google.guava:guava', 'maven:example:cache-only']
+            seed = {'categories': [{'key': 'public:synthetic-utility', 'name': 'Synthetic catalog utility'}], 'proposals': [{'package_key': key, 'category_keys': ['public:synthetic-utility'], 'evidence': [{'url': 'https://example.test/synthetic', 'summary': 'Synthetic pilot classification; no claim of product accuracy'}]} for key in packages]}
+        packages = [proposal['package_key'] for proposal in seed['proposals']]
         (pilot.WORK / 'seed.json').write_text(json.dumps(seed))
         self.ctl('import', '-file', str(pilot.WORK / 'seed.json'), '-by', 'synthetic-author')
         for key in packages:

@@ -109,6 +109,7 @@ Nowe listy API zwracają `[]`; UI używa `?? []`. Tokeny motywu zamiast surowych
 - [x] B. Techniczny Catalog Server, podpisane wydania, przegląd i dystrybucja — pierwsze wydania syntetyczne zweryfikowane lokalnie. Realny publiczny seed pozostaje zbiorem propozycji do jawnego przeglądu przed publikacją produkcyjną.
 - [x] C. Lokalna synchronizacja, staging, podgląd, transakcyjna aktywacja/rollback i UI — zweryfikowane na rzeczywistym katalogu i dwóch organizacjach; bez aktywacji produkcyjnej.
 - [x] D — wspólny odbiór techniczny rzeczywistego DT 5.2.2 i podpisanego katalogu na syntetycznych BOM-ach.
+- [x] D — symulacja przeglądu portfolio: 4 zespoły, 6 usług, decyzje architekta i hipotetyczne migracje, zgodnie z decyzją użytkownika o pracy bez organizacji.
 - [ ] D — pilotaż portfolio organizacji, ocena trafności i dalsze decyzje produktowe.
 - [ ] E. Firmowe logowanie OIDC, termin zależny od wymagań organizacji.
 - [ ] F. Osobne plany rozszerzeń po pomiarach.
@@ -167,3 +168,11 @@ Rejestrator pomiędzy organizacją a rzeczywistą centralą zapisał 9 żądań.
 Pierwszy przebieg ujawnił błąd końcowej asercji skryptu (nazwy ścieżek różniły się od istniejącego protokołu); po poprawie powtórzono pełny scenariusz na świeżych bazach. Sprawdzenie składni obu skryptów Python oraz `git diff --check` — PASS. Zmiana obejmuje narzędzia pilotażu i dokumentację; kod aplikacji, schema i frontend nie wymagały zmian. Procesy, kontenery i sieć testu zostały usunięte; prywatne artefakty pozostają w `/tmp/shelfmark-catalog-dt-pilot-q0wm304w/` poza repo.
 
 Pozostają: portfolio i ocena organizacji, migracja kopii istniejącej bazy oraz decyzje dotyczące docelowego IdP i wdrożenia. Etap D nie jest zamknięty produktowo. Nie aktywowano produkcyjnego katalogu ani rzeczywistych propozycji publicznego seeda.
+
+## Symulowany przegląd organizacji — 2026-12-01
+
+Użytkownik nie dysponuje obecnie organizacją i wybrał symulację jej portfolio. Dodano fikcyjną Northstar Commerce: 4 zespoły jako metadane scenariusza, 6 projektów, 24 wystąpienia / 7 unikalnych bibliotek. `python3 tools/dependency-track/organization_pilot.py` — **PASS, 6 scenariuszy** na rzeczywistym DT 5.2.2 i lokalnych binariach Shelfmark / Catalog Server, z osobnymi bazami. Przygotowana publiczna wiedza dała pokrycie 23/24; wybór standardu HTTP wskazał trzy projekty; lokalne doprecyzowanie JSON usunęło mylący obszar redundancji i przetrwało kolejne publiczne wydanie. Trzy hipotetyczne migracje BOM, wykonane przy wyłączonej centrali, usunęły sygnał HTTP. Organizacja po restarcie zachowała końcowe raporty, viewer nie mógł zmienić standardu. Bez grafu analytics pozostał unknown i nie dostał flag wycofania; prywatny SDK pozostał bez klasyfikacji.
+
+Końcowy skład to 22 wystąpienia (21 sklasyfikowanych), bez obszarów redundancji bezpośrednich zależności i bez zmniejszenia historycznego inwentarza. Pierwsza próba ujawniła wyłącznie błąd oczekiwanego licznika w skrypcie; po poprawce powtórzono pełny przebieg na świeżych bazach. Sprawdzenie składni Python i `git diff --check` — PASS. Procesy/kontenery posprzątane, pełne lokalne snapshots/BOM-y/logi pozostają w `/tmp/shelfmark-organization-pilot-m0j766z9/`.
+
+Definicja i procedura: [README](../../../tools/dependency-track/README.md#simulated-organization-portfolio). [Interpretacja i decyzje](organization-simulation.md), [zapis metryk](organization-simulation-results.json). Klasyfikacje i zamienność HTTP są założeniami fikcyjnego scenariusza. Symulacja sprawdza tok decyzji, nie mierzy realnej trafności, oszczędności, kompatybilności kodu ani adopcji przez zespoły. Ocena rzeczywistego portfolio pozostaje osobnym odbiorem; nie blokuje już przygotowania i oceny scenariuszy na danych fikcyjnych. Nie zmieniano aplikacji, migracji ani produkcji.
