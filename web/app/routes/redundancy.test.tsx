@@ -55,6 +55,35 @@ async function selectProject(id: string) {
 }
 
 describe("/redundancy report states", () => {
+  test.each(["optional", "excluded"] as const)("keeps %s components visible and qualifies retirement flags", async (scope) => {
+    renderRedundancy({ "GET /api/projects/p-1/report": { body: [{ ...LIBRARY, dependency_scope: scope, scope_evidence: "explicit" }] } });
+    await screen.findByRole("heading", { name: "Report" });
+    await selectProject("p-1");
+    expect(await screen.findByText(scope === "optional" ? "Optional" : "Excluded", { exact: true })).toBeTruthy();
+    expect(screen.getByText("Check use", { exact: true })).toBeTruthy();
+    expect(screen.getByText(LIBRARY.purl)).toBeTruthy();
+    expect(screen.getByText("Conditional candidate")).toBeTruthy();
+    expect(screen.getByText("Check use first")).toBeTruthy();
+    expect(screen.queryByText("Retire candidate")).toBeNull();
+  });
+
+  test("shows explicit required scope while retaining the candidate", async () => {
+    renderRedundancy({ "GET /api/projects/p-1/report": { body: [{ ...LIBRARY, dependency_scope: "required", scope_evidence: "explicit" }] } });
+    await screen.findByRole("heading", { name: "Report" });
+    await selectProject("p-1");
+    expect(await screen.findByText("Required", { exact: true })).toBeTruthy();
+    expect(screen.getByText("Retire candidate")).toBeTruthy();
+  });
+
+  test.each(["missing", "unrecognized", "ambiguous", "legacy"] as const)("retains unknown scope with %s evidence", async (evidence) => {
+    renderRedundancy({ "GET /api/projects/p-1/report": { body: [{ ...LIBRARY, dependency_scope: "unknown", scope_evidence: evidence }] } });
+    await screen.findByRole("heading", { name: "Report" });
+    await selectProject("p-1");
+    expect(await screen.findByText("Scope unknown")).toBeTruthy();
+    expect(screen.queryByText("Required", { exact: true })).toBeNull();
+    expect(screen.getByText(LIBRARY.purl)).toBeTruthy();
+  });
+
   test("a slow answer for an earlier project does not land under the current one", async () => {
     let releaseFirst!: () => void;
     const firstReport = new Promise<void>((resolve) => {

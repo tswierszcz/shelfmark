@@ -17,14 +17,33 @@ import (
 type ProjectInventory struct {
 	Libraries      []NewLibrary
 	Roles          map[string]string
+	Scopes         map[string]ComponentScope
 	Skipped        []SkippedRow
 	ComponentCount int
 	UnknownCount   int
 	Digest         string
 }
 
+// ComponentScope retains only explicit source declarations. Unknown is not
+// promoted to required by schema defaults or by another component's role.
+type ComponentScope struct {
+	Value    string
+	Evidence string
+}
+
+func sourceComponentScope(scope cyclonedx.Scope) ComponentScope {
+	switch scope {
+	case cyclonedx.ScopeRequired, cyclonedx.ScopeOptional, cyclonedx.ScopeExcluded:
+		return ComponentScope{Value: string(scope), Evidence: "explicit"}
+	case "":
+		return ComponentScope{Value: "unknown", Evidence: "missing"}
+	default:
+		return ComponentScope{Value: "unknown", Evidence: "unrecognized"}
+	}
+}
+
 func ParseProjectInventory(r io.Reader) (ProjectInventory, error) {
-	result := ProjectInventory{Libraries: make([]NewLibrary, 0), Roles: map[string]string{}, Skipped: make([]SkippedRow, 0)}
+	result := ProjectInventory{Libraries: make([]NewLibrary, 0), Roles: map[string]string{}, Scopes: map[string]ComponentScope{}, Skipped: make([]SkippedRow, 0)}
 	// Reject trailing data and unsupported schemas before decoding typed components.
 	raw, err := io.ReadAll(io.LimitReader(r, maxUploadBytes+1))
 	if err != nil || len(raw) > maxUploadBytes {
@@ -131,6 +150,11 @@ func ParseProjectInventory(r io.Reader) (ProjectInventory, error) {
 		}
 		parsed, _ := packageurl.FromString(lib.Purl)
 		lib.Purl = parsed.ToString()
+		scope := sourceComponentScope(c.Scope)
+		if previous, exists := result.Scopes[lib.Purl]; exists && previous != scope {
+			scope = ComponentScope{Value: "unknown", Evidence: "ambiguous"}
+		}
+		result.Scopes[lib.Purl] = scope
 		role := "unknown"
 		if c.BOMRef != "" && refs[c.BOMRef] == 1 && !duplicates[c.BOMRef] {
 			if direct[c.BOMRef] {
@@ -150,10 +174,10 @@ func ParseProjectInventory(r io.Reader) (ProjectInventory, error) {
 		keys = append(keys, p)
 	}
 	sort.Strings(keys)
-	canonical := []any{"inventory-parser-v1"}
+	canonical := []any{"inventory-parser-v2-scope"}
 	for _, p := range keys {
 		result.Libraries = append(result.Libraries, byPurl[p])
-		canonical = append(canonical, []string{p, result.Roles[p]})
+		canonical = append(canonical, []string{p, result.Roles[p], result.Scopes[p].Value, result.Scopes[p].Evidence})
 		if result.Roles[p] == "unknown" {
 			result.UnknownCount++
 		}

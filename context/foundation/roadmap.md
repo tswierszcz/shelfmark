@@ -43,11 +43,12 @@ Wspólne klasyfikacje publicznych pakietów, odseparowane dane organizacji i rap
 | DT 5 technical | Odbiór techniczny: aktualizacja, awaria, restart, harmonogram | DT 1–4; rzeczywisty DT 5.2.2 i własne BOM-y | verified; 13 scenarios pass |
 | D / DT 5 product | Pilotaż organizacji i ocena raportów | C, DT 1–4, środowisko organizacji | planned |
 | D simulated | Fikcyjna organizacja: 4 zespoły, 6 usług i decyzje architekta | C, DT 1–4 | verified; 6 scenarios pass |
-| D public-source study | Rzeczywiste SBOM-y 3 projektów Maven, 34 klasyfikacje i ocena wskazań | C, DT 1–4 | verified; optional-provider context requires follow-up |
+| D public-source study | Rzeczywiste SBOM-y 3 projektów Maven, 34 klasyfikacje i ocena wskazań | C, DT 1–4 | verified; no confirmed migrations without deployment context |
 | Package signals | Redundancja różnych pakietów i osobny dryft wersji | Badanie open source | implemented; 1 package hotspot and 3 drift groups verified on real BOMs |
+| Project scope | Zakres komponentu per projekt i warunkowe wskazania optional/excluded | Badanie open source | implemented; 40/40 source scopes verified through DT and API |
 | E | Firmowe OIDC, jeśli wymagane do pilotażu | Uzgodniony IdP | planned |
 
-Najbliższy proponowany wycinek: zachować kontekst opcjonalności komponentów, zgodnie z [wynikiem badania open source](../changes/open-source-portfolio/report.md). Rozdzielenie pakietów i wersji jest [zaimplementowane i zweryfikowane](../changes/package-redundancy-version-drift/report.md). Techniczny odbiór i symulacje nie zamykają odbioru rzeczywistej organizacji.
+Najbliższy proponowany wycinek: ocenić wskazania na aplikacjach Maven i sprawdzić używane w nich możliwości/providerów, rozszerzając dotychczasowe próbki bibliotek. [Pakiety i wersje](../changes/package-redundancy-version-drift/report.md) oraz [kontekst zakresu komponentu](../changes/project-dependency-scope/report.md) są zaimplementowane i zweryfikowane. Techniczny odbiór i symulacje nie zamykają odbioru rzeczywistej organizacji.
 Pełne zależności i kryteria: [katalog](../changes/federated-classification-catalog/plan.md), [DT](../changes/dependency-track-integration/plan.md).
 Kamień milowy kończy się działającym pilotażem na uzgodnionych projektach, z zachowaniem lokalnych korekt i bez wysyłania inwentarza organizacji do centrali. Delty, Artifactory i masowe odkrywanie bibliotek są osobnymi późniejszymi rozszerzeniami.
 

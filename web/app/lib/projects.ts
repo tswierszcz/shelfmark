@@ -28,6 +28,8 @@ export type ProjectReportLibrary = {
   classification_origin?: "local" | "legacy" | "public" | null;
   catalog_release_id?: string | null;
   role_source?: "graph" | "legacy" | "unknown";
+  dependency_scope?: "required" | "optional" | "excluded" | "unknown";
+  scope_evidence?: "explicit" | "missing" | "unrecognized" | "ambiguous" | "legacy";
   categories: ProjectReportCategory[];
 };
 

@@ -105,6 +105,8 @@ type projectReportLibrary struct {
 	IsDirect             *bool                   `json:"is_direct"`
 	DependencyRole       string                  `json:"dependency_role"`
 	RoleSource           string                  `json:"role_source"`
+	DependencyScope      string                  `json:"dependency_scope"`
+	ScopeEvidence        string                  `json:"scope_evidence"`
 	Categories           []projectReportCategory `json:"categories"`
 }
 
@@ -158,6 +160,7 @@ func ProjectReportHandler(store *Store) http.HandlerFunc {
 					ClassificationOrigin: row.ClassificationOrigin, CatalogReleaseID: row.CatalogReleaseID,
 					IsDirect:       roleDirect(row.DependencyRole),
 					DependencyRole: row.DependencyRole, RoleSource: row.RoleSource,
+					DependencyScope: row.DependencyScope, ScopeEvidence: row.ScopeEvidence,
 					Categories: []projectReportCategory{},
 				}
 				byID[row.LibraryID] = lib
