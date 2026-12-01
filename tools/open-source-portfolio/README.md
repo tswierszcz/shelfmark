@@ -39,3 +39,11 @@ Requirements additionally include Go and Docker Engine with host routing to cont
 Scenarios verify real import, staging without report changes, signed activation, full prepared-set coverage, repeat-import stability, and restart/reimport with the catalog offline. A **counterfactual HTTP standard** produces flags for manual interpretation. A proposed SLF4J standard is excluded because it has no direct occurrence in the observed portfolio. Policy flags are not accepted migrations. `results.json` records actual roles, original optional/required scopes, package/version diagnostics, per-project coverage and flags. The `source_scope` field in this result is joined from the original BOM by the study tool; it is **not a new Shelfmark API field**. The production importer/report does not yet retain that context.
 
 The study's source-level interpretation is in `review.json`; its readable report and saved measurements are in `context/changes/open-source-portfolio/`. Coverage on the same packages used to prepare a catalog is not an estimate of out-of-sample precision. Related library projects are not a representative enterprise workload. Zero accepted migrations is a valid result; no source compatibility checks, downstream application migrations or financial savings are claimed.
+
+## Package and version regression
+
+```sh
+python3 tools/open-source-portfolio/run.py --verify-package-signals --browser
+```
+
+This follow-up checks the dashboard after the package-identity correction: one HTTP hotspot containing three different packages, and three separate version-drift groups (Commons Logging, IO and Lang). The browser option builds the production SPA, checks the architect's version-to-project links and report navigation, checks that the admin has no inaccessible report links, and saves `dashboard.png` in the run's private artifacts directory. It uses `web/playwright.portfolio.config.ts` against the real services; ordinary Playwright runs skip the scenario without its provisioning environment. The original study measurements remain historical; the follow-up result is recorded in `context/changes/package-redundancy-version-drift/`.

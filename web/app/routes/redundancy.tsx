@@ -277,6 +277,9 @@ function RedundancyContent() {
 
       <section className="mt-6 rounded-lg border border-rule bg-bg-soft p-4">
         <h2 className="text-lg font-semibold font-serif">Report</h2>
+        <p className="mt-1 text-sm text-ink-faint">
+          Different versions of a strategic package are tracked as version drift, without a retirement flag for that difference alone.
+        </p>
 
         <div className="mt-3 space-y-1">
           <label htmlFor="project-picker" className="block text-sm font-medium">
