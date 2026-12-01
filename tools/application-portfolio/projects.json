@@ -1,0 +1,5 @@
+[
+  {"name": "petclinic", "repository": "spring-projects/spring-petclinic", "tag": "main snapshot pinned 2026-12-01", "revision": "6b2ad3e46f086bcafdb102314a605e837f582e1e", "pom": "pom.xml", "profiles": [], "output_timestamp": "2026-12-01T00:00:00Z", "kind": "veterinary web application"},
+  {"name": "jhipster", "repository": "jhipster/jhipster-sample-app", "tag": "v8.11.0", "revision": "6f961d00ba3591f02cdf6d2b523c7aec86470171", "pom": "pom.xml", "profiles": ["prod"], "output_timestamp": "2026-12-01T00:00:00Z", "kind": "full-stack business application sample"},
+  {"name": "checkstyle", "repository": "checkstyle/checkstyle", "tag": "checkstyle-14.4.0", "revision": "7d9e9489b58531edd4447503f694a5bd4f475209", "pom": "pom.xml", "profiles": [], "output_timestamp": "2026-12-01T00:00:00Z", "include_not_deployed": true, "kind": "command-line Java code analysis application"}
+]
