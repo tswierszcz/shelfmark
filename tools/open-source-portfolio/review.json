@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-01",
+  "by": "shelfmark-source-review",
+  "purpose": "Interpret source-derived observations; no upstream project or organization has approved a migration.",
+  "assessments": [
+    {
+      "category": "http-client",
+      "projects": ["commons-vfs"],
+      "packages": ["commons-httpclient:commons-httpclient", "org.apache.httpcomponents:httpclient", "org.apache.httpcomponents.client5:httpclient5"],
+      "disposition": "conditional-downstream-review",
+      "accepted_migrations": 0,
+      "reason": "Three real HTTP client generations, all source-declared optional. VFS intentionally registers separate http3/http4/http5 schemes and selects providers conditionally. Review the actual downstream deployment's schemes and packaging before excluding an implementation. Deleting these from the upstream library would remove supported providers.",
+      "evidence": ["https://github.com/apache/commons-vfs/blob/685b3b723a83e56034391350ea1a02231411142f/commons-vfs2/src/main/resources/org/apache/commons/vfs2/impl/providers.xml", "https://hc.apache.org/httpclient-legacy/"]
+    },
+    {
+      "category": "logging-facade",
+      "projects": ["commons-configuration", "commons-vfs", "commons-dbcp"],
+      "packages": ["commons-logging:commons-logging"],
+      "disposition": "version-alignment-not-functional-redundancy",
+      "reason": "The dashboard's three direct libraries are versions 1.3.4, 1.3.5 and 1.3.6 of one package. SLF4J and Log4j API occur transitively in this portfolio. No direct SLF4J standard was selected for the final study.",
+      "evidence": ["https://commons.apache.org/proper/commons-logging/", "https://www.slf4j.org/manual.html"]
+    },
+    {
+      "category": "java-utilities",
+      "projects": ["commons-configuration", "commons-vfs"],
+      "packages": ["org.apache.commons:commons-lang3"],
+      "disposition": "version-alignment-not-functional-redundancy",
+      "reason": "Two directly used versions of Commons Lang, not two alternative libraries. A shared version policy may be useful downstream; this study does not demonstrate a functional replacement.",
+      "evidence": ["https://commons.apache.org/proper/commons-lang/"]
+    },
+    {
+      "category": "io-utilities",
+      "projects": ["commons-configuration", "commons-vfs"],
+      "packages": ["commons-io:commons-io"],
+      "disposition": "version-alignment-not-functional-redundancy",
+      "reason": "Two directly used versions of Commons IO, not two independent implementations of one capability.",
+      "evidence": ["https://commons.apache.org/proper/commons-io/"]
+    }
+  ],
+  "negative_controls": [
+    {"packages": ["com.fasterxml.jackson.core:jackson-core", "com.fasterxml.jackson.core:jackson-annotations", "com.fasterxml.jackson.core:jackson-databind"], "reason": "Streaming, annotations and databinding cooperate; separate capability assignments avoid implying that the modules replace each other."},
+    {"packages": ["org.apache.logging.log4j:log4j-api", "org.apache.logging.log4j:log4j-core", "org.apache.logging.log4j:log4j-1.2-api"], "reason": "API, implementation and compatibility bridge have separate roles."},
+    {"packages": ["org.apache.httpcomponents:httpcore", "org.apache.httpcomponents:httpclient", "org.apache.httpcomponents.core5:httpcore5-h2"], "reason": "Transport primitives, a high-level client and an HTTP/2 extension are different layers, not evidence of equivalent replacements."}
+  ],
+  "measurement_limits": [
+    "The 34 assignments cover the exact package set used to prepare the catalog; this is coverage, not held-out classifier accuracy.",
+    "One principal capability per package is recorded, not an exhaustive inventory of all APIs.",
+    "No upstream source migrations, application compatibility tests or financial savings were measured.",
+    "All three inputs are related library projects from Apache Commons; conclusions do not estimate enterprise-wide prevalence."
+  ],
+  "next_change": "Count distinct canonical package identities in functional hotspots while presenting version drift separately. Then retain source optionality in import/report context before treating a flag as an actionable migration."
+}

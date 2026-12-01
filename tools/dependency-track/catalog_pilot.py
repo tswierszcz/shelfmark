@@ -35,7 +35,7 @@ class CatalogPilot(pilot.Pilot):
     def ctl(self, *args):
         return subprocess.check_output([str(pilot.WORK / 'catalogctl'), *args], env=self.catalog_env, text=True)
 
-    def setup_catalog(self, seed=None):
+    def setup_catalog(self, seed=None, reviewer='synthetic-reviewer', review_reason='Synthetic pilot only'):
         self.sql('CREATE DATABASE public_catalog')
         self.catalog_env = {**self.env, 'CATALOG_DATABASE_URL': self.env['DATABASE_URL'].replace('/shelfmark?', '/public_catalog?'), 'CATALOG_ADDR': '127.0.0.1:' + str(port())}
         for binary in ['catalogctl', 'catalog-server']:
@@ -47,9 +47,9 @@ class CatalogPilot(pilot.Pilot):
             seed = {'categories': [{'key': 'public:synthetic-utility', 'name': 'Synthetic catalog utility'}], 'proposals': [{'package_key': key, 'category_keys': ['public:synthetic-utility'], 'evidence': [{'url': 'https://example.test/synthetic', 'summary': 'Synthetic pilot classification; no claim of product accuracy'}]} for key in packages]}
         packages = [proposal['package_key'] for proposal in seed['proposals']]
         (pilot.WORK / 'seed.json').write_text(json.dumps(seed))
-        self.ctl('import', '-file', str(pilot.WORK / 'seed.json'), '-by', 'synthetic-author')
+        self.ctl('import', '-file', str(pilot.WORK / 'seed.json'), '-by', reviewer)
         for key in packages:
-            self.ctl('review', '-package', key, '-generation', '1', '-by', 'synthetic-reviewer', '-reason', 'Synthetic pilot only', '-at', self.at)
+            self.ctl('review', '-package', key, '-generation', '1', '-by', reviewer, '-reason', review_reason, '-at', self.at)
         self.publish('pilot-1')
         self.catalog_log = (pilot.WORK / 'catalog.log').open('ab')
         self.catalog = subprocess.Popen([str(pilot.WORK / 'catalog-server')], env=self.catalog_env, stdout=self.catalog_log, stderr=subprocess.STDOUT)

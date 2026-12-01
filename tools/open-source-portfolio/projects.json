@@ -1,0 +1,5 @@
+[
+  {"name": "commons-configuration", "repository": "apache/commons-configuration", "tag": "rel/commons-configuration-2.15.1", "revision": "51f8140ab63e2904c6a5c46fecf841fd5e34c492", "pom": "pom.xml"},
+  {"name": "commons-vfs", "repository": "apache/commons-vfs", "tag": "rel/commons-vfs-2.10.0", "revision": "685b3b723a83e56034391350ea1a02231411142f", "pom": "commons-vfs2/pom.xml"},
+  {"name": "commons-dbcp", "repository": "apache/commons-dbcp", "tag": "rel/commons-dbcp-2.14.0", "revision": "1088f44f215e684e0e3f33de9aba4019e00a533d", "pom": "pom.xml"}
+]

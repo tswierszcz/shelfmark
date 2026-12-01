@@ -1,0 +1,49 @@
+{
+  "plugin": "org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeBom",
+  "scope": {
+    "test": false,
+    "provided": false,
+    "system": false,
+    "compile": true,
+    "runtime": true,
+    "optional": "Maven optional declarations retained; not proof of deployed usage"
+  },
+  "projects": [
+    {
+      "name": "commons-configuration",
+      "repository": "apache/commons-configuration",
+      "tag": "rel/commons-configuration-2.15.1",
+      "revision": "51f8140ab63e2904c6a5c46fecf841fd5e34c492",
+      "pom": "pom.xml",
+      "source_url": "https://codeload.github.com/apache/commons-configuration/tar.gz/51f8140ab63e2904c6a5c46fecf841fd5e34c492",
+      "source_sha256": "24bd759a9b9b693b1bae9adb46388a9c974f0052187a9d974eb19e385df18191",
+      "bom_sha256": "f096087c074c5c32414ccb7ee2f6597affca41a6be79499578972c02cbcd39a3",
+      "components": 22,
+      "root_purl": "pkg:maven/org.apache.commons/commons-configuration2@2.15.1?type=jar"
+    },
+    {
+      "name": "commons-vfs",
+      "repository": "apache/commons-vfs",
+      "tag": "rel/commons-vfs-2.10.0",
+      "revision": "685b3b723a83e56034391350ea1a02231411142f",
+      "pom": "commons-vfs2/pom.xml",
+      "source_url": "https://codeload.github.com/apache/commons-vfs/tar.gz/685b3b723a83e56034391350ea1a02231411142f",
+      "source_sha256": "e943830f07a2bf0d6cac56194c63b24b65042178c9ab19fc3c36ad5388f8c180",
+      "bom_sha256": "223df24cfc10be0f6818fdd07dac76f9ba7d2f3a3c8d4093a427e5b15e09ea4f",
+      "components": 15,
+      "root_purl": "pkg:maven/org.apache.commons/commons-vfs2@2.10.0?type=jar"
+    },
+    {
+      "name": "commons-dbcp",
+      "repository": "apache/commons-dbcp",
+      "tag": "rel/commons-dbcp-2.14.0",
+      "revision": "1088f44f215e684e0e3f33de9aba4019e00a533d",
+      "pom": "pom.xml",
+      "source_url": "https://codeload.github.com/apache/commons-dbcp/tar.gz/1088f44f215e684e0e3f33de9aba4019e00a533d",
+      "source_sha256": "74206e41efa7febc52e0bb391365578bcbecf61c20056e4952e73df674957531",
+      "bom_sha256": "180d0379df8ed7293c83ff0919d0d9ec42d0b785ad588a650f71ccf43a9f656b",
+      "components": 3,
+      "root_purl": "pkg:maven/org.apache.commons/commons-dbcp2@2.14.0?type=jar"
+    }
+  ]
+}
