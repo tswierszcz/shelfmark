@@ -108,7 +108,8 @@ Nowe listy API zwracają `[]`; UI używa `?? []`. Tokeny motywu zamiast surowych
 - [ ] A. Lokalny model klasyfikacji — kod i weryfikacja lokalna ukończone w [local-classification-model](../local-classification-model/plan.md); przed wdrożeniem pozostaje migracja na kopii rzeczywistej bazy.
 - [x] B. Techniczny Catalog Server, podpisane wydania, przegląd i dystrybucja — pierwsze wydania syntetyczne zweryfikowane lokalnie. Realny publiczny seed pozostaje zbiorem propozycji do jawnego przeglądu przed publikacją produkcyjną.
 - [x] C. Lokalna synchronizacja, staging, podgląd, transakcyjna aktywacja/rollback i UI — zweryfikowane na rzeczywistym katalogu i dwóch organizacjach; bez aktywacji produkcyjnej.
-- [ ] D. Integracja DT i pilotaż całości.
+- [x] D — wspólny odbiór techniczny rzeczywistego DT 5.2.2 i podpisanego katalogu na syntetycznych BOM-ach.
+- [ ] D — pilotaż portfolio organizacji, ocena trafności i dalsze decyzje produktowe.
 - [ ] E. Firmowe logowanie OIDC, termin zależny od wymagań organizacji.
 - [ ] F. Osobne plany rozszerzeń po pomiarach.
 
@@ -152,3 +153,17 @@ Instrukcja konfiguracji/rotacji, ograniczenia i odtworzenie testu: [docs/catalog
 
 
 Końcowe doprecyzowanie etapu C: aktywne handlery pobierania/podglądu/aktywacji są anulowane wraz z cyklem życia usługi przy shutdown, również bez timera. `TestPublicCatalogShutdownCancelsActiveFetch` sprawdza przerwanie aktywnego requestu bez oczekiwania na dwuminutowy budżet. Ponowiono pełną bramkę backendu oraz test z detektorem wyścigów integracji.
+
+## Wynik technicznego etapu D — 2026-12-01
+
+`python3 tools/dependency-track/catalog_pilot.py` — **PASS, 6 scenariuszy**, z rzeczywistym DT 5.2.2, skompilowanymi Organization Server / Catalog Server / catalogctl, osobnymi bazami katalogu i organizacji oraz Postgres 18 dla DT. Skrypt korzysta ze wspólnego przygotowania dotychczasowego pilotażu DT; własny projekt compose i prywatny katalog tymczasowy izolują każde uruchomienie. Procedura: [README](../../../tools/dependency-track/README.md#joint-signed-catalog--dt-pilot). [Wynik i zanonimizowane żądania do centrali](catalog-dt-pilot-results.json).
+
+Import rzeczywistego eksportu z DT dał 3 biblioteki i pokrycie 0/3; staging nie zmienił raportu. Jawna aktywacja podpisanego wydania dała 2/3 publicznych klasyfikacji z release ID, bez nowego zadania DT i bez zwiększenia inwentarza o trzeci, nieużywany pakiet z katalogu. Aktywacja wraz z odczytem raportu trwała 0,263 s. Klasyfikacje są celowo syntetyczne: wynik mierzy propagację wiedzy, nie jej rzeczywistą trafność.
+
+Lokalna korekta i wybór strategiczny przetrwały publiczne wycofanie obu używanych klasyfikacji. Historia synchronizacji DT pozostała niezmieniona podczas aktywacji i lokalnych decyzji. Po jawnym rollback, zatrzymaniu centrali i restarcie organizacji raport pozostał dostępny viewerowi. Kolejna zmiana BOM w działającym DT wprowadziła nową wersję Guava i syntetyczną bibliotekę wewnętrzną: nowa wersja otrzymała klasyfikację z zachowanego cache, wewnętrzna pozostała bez klasyfikacji, lokalna korekta i standard pozostały. Import trwał 1,024 s (enqueue → terminalny status z pollingiem 0,5 s); nie wygenerował żadnego żądania do centrali.
+
+Rejestrator pomiędzy organizacją a rzeczywistą centralą zapisał 9 żądań. Wszystkie były GET po jawnej liście ścieżek kanału/wydań/manifestu/plików, bez query i body. Nagłówki poza Authorization miały wyłącznie statyczne wartości protokołu; token nie jest zapisywany w trace. Logi obu serwerów nie zawierały klucza DT, tokenu katalogu ani hasła pilotażu. Organization mode działał bez klucza OpenRouter. Nie mierzono finansowego kosztu ani całego ruchu hosta; zaobserwowany brak danych organizacji dotyczy połączenia do skonfigurowanej centrali.
+
+Pierwszy przebieg ujawnił błąd końcowej asercji skryptu (nazwy ścieżek różniły się od istniejącego protokołu); po poprawie powtórzono pełny scenariusz na świeżych bazach. Sprawdzenie składni obu skryptów Python oraz `git diff --check` — PASS. Zmiana obejmuje narzędzia pilotażu i dokumentację; kod aplikacji, schema i frontend nie wymagały zmian. Procesy, kontenery i sieć testu zostały usunięte; prywatne artefakty pozostają w `/tmp/shelfmark-catalog-dt-pilot-q0wm304w/` poza repo.
+
+Pozostają: portfolio i ocena organizacji, migracja kopii istniejącej bazy oraz decyzje dotyczące docelowego IdP i wdrożenia. Etap D nie jest zamknięty produktowo. Nie aktywowano produkcyjnego katalogu ani rzeczywistych propozycji publicznego seeda.
