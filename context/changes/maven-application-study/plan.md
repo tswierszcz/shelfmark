@@ -19,7 +19,7 @@ Na zgodę użytkownika wykonać cały proponowany etap: 3–5 aplikacji, rzeczyw
 - [x] Import oraz pomiary Shelfmark/DT.
 - [x] Sprawdzenie wskazań w kodzie/konfiguracji i werdykty.
 - [x] Odtwarzalna weryfikacja i raport; backend/web PASS.
-- [ ] PR do shape/shelfmark i zielone CI.
+- [x] [PR #34](https://github.com/tswierszcz/shelfmark/pull/34) do shape/shelfmark; bieżący wynik automatycznej weryfikacji CI w PR.
 
 ## Wynik docelowy
 
