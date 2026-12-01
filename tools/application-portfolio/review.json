@@ -1,0 +1,341 @@
+{
+  "date": "2026-12-01",
+  "method": "Pinned source/config inspection, no upstream application execution or migration. Evidence files are hashed; line URLs address full commits. BOM graph and scope are separately verified by real DT/Shelfmark.",
+  "evidence": {
+    "pc-db": {
+      "project": "petclinic",
+      "path": "pom.xml",
+      "lines": [
+        75,
+        94
+      ],
+      "sha256": "42f37b3bd06f0c9bcce21aae6b6e573532a183367749745c3771fe581c81b87f",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/pom.xml#L75-L94",
+      "observation": "H2, MySQL and PostgreSQL are all runtime Maven dependencies."
+    },
+    "pc-default": {
+      "project": "petclinic",
+      "path": "src/main/resources/application.properties",
+      "lines": [
+        1,
+        4
+      ],
+      "sha256": "67c1e7e0a0443d290301449110005ab75d223add305ed9c06897437df686de0e",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/src/main/resources/application.properties#L1-L4",
+      "observation": "Default database scripts select H2."
+    },
+    "pc-pg": {
+      "project": "petclinic",
+      "path": "src/main/resources/application-postgres.properties",
+      "lines": [
+        1,
+        7
+      ],
+      "sha256": "8ce709f68cabbd711d47856a73ec03a42f8fd1035aa6f4a96ae240ca768af4c5",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/src/main/resources/application-postgres.properties#L1-L7",
+      "observation": "Postgres profile selects PostgreSQL datasource and scripts."
+    },
+    "pc-mysql": {
+      "project": "petclinic",
+      "path": "src/main/resources/application-mysql.properties",
+      "lines": [
+        1,
+        7
+      ],
+      "sha256": "a9c49d859a6df2d2c0d3ebc9cfbef7b633593ad2610f162f5a09466b73a08123",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/src/main/resources/application-mysql.properties#L1-L7",
+      "observation": "MySQL profile selects MySQL datasource and scripts."
+    },
+    "pc-profiles": {
+      "project": "petclinic",
+      "path": "README.md",
+      "lines": [
+        64,
+        68
+      ],
+      "sha256": "db5e6edf2d5a7c51c52c11082c4ebaefc501aa38475e0b932d8b84572b6364f1",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/README.md#L64-L68",
+      "observation": "Upstream explains changing the active profile with database type."
+    },
+    "pc-cache-config": {
+      "project": "petclinic",
+      "path": "src/main/java/org/springframework/samples/petclinic/system/CacheConfiguration.java",
+      "lines": [
+        19,
+        50
+      ],
+      "sha256": "1375dfc554a1efa859d2e54cf6fe82724aecea8b46d0c2ab06aabd1aa14ef9da",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/src/main/java/org/springframework/samples/petclinic/system/CacheConfiguration.java#L19-L50",
+      "observation": "JCache customizer declares vets cache; this is configuration intended for a JCache provider, not proof one was selected."
+    },
+    "pc-cache-pom": {
+      "project": "petclinic",
+      "path": "pom.xml",
+      "lines": [
+        66,
+        84
+      ],
+      "sha256": "42f37b3bd06f0c9bcce21aae6b6e573532a183367749745c3771fe581c81b87f",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/pom.xml#L66-L84",
+      "observation": "JCache API and Caffeine core are declared; core is distinct from a JCache provider module."
+    },
+    "pc-cache-use": {
+      "project": "petclinic",
+      "path": "src/main/java/org/springframework/samples/petclinic/vet/VetRepository.java",
+      "lines": [
+        37,
+        56
+      ],
+      "sha256": "732888e66084f9f94dd79c181e29dbbe2c752959c10ebf82b0940700f61c0dde",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/src/main/java/org/springframework/samples/petclinic/vet/VetRepository.java#L37-L56",
+      "observation": "Repository methods use Spring Cacheable for vets."
+    },
+    "jh-cache": {
+      "project": "jhipster",
+      "path": "src/main/java/io/github/jhipster/sample/config/CacheConfiguration.java",
+      "lines": [
+        24,
+        59
+      ],
+      "sha256": "9cc684cfa0cc43f20236d302b0239f67738c34a6e5d02e1b1b19d8659cc5b2bc",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/src/main/java/io/github/jhipster/sample/config/CacheConfiguration.java#L24-L59",
+      "observation": "Ehcache-specific builders configure heap and TTL; the JCache manager is supplied to Hibernate and named caches are created."
+    },
+    "jh-cache-prod": {
+      "project": "jhipster",
+      "path": "src/main/resources/config/application-prod.yml",
+      "lines": [
+        86,
+        93
+      ],
+      "sha256": "f719f5df06f58b61adac2ef9f6bb9386610b4d11e2720949a24785fbb65bab82",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/src/main/resources/config/application-prod.yml#L86-L93",
+      "observation": "Prod configuration supplies Ehcache lifetime and entry count."
+    },
+    "pc-web": {
+      "project": "petclinic",
+      "path": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+      "lines": [
+        25,
+        77
+      ],
+      "sha256": "611115841f671065ca2796fbb096102d56ce6aafd20bfe9a264f0a6968cca3ff",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java#L25-L77",
+      "observation": "Spring MVC controller and request mappings serve owner forms."
+    },
+    "jh-web": {
+      "project": "jhipster",
+      "path": "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java",
+      "lines": [
+        20,
+        50
+      ],
+      "sha256": "f89e087bb128c85e9bf47c9f8b3de91b09c480559b4c962b267732b377f16b87",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java#L20-L50",
+      "observation": "Spring MVC RestController and mappings expose bank account endpoints."
+    },
+    "jh-json": {
+      "project": "jhipster",
+      "path": "src/main/java/io/github/jhipster/sample/config/JacksonConfiguration.java",
+      "lines": [
+        18,
+        48
+      ],
+      "sha256": "a7bea65e6ed4716f1803aab39d02f897b874a59638d884c8c54384c0e401a667",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/src/main/java/io/github/jhipster/sample/config/JacksonConfiguration.java#L18-L48",
+      "observation": "Java time, JDK8 and Hibernate modules are separate beans with different serialization responsibilities."
+    },
+    "jh-utilities": {
+      "project": "jhipster",
+      "path": "src/main/java/io/github/jhipster/sample/domain/User.java",
+      "lines": [
+        103,
+        112
+      ],
+      "sha256": "b3e807bb461f8702d5ee6e242ec6a1e336b4dfd3e6fb5f018115e595db555445",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/src/main/java/io/github/jhipster/sample/domain/User.java#L103-L112",
+      "observation": "Commons Lang StringUtils normalizes user login case."
+    },
+    "cs-utilities": {
+      "project": "checkstyle",
+      "path": "src/main/java/com/puppycrawl/tools/checkstyle/utils/ModuleReflectionUtil.java",
+      "lines": [
+        54,
+        64
+      ],
+      "sha256": "d196b1e9b31381b5b0694413bff186c13911126449c10210332d96aa7c9491b6",
+      "url": "https://github.com/checkstyle/checkstyle/blob/7d9e9489b58531edd4447503f694a5bd4f475209/src/main/java/com/puppycrawl/tools/checkstyle/utils/ModuleReflectionUtil.java#L54-L64",
+      "observation": "Guava ClassPath enumerates classes for module discovery; this is not the observed string-normalization use."
+    },
+    "cs-log": {
+      "project": "checkstyle",
+      "path": "src/main/java/com/puppycrawl/tools/checkstyle/Main.java",
+      "lines": [
+        39,
+        79
+      ],
+      "sha256": "fd744f068589960d9e47e728361d9a81eac7fd9a803a2fe5eded7f1d9725f0cf",
+      "url": "https://github.com/checkstyle/checkstyle/blob/7d9e9489b58531edd4447503f694a5bd4f475209/src/main/java/com/puppycrawl/tools/checkstyle/Main.java#L39-L79",
+      "observation": "CLI imports Commons Logging and creates a logger through LogFactory."
+    },
+    "cs-pom": {
+      "project": "checkstyle",
+      "path": "pom.xml",
+      "lines": [
+        344,
+        471
+      ],
+      "sha256": "3536b557a683800974047d0de1d66df335a983c44a88bfac5f1b1f6ad664b434",
+      "url": "https://github.com/checkstyle/checkstyle/blob/7d9e9489b58531edd4447503f694a5bd4f475209/pom.xml#L344-L471",
+      "observation": "Direct declarations include Commons Logging, SLF4J API (compile) and SLF4J simple (runtime)."
+    },
+    "cs-parser": {
+      "project": "checkstyle",
+      "path": "src/main/java/com/puppycrawl/tools/checkstyle/JavaParser.java",
+      "lines": [
+        29,
+        50
+      ],
+      "sha256": "9d305a7adeabf17635aa073a061e911d813348c785ea6837c0af3b76b4d3dad2",
+      "url": "https://github.com/checkstyle/checkstyle/blob/7d9e9489b58531edd4447503f694a5bd4f475209/src/main/java/com/puppycrawl/tools/checkstyle/JavaParser.java#L29-L50",
+      "observation": "ANTLR runtime types support Java grammar parsing."
+    },
+    "cs-xpath": {
+      "project": "checkstyle",
+      "path": "src/main/java/com/puppycrawl/tools/checkstyle/utils/XpathUtil.java",
+      "lines": [
+        39,
+        50
+      ],
+      "sha256": "47702f53c8db95eedae11c6b220f67f71bcf778a1284cc8f0dbd315485e11c4b",
+      "url": "https://github.com/checkstyle/checkstyle/blob/7d9e9489b58531edd4447503f694a5bd4f475209/src/main/java/com/puppycrawl/tools/checkstyle/utils/XpathUtil.java#L39-L50",
+      "observation": "Saxon XPath evaluator operates on the analysis tree; different responsibility from grammar parsing."
+    },
+    "cs-cli": {
+      "project": "checkstyle",
+      "path": "src/main/java/com/puppycrawl/tools/checkstyle/Main.java",
+      "lines": [
+        109,
+        120
+      ],
+      "sha256": "fd744f068589960d9e47e728361d9a81eac7fd9a803a2fe5eded7f1d9725f0cf",
+      "url": "https://github.com/checkstyle/checkstyle/blob/7d9e9489b58531edd4447503f694a5bd4f475209/src/main/java/com/puppycrawl/tools/checkstyle/Main.java#L109-L120",
+      "observation": "Application main constructs Picocli CommandLine; this inventory includes a real CLI entry point."
+    }
+  },
+  "cases": [
+    {
+      "id": "cache",
+      "category": "Local cache engine",
+      "packages": [
+        "com.github.ben-manes.caffeine:caffeine",
+        "org.ehcache:ehcache"
+      ],
+      "verdict": "justified-investigation",
+      "evidence": [
+        "pc-cache-pom",
+        "pc-cache-config",
+        "pc-cache-use",
+        "jh-cache",
+        "jh-cache-prod"
+      ],
+      "finding": "Both applications declare local cache engines and source cache use. This supports a focused standardization investigation, not interchangeability. Petclinic declares Caffeine core alongside JCache-oriented configuration; the BOM does not contain caffeine:jcache. JHipster uses Ehcache-specific heap/TTL builders and Hibernate integration.",
+      "next_evidence": "Run each application, identify actual selected cache manager/provider, compare expiry, eviction, Hibernate consistency and load. A migration would require code changes and regression/performance checks."
+    },
+    {
+      "id": "jdbc",
+      "category": "JDBC database driver",
+      "packages": [
+        "com.h2database:h2",
+        "com.mysql:mysql-connector-j",
+        "org.postgresql:postgresql"
+      ],
+      "verdict": "misleading-removal-signal",
+      "evidence": [
+        "pc-db",
+        "pc-default",
+        "pc-pg",
+        "pc-mysql",
+        "pc-profiles"
+      ],
+      "finding": "Three required-scope inventory rows implement alternative supported database configurations, not evidence of three simultaneously redundant database connections. PostgreSQL is also the JHipster prod datasource. Picking PostgreSQL as a counterfactual standard does not justify removing MySQL/H2 support.",
+      "next_evidence": "Actual deployments, supported database matrix, SQL compatibility and owner approval."
+    },
+    {
+      "id": "mvc",
+      "category": "Spring MVC bootstrap",
+      "packages": [
+        "org.springframework.boot:spring-boot-starter-webmvc",
+        "org.springframework.boot:spring-boot-starter-web"
+      ],
+      "verdict": "misleading-independent-engine-signal",
+      "evidence": [
+        "pc-web",
+        "jh-web"
+      ],
+      "finding": "Different bootstrap artifact IDs occur in different Boot major lines; both applications use Spring MVC controllers. The shared category finds a framework family, not two independent web engines that can simply be consolidated.",
+      "next_evidence": "A Boot upgrade assessment and integration tests, if a version alignment objective is established."
+    },
+    {
+      "id": "utilities",
+      "category": "Java language utilities",
+      "packages": [
+        "com.google.guava:guava",
+        "org.apache.commons:commons-lang3"
+      ],
+      "verdict": "misleading-blanket-substitution-signal",
+      "evidence": [
+        "jh-utilities",
+        "cs-utilities"
+      ],
+      "finding": "Observed source uses differ: JHipster normalizes strings while Checkstyle uses classpath discovery. A broad utility category does not demonstrate equivalent APIs or a removal opportunity.",
+      "next_evidence": "Complete use-site/API mapping and rewrite cost; these examples alone do not exhaust either library."
+    },
+    {
+      "id": "logging",
+      "category": "Logging API and facade",
+      "packages": [
+        "commons-logging:commons-logging",
+        "org.slf4j:slf4j-api"
+      ],
+      "verdict": "requires-runtime-data",
+      "evidence": [
+        "cs-log",
+        "cs-pom"
+      ],
+      "finding": "Checkstyle has two direct facade dependencies plus the SLF4J simple provider. Main demonstrably uses Commons Logging. Facades and provider can cooperate; no unused facade or duplicate event emission is proved.",
+      "next_evidence": "Resolve active logging routing/providers on the executable classpath and trace application plus dependency logging before proposing a change."
+    },
+    {
+      "id": "json-control",
+      "category": null,
+      "packages": [
+        "com.fasterxml.jackson.datatype:jackson-datatype-hibernate6",
+        "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
+      ],
+      "verdict": "complementary-negative-control",
+      "evidence": [
+        "jh-json"
+      ],
+      "finding": "Hibernate and Java time serialization modules handle different types and are explicitly configured together. Separate capabilities avoid manufacturing a JSON replacement signal. This source proves these two uses; HPPC/JAXB use remains unverified.",
+      "next_evidence": "None for rejecting equivalence of these two documented responsibilities; removal of any other module needs separate use review."
+    },
+    {
+      "id": "parser-control",
+      "category": null,
+      "packages": [
+        "org.antlr:antlr4-runtime",
+        "net.sf.saxon:Saxon-HE"
+      ],
+      "verdict": "complementary-negative-control",
+      "evidence": [
+        "cs-parser",
+        "cs-xpath",
+        "cs-cli"
+      ],
+      "finding": "ANTLR supports grammar parsing, Saxon evaluates XPath over the analysis tree, and Picocli handles CLI options. Generic parser grouping would conflate cooperating stages.",
+      "next_evidence": "No replacement justified by shared parsing terminology."
+    }
+  ],
+  "accepted_migrations": 0
+}

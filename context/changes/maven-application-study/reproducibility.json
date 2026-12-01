@@ -1,0 +1,33 @@
+{
+  "result": "pass",
+  "date": "2026-12-01",
+  "method": "Two complete independent collections at pinned source revisions; full manifests equal, including source archive and original BOM SHA-256 digests.",
+  "environment": {
+    "maven": "3.9.16",
+    "java": "Debian OpenJDK 25.0.5",
+    "python": "3.14.10",
+    "os": "Linux amd64"
+  },
+  "fixed_metadata_timestamp": "2026-12-01T00:00:00Z",
+  "projects": [
+    {
+      "name": "petclinic",
+      "source_sha256": "5c51e9139b2102f908be87c3e848ea14a0d7d1fe650d087da8de6d96f62b2c31",
+      "bom_sha256": "80b4c1f6c5cc6b54f7544105e51feefb28a10eb57238f9cc69250594db2499d2",
+      "identical": true
+    },
+    {
+      "name": "jhipster",
+      "source_sha256": "37c8545489094f62d95e47800bd5ae2b2fe5be2907d961cf2632e7f8ff936fca",
+      "bom_sha256": "3c7fd83ebb1f7253841868aeeea4297e6a7416633bdb1f1f009cb5e9f2f870a9",
+      "identical": true
+    },
+    {
+      "name": "checkstyle",
+      "source_sha256": "511f716ff3ec9f7cbcb6a49b31bf960aa8ecebedcc12d0d5cfe4ed2c09493b69",
+      "bom_sha256": "63a42d458fb744673e2ca8399c0a02188e7e0f4df975e122a81a1af46a160575",
+      "identical": true
+    }
+  ],
+  "limitation": "Same environment and dependency cache; this is not a guarantee of cold-cache or future remote artifact reproducibility."
+}
