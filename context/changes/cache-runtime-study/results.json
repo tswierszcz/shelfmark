@@ -1,0 +1,1751 @@
+{
+  "date": "2026-12-01T18:22:18.460317+00:00",
+  "toolchain_image": "maven@sha256:f58d59b6273e785ac0a4477f6e9b5ba1d7731c75b906c0f7b34076f1851318cc",
+  "launcher_sha256": "41a465405c9213f42d94dd15a5eff7400c8cd57dccab9ae75ebd3eca72efc537",
+  "runtime_dependencies": {
+    "petclinic": [
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-actuator/4.2.0/spring-boot-starter-actuator-4.2.0.jar",
+        "sha256": "59eb96eac28b5a012f8cb9170b3e3e4ea6ceeba2468cbea192ede8917580955e"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter/4.2.0/spring-boot-starter-4.2.0.jar",
+        "sha256": "12d4d94b182555a6efe91bf69f1e5d8d1c94ea36e224e0a4c7339a987c3d0549"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-logging/4.2.0/spring-boot-starter-logging-4.2.0.jar",
+        "sha256": "c0202b51c553043be6c0b9398ad4ece630180fec7b14bdff836a50e3b8c60779"
+      },
+      {
+        "artifact": "ch/qos/logback/logback-classic/1.6.6/logback-classic-1.6.6.jar",
+        "sha256": "5230217ccba7a9d31dda1dd878e5606037a7972282c7d3f8eac1efa80e9463d9"
+      },
+      {
+        "artifact": "ch/qos/logback/logback-core/1.6.6/logback-core-1.6.6.jar",
+        "sha256": "5458415d5d58a97ab670632f9b2bdac2d6f7e0e11455b45dd4e64e90d12670ab"
+      },
+      {
+        "artifact": "org/apache/logging/log4j/log4j-to-slf4j/2.26.1/log4j-to-slf4j-2.26.1.jar",
+        "sha256": "6b10bc838a3c773b3fd02979c7ef4e7a443371fa89bda4415d89099bbee224df"
+      },
+      {
+        "artifact": "org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar",
+        "sha256": "f1810a4704ccce019d02bba029dc02a4f2ac0c997f647b465e7d409c1927f822"
+      },
+      {
+        "artifact": "org/slf4j/jul-to-slf4j/2.0.20/jul-to-slf4j-2.0.20.jar",
+        "sha256": "062249d0677a0e08039120a2292a8db064c69d04282bf562af2e54c53ff06976"
+      },
+      {
+        "artifact": "jakarta/annotation/jakarta.annotation-api/3.0.0/jakarta.annotation-api-3.0.0.jar",
+        "sha256": "b01f55552284cfb149411e64eabca75e942d26d2e1786b32914250e4330afaa2"
+      },
+      {
+        "artifact": "org/yaml/snakeyaml/2.7/snakeyaml-2.7.jar",
+        "sha256": "2e194eba45a67dee19a4e272f4a04b18de8054e9f598b094382f6dae0b0e4b5e"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-micrometer-metrics/4.2.0/spring-boot-starter-micrometer-metrics-4.2.0.jar",
+        "sha256": "14e0d66735dbfc695f495b6f3060e2a6359d09dcfc7a6fbdea671b1deb4b49d0"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-micrometer-metrics/4.2.0/spring-boot-micrometer-metrics-4.2.0.jar",
+        "sha256": "9056301b649b4a6e8d54437c7fb275ef2dadeedd5cb71f97668246583ed8ec50"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-micrometer-observation/4.2.0/spring-boot-micrometer-observation-4.2.0.jar",
+        "sha256": "62b4ed9fbb69fa7cbaec27d7226861066f7e413b1d6237f722134ca69e35b06f"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-actuator-autoconfigure/4.2.0/spring-boot-actuator-autoconfigure-4.2.0.jar",
+        "sha256": "4fde0484540303a57cdd7219b1d5472297e37a04475b2dc91f8dc66e3ca34efa"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-actuator/4.2.0/spring-boot-actuator-4.2.0.jar",
+        "sha256": "a9eeb9ebcf029ced657842f065e785b8c01b733c84b0a4dfa918788581b3de7f"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-health/4.2.0/spring-boot-health-4.2.0.jar",
+        "sha256": "17987b271ec037f47e71c6e53da706668d3917bae49658d65434bd00f571022a"
+      },
+      {
+        "artifact": "io/micrometer/micrometer-observation/1.18.0/micrometer-observation-1.18.0.jar",
+        "sha256": "b79fc1c35c67623ec4c40c5a6b50409c2c8085bc8d3b82267be09b96b9ccec77"
+      },
+      {
+        "artifact": "io/micrometer/micrometer-commons/1.18.0/micrometer-commons-1.18.0.jar",
+        "sha256": "5cdeac0b935d3d669f5f10c7e5eca4150dc20c4f31681efb9052d2a384b2f8b0"
+      },
+      {
+        "artifact": "io/micrometer/micrometer-jakarta9/1.18.0/micrometer-jakarta9-1.18.0.jar",
+        "sha256": "0c217927ec74d1d9f3b32ede7005d4c174a9f04c01d2a51aca616db45cb3a25f"
+      },
+      {
+        "artifact": "io/micrometer/micrometer-core/1.18.0/micrometer-core-1.18.0.jar",
+        "sha256": "5683cfb4ac9627165805b8dd9f327688a22fd0529f1af5db222954de2c953c86"
+      },
+      {
+        "artifact": "org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar",
+        "sha256": "22d1d4316c4ec13a68b559e98c8256d69071593731da96136640f864fa14fad8"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-cache/4.2.0/spring-boot-starter-cache-4.2.0.jar",
+        "sha256": "70d38de85f5ddb289785185750ddce79e429d44ea0ca2deb1f06c17eb70db0d7"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-cache/4.2.0/spring-boot-cache-4.2.0.jar",
+        "sha256": "d644a275175f34820b5e6891ae1d7ddf5d278783bed450a818b27de6c8475733"
+      },
+      {
+        "artifact": "org/springframework/spring-context-support/7.1.0/spring-context-support-7.1.0.jar",
+        "sha256": "e43a8d9c978adecb48be00f4ef334208cd852671fc5629eb46a3ce582d34ebb8"
+      },
+      {
+        "artifact": "org/springframework/spring-beans/7.1.0/spring-beans-7.1.0.jar",
+        "sha256": "1bca5ec9840bd3d1d3b528170161c2eb263cb2614fdf07be433a023d826d4e8a"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-data-jpa/4.2.0/spring-boot-starter-data-jpa-4.2.0.jar",
+        "sha256": "acc6853e1b6776951ae72c46e195ade4bf87e47902fd671200bd4fae5d7fbc82"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-jdbc/4.2.0/spring-boot-starter-jdbc-4.2.0.jar",
+        "sha256": "a18c5c500064fa374cbd8df8bcb4555d6aa6432bb25873272e55eaefcf96ce5b"
+      },
+      {
+        "artifact": "com/zaxxer/HikariCP/7.1.0/HikariCP-7.1.0.jar",
+        "sha256": "2be45c641b841e81df87292e181f2c203500c5f0e9a1676f135927387f3cf40b"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-data-jpa/4.2.0/spring-boot-data-jpa-4.2.0.jar",
+        "sha256": "91b1c5f6b06282296a8690d4ba141013d0dfda7983496179fe960e2eda40d31f"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-data-commons/4.2.0/spring-boot-data-commons-4.2.0.jar",
+        "sha256": "8ddaab24bf7c099238bb8aa23d77fdd4fc7c4b8e48e066422ed0ba38760b0801"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-persistence/4.2.0/spring-boot-persistence-4.2.0.jar",
+        "sha256": "6c4d44cd77181f9126250f0b497aea09f1a5eead90c84c579bb2cc31682ced0c"
+      },
+      {
+        "artifact": "org/springframework/data/spring-data-commons/4.2.0/spring-data-commons-4.2.0.jar",
+        "sha256": "18e269370542d133f084269d4f28f9395703e02f4fcc19276418172982d3ce19"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-hibernate/4.2.0/spring-boot-hibernate-4.2.0.jar",
+        "sha256": "a22aaa843d467b7f8567c11c22b806b1fae52400d4ab4598cf423fceaebdb84a"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-jpa/4.2.0/spring-boot-jpa-4.2.0.jar",
+        "sha256": "004addf095ce7853cd2ccb969206692b462b31764a288bf0ec3d632dceb09986"
+      },
+      {
+        "artifact": "jakarta/persistence/jakarta.persistence-api/3.2.0/jakarta.persistence-api-3.2.0.jar",
+        "sha256": "be8a26b0e75c84c1b7600f759256fbc68d60333d89ec0ce3f784fc3ffa09aa8c"
+      },
+      {
+        "artifact": "org/hibernate/orm/hibernate-core/7.4.15.Final/hibernate-core-7.4.15.Final.jar",
+        "sha256": "96a19d4eda45753a0018593c9aa370498de0d03a88eb66cc713490da4fced9e0"
+      },
+      {
+        "artifact": "jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar",
+        "sha256": "50c0a7c760c13ae6c042acf182b28f0047413db95b4636fb8879bcffab5ba875"
+      },
+      {
+        "artifact": "org/hibernate/models/hibernate-models/1.1.2/hibernate-models-1.1.2.jar",
+        "sha256": "d683d70e2592b23c5f2fbc3510d2e087aa61f2ac399a9090b941a1a42d3f3a98"
+      },
+      {
+        "artifact": "org/glassfish/jaxb/jaxb-runtime/4.0.9/jaxb-runtime-4.0.9.jar",
+        "sha256": "93e09b7316b6af68d6e2083e4c297daf28e8957f45d725077af812c0b12c39ab"
+      },
+      {
+        "artifact": "org/glassfish/jaxb/jaxb-core/4.0.9/jaxb-core-4.0.9.jar",
+        "sha256": "6b014df25d22c8446cc2df0a378c5b2137747f197a731d99eb24c756b26f7e8d"
+      },
+      {
+        "artifact": "org/eclipse/angus/angus-activation/2.0.3/angus-activation-2.0.3.jar",
+        "sha256": "a6bd35c538cf90fff941ad6258c40c08fca0b5c9c3f536c657114f27ce0527a7"
+      },
+      {
+        "artifact": "org/glassfish/jaxb/txw2/4.0.9/txw2-4.0.9.jar",
+        "sha256": "d6343e5945d87266ca4e8974a0a2a876e1bd147a00fb65ed3f2e1a3a00f3a82a"
+      },
+      {
+        "artifact": "com/sun/istack/istack-commons-runtime/4.1.2/istack-commons-runtime-4.1.2.jar",
+        "sha256": "7fd6792361f4dd00f8c56af4a20cecc0066deea4a8f3dec38348af23fc2296ee"
+      },
+      {
+        "artifact": "jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.jar",
+        "sha256": "f7dc98062fccf14126abb751b64fab12c312566e8cbdc8483598bffcea93af7c"
+      },
+      {
+        "artifact": "org/springframework/spring-orm/7.1.0/spring-orm-7.1.0.jar",
+        "sha256": "384674afd01296ec0f113cbac8e5866eda6e545417de2a9ca8403ae65efa2c67"
+      },
+      {
+        "artifact": "org/springframework/data/spring-data-jpa/4.2.0/spring-data-jpa-4.2.0.jar",
+        "sha256": "4ba12dc4beda526115fd1202d3706748dc837fc8c58863eedaf48767f3c58457"
+      },
+      {
+        "artifact": "org/springframework/spring-aop/7.1.0/spring-aop-7.1.0.jar",
+        "sha256": "30832db7b40fe67a264b8a07734c731826d39c5cf7f3094371031ef2cd57932d"
+      },
+      {
+        "artifact": "org/springframework/spring-tx/7.1.0/spring-tx-7.1.0.jar",
+        "sha256": "3a0ad69661225aa20f0d824b23da86a281e6ae42d26ff79c304db3c4c211cf13"
+      },
+      {
+        "artifact": "org/antlr/antlr4-runtime/4.13.2/antlr4-runtime-4.13.2.jar",
+        "sha256": "dd3e8a13a2d669bf84fb8d834de35ce4875f27157698d206241ec8488aadcaf7"
+      },
+      {
+        "artifact": "org/springframework/spring-aspects/7.1.0/spring-aspects-7.1.0.jar",
+        "sha256": "09b0a2c3d053231a25b2f2f9580ecb4782b1ce56d3e9be0aea17ba78688bf623"
+      },
+      {
+        "artifact": "org/aspectj/aspectjweaver/1.9.27/aspectjweaver-1.9.27.jar",
+        "sha256": "d8f63b252500ba50ec201a2e9fd1de74603e46c9537896b9b0b4cf14b22dbfa5"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-jdbc/4.2.0/spring-boot-jdbc-4.2.0.jar",
+        "sha256": "9d73a58cffbed2507cbbba2d8fdd92cbdbe22a6a790375d4610f201d1cc1ea8a"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-sql/4.2.0/spring-boot-sql-4.2.0.jar",
+        "sha256": "45ae99889c793f90858a01b2a7cc1309fa9f4e3148fa77f3c305cdf4aa7800be"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-transaction/4.2.0/spring-boot-transaction-4.2.0.jar",
+        "sha256": "090ae4fa524edef287fece42cfe3bd79dadbbe61c5d6c96692f0c7fe89e208d1"
+      },
+      {
+        "artifact": "org/springframework/spring-jdbc/7.1.0/spring-jdbc-7.1.0.jar",
+        "sha256": "9d2929524c910394e4a1f66c16dd447f9a601eba2a534e5d0b94314e5568305d"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-thymeleaf/4.2.0/spring-boot-starter-thymeleaf-4.2.0.jar",
+        "sha256": "2a31f541a2931588cd82e4543cacc536decb4c381ee8e49705b2356dcdfc10b6"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-thymeleaf/4.2.0/spring-boot-thymeleaf-4.2.0.jar",
+        "sha256": "12751f41ecaa736cb0ee474e2b0566f37600a572c5a8253004914ac88e90663f"
+      },
+      {
+        "artifact": "org/thymeleaf/thymeleaf-spring6/3.1.7.RELEASE/thymeleaf-spring6-3.1.7.RELEASE.jar",
+        "sha256": "97e5a6608549755ace566ced0e7ad8995f3753e7fc54da6d8e004af4e1b4a0fb"
+      },
+      {
+        "artifact": "org/thymeleaf/thymeleaf/3.1.7.RELEASE/thymeleaf-3.1.7.RELEASE.jar",
+        "sha256": "3b10820d4b81f227c26a77426b376197fe2d2572dbae8007a7c48227a3cb5c02"
+      },
+      {
+        "artifact": "org/attoparser/attoparser/2.0.10.RELEASE/attoparser-2.0.10.RELEASE.jar",
+        "sha256": "8e85ebd7cd6a3e894c8745fe30779943c1d0a6214201f9a053238fc82e9893fa"
+      },
+      {
+        "artifact": "org/unbescape/unbescape/1.1.8.RELEASE/unbescape-1.1.8.RELEASE.jar",
+        "sha256": "b02195dca9c3b83dcc74234f25ed7eedceacf8f75904f984bc54fc4bb0e926d0"
+      },
+      {
+        "artifact": "org/springframework/spring-web/7.1.0/spring-web-7.1.0.jar",
+        "sha256": "ef4359e641b60aeeb5d3d2cdb0de7d0bad1f37a5f2e47c51b908539475d5f833"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-validation/4.2.0/spring-boot-starter-validation-4.2.0.jar",
+        "sha256": "3b8b9d5e19a62e59e9f852fc4a300d5acded7f67e9ba67dd159c27eab53d6d6c"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-validation/4.2.0/spring-boot-validation-4.2.0.jar",
+        "sha256": "21906e9ec2a6dd2178beeaefc0443122612b808bd2291d5298830c51c7e68bd4"
+      },
+      {
+        "artifact": "org/apache/tomcat/embed/tomcat-embed-el/11.0.27/tomcat-embed-el-11.0.27.jar",
+        "sha256": "206d6c6b1b6ce67b1c9af9ed0f6f43b4dbbc26164dd47bb49b9aad1583191f33"
+      },
+      {
+        "artifact": "org/hibernate/validator/hibernate-validator/9.1.6.Final/hibernate-validator-9.1.6.Final.jar",
+        "sha256": "cfd28c001c726db7a4ff68c25c8cfe4cf85af067cb068fca539c33d492339ff6"
+      },
+      {
+        "artifact": "jakarta/validation/jakarta.validation-api/3.1.1/jakarta.validation-api-3.1.1.jar",
+        "sha256": "63ce00156388c365f3ac1be71fcfaf114682fc0c452020b5df6e7ec236e142ab"
+      },
+      {
+        "artifact": "org/jboss/logging/jboss-logging/3.6.3.Final/jboss-logging-3.6.3.Final.jar",
+        "sha256": "7c12ee575508f81e22b1db9334b969d0ec54ef0fd1dcba24eeab1a44235fc366"
+      },
+      {
+        "artifact": "com/fasterxml/classmate/1.8.0/classmate-1.8.0.jar",
+        "sha256": "87356fc32fbb01f8cffd826281abe4f0677d9643c7e2912de11b11789a43aa62"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-webmvc/4.2.0/spring-boot-starter-webmvc-4.2.0.jar",
+        "sha256": "0f67d533d1475c6e190eb342aec918eded8543620fe799ff608bbb34fbd7b0f3"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-jackson/4.2.0/spring-boot-starter-jackson-4.2.0.jar",
+        "sha256": "78faa8d3f7bbc9ea7188afaa7b5a9dded210f73f7a4ff3bdf3c286a25a6c52b2"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-jackson/4.2.0/spring-boot-jackson-4.2.0.jar",
+        "sha256": "5a4a0b02353f299e92b100779b9ae40faa4b1a7a1b8ee7a6d0831536b72d4b5b"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-tomcat/4.2.0/spring-boot-starter-tomcat-4.2.0.jar",
+        "sha256": "26a39b43ece94508f67cf2551fa588f142e52a636698b5e22ed2dcb3a3f33153"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-tomcat-runtime/4.2.0/spring-boot-starter-tomcat-runtime-4.2.0.jar",
+        "sha256": "d90fa8b91ddb0a88845383daf4bd3597c5be1c82fca10e4cb8633444baf5bd4f"
+      },
+      {
+        "artifact": "org/apache/tomcat/embed/tomcat-embed-core/11.0.27/tomcat-embed-core-11.0.27.jar",
+        "sha256": "b71785ff101c0df501064b3e3b8c4a02e4f9cc3047a7fa686c41fc4edc2f0cb4"
+      },
+      {
+        "artifact": "org/apache/tomcat/embed/tomcat-embed-websocket/11.0.27/tomcat-embed-websocket-11.0.27.jar",
+        "sha256": "cbcd7ed6d7428fa71af6572d541a3ef74ceff42dfc523273950fe586062dc60f"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-tomcat/4.2.0/spring-boot-tomcat-4.2.0.jar",
+        "sha256": "ed43f79debac1dab730c1a7488d3ef65adf251a2f98fc8c78494222d1966eb1b"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-http-converter/4.2.0/spring-boot-http-converter-4.2.0.jar",
+        "sha256": "f2bdcbeb09bd53321e9d334c8d599af8f0bdfb65caa85b51c1480398d119123f"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-webmvc/4.2.0/spring-boot-webmvc-4.2.0.jar",
+        "sha256": "77b45cde534b64eac289f5b6916ea9a840d2ca1872d22cd41ea683eabab39fce"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-servlet/4.2.0/spring-boot-servlet-4.2.0.jar",
+        "sha256": "2a9bda03dcc1e6ba278b0481a7c68cf51db4db2923339c00504cfa85892ff921"
+      },
+      {
+        "artifact": "org/springframework/spring-webmvc/7.1.0/spring-webmvc-7.1.0.jar",
+        "sha256": "0bff1971b95adae9a26d8f292a717912a4f9a3e0b077349f9aae7b23449255ee"
+      },
+      {
+        "artifact": "org/springframework/spring-expression/7.1.0/spring-expression-7.1.0.jar",
+        "sha256": "8f17a06baf7087911469dbcccc723ba4744cf4e5a0af0dc55af5dcb713a9d20e"
+      },
+      {
+        "artifact": "javax/cache/cache-api/1.1.1/cache-api-1.1.1.jar",
+        "sha256": "9f34e007edfa82a7b2a2e1b969477dcf5099ce7f4f926fb54ce7e27c4a0cd54b"
+      },
+      {
+        "artifact": "jakarta/xml/bind/jakarta.xml.bind-api/4.0.5/jakarta.xml.bind-api-4.0.5.jar",
+        "sha256": "5e489b6c874c4119e003ff1403db523ee3a8959ec499f3de29e77245efccf216"
+      },
+      {
+        "artifact": "jakarta/activation/jakarta.activation-api/2.1.4/jakarta.activation-api-2.1.4.jar",
+        "sha256": "c9db52100ce6c8aac95cc39075f95720d2e561b11f8051b81c121ad4effd7004"
+      },
+      {
+        "artifact": "com/h2database/h2/2.5.252/h2-2.5.252.jar",
+        "sha256": "90b11dc413da82070ef15fc943282c1408e6ffd34fa68998335fea8603b5ff20"
+      },
+      {
+        "artifact": "com/github/ben-manes/caffeine/caffeine/3.3.1/caffeine-3.3.1.jar",
+        "sha256": "1f916d052a3f8c0c10951f343f043f176ff2d3c2f9e380e15f0be673c5e67c48"
+      },
+      {
+        "artifact": "org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar",
+        "sha256": "070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66"
+      },
+      {
+        "artifact": "com/google/errorprone/error_prone_annotations/2.50.0/error_prone_annotations-2.50.0.jar",
+        "sha256": "4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cdd0a"
+      },
+      {
+        "artifact": "com/mysql/mysql-connector-j/26.10.0/mysql-connector-j-26.10.0.jar",
+        "sha256": "cef70caf532833c9ab8f41f74773ce22c08bf503fad215c9c2ee1e9db87e759e"
+      },
+      {
+        "artifact": "org/postgresql/postgresql/42.7.14/postgresql-42.7.14.jar",
+        "sha256": "73914527305a40cce504b0d3d90b23caf565136912d607ae8ae7c5895512332c"
+      },
+      {
+        "artifact": "org/checkerframework/checker-qual/3.55.1/checker-qual-3.55.1.jar",
+        "sha256": "857658c8bdcbff794949a8d9922f88d63ee3751c203c7cd7d21ea97f9e745288"
+      },
+      {
+        "artifact": "org/webjars/webjars-locator-lite/1.1.5/webjars-locator-lite-1.1.5.jar",
+        "sha256": "bc1f179e84dec24525110527a6afaed7e2c1546cb18d5f7966cba9fc3e62f4cf"
+      },
+      {
+        "artifact": "org/webjars/npm/bootstrap/5.3.9/bootstrap-5.3.9.jar",
+        "sha256": "525ac502de604751370c6686b03cb9c96d9f090fffed1f04807be73a85b87ae1"
+      },
+      {
+        "artifact": "org/webjars/npm/font-awesome/4.7.0/font-awesome-4.7.0.jar",
+        "sha256": "d786751120afe993113902d3eaccb4f596cfd5c98583a2abd76f6a57a8af865a"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-devtools/4.2.0/spring-boot-devtools-4.2.0.jar",
+        "sha256": "6c6e7845af70d69d5cf0b54d7e398ef72136cab5381e4f0398fc6e219cf1b981"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot/4.2.0/spring-boot-4.2.0.jar",
+        "sha256": "8c74737b2d6cc9fd3f7c8d0f7677fdef8e7b18ba484de571f867720e09f30661"
+      },
+      {
+        "artifact": "org/springframework/spring-core/7.1.0/spring-core-7.1.0.jar",
+        "sha256": "f4781a7ef0eba4aa520a35d877bef72db7aa64cc7c9fe692d3bb4d1898aa778a"
+      },
+      {
+        "artifact": "commons-logging/commons-logging/1.4.0/commons-logging-1.4.0.jar",
+        "sha256": "d175dbd751dd782a63bde28c7a039520e971f25e84b79c19b8435edc3603e0dc"
+      },
+      {
+        "artifact": "org/springframework/spring-context/7.1.0/spring-context-7.1.0.jar",
+        "sha256": "f55ed294901b43de40a74742dd3c900241540bbcd729c561c3679f76735ddc33"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-autoconfigure/4.2.0/spring-boot-autoconfigure-4.2.0.jar",
+        "sha256": "08457337540344ea3878ed3d20d9a576f8392b4850b3147ca42e13d10f59d488"
+      },
+      {
+        "artifact": "net/bytebuddy/byte-buddy/1.18.17/byte-buddy-1.18.17.jar",
+        "sha256": "bb78cc9d290d13e27e86fe89fb171521516a33c9822a528c0f151bece5790276"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-web-server/4.2.0/spring-boot-web-server-4.2.0.jar",
+        "sha256": "38f2cfe620bc71a7bccc830427cb49d1e668503702f84c7aa29a3bc21bf3b1bf"
+      },
+      {
+        "artifact": "org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar",
+        "sha256": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439"
+      },
+      {
+        "artifact": "tools/jackson/core/jackson-databind/3.1.8/jackson-databind-3.1.8.jar",
+        "sha256": "2e7583c96f3eaf11591a727c75278b25a0f1227d29a7c5e8306f252f441bfb58"
+      },
+      {
+        "artifact": "com/fasterxml/jackson/core/jackson-annotations/2.21/jackson-annotations-2.21.jar",
+        "sha256": "53ca085f4a150f703f49e1aabd935bd03b43e1ea3d55d135438292af22cef56b"
+      },
+      {
+        "artifact": "tools/jackson/core/jackson-core/3.1.8/jackson-core-3.1.8.jar",
+        "sha256": "762caa009970e8c35527fcc2cfbde50afed0d6a195ee4a7fac22d80fea72c471"
+      }
+    ],
+    "jhipster": [
+      {
+        "artifact": "tech/jhipster/jhipster-framework/8.11.0/jhipster-framework-8.11.0.jar",
+        "sha256": "a836d3a7a38d9713bbe3f9e67c004a157b0ae0e2894b9857617ede14515cffee"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-loader-tools/3.4.5/spring-boot-loader-tools-3.4.5.jar",
+        "sha256": "4ba90687c81cd8249432846e42d0b6aed7c4424b46d2c6bb5f1d1686e211ebaf"
+      },
+      {
+        "artifact": "org/apache/commons/commons-compress/1.25.0/commons-compress-1.25.0.jar",
+        "sha256": "d0ec8014ebbb0749f471803122b21796afddf2e98e194e4374622e5fbaf69f49"
+      },
+      {
+        "artifact": "org/springframework/spring-core/6.2.6/spring-core-6.2.6.jar",
+        "sha256": "77628fba8bb8d059be0fb355a9716fefb808b5c7d9ed9c574a4a264140404352"
+      },
+      {
+        "artifact": "org/springframework/spring-jcl/6.2.6/spring-jcl-6.2.6.jar",
+        "sha256": "d17357ac0d3f08d89b78004d66bd2ddf8a08d448fff26981baf324e791a85392"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-actuator/3.4.5/spring-boot-starter-actuator-3.4.5.jar",
+        "sha256": "c4423e76d89515dcfb75a43ba9c53484982da5ef97ad35cda23f0af353f67de5"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter/3.4.5/spring-boot-starter-3.4.5.jar",
+        "sha256": "2f7c718b10a6464776705d4fea83204f0d20db9eeb7124f8857ff42b149c4f37"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-autoconfigure/3.4.5/spring-boot-autoconfigure-3.4.5.jar",
+        "sha256": "d21bc1cc7a20d049880a851016856ee0d1a2e35c5503dc618fddbd8d4afa3643"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-actuator-autoconfigure/3.4.5/spring-boot-actuator-autoconfigure-3.4.5.jar",
+        "sha256": "10730bd06035bf3a546d85bce0d220d53ab1e82407c298abe101a80a7548ab33"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-actuator/3.4.5/spring-boot-actuator-3.4.5.jar",
+        "sha256": "407dd87c8966e1a9f4bd32cd84ebee01928f10d1e60249d884b32b1d00a28deb"
+      },
+      {
+        "artifact": "io/micrometer/micrometer-observation/1.14.6/micrometer-observation-1.14.6.jar",
+        "sha256": "a37bac1c3687bcc40d057b37463d0c0d3ad8c1fcc4456003ef1218e1890e580c"
+      },
+      {
+        "artifact": "io/micrometer/micrometer-commons/1.14.6/micrometer-commons-1.14.6.jar",
+        "sha256": "18b742923721c5b9718d758d42216c5e7a273779edfc82c93eea7c50a30f8637"
+      },
+      {
+        "artifact": "io/micrometer/micrometer-jakarta9/1.14.6/micrometer-jakarta9-1.14.6.jar",
+        "sha256": "b221d0d389c69a11cfe41ccb09248247f99e8b482220e7e1e25a0b6c940e8006"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-aop/3.4.5/spring-boot-starter-aop-3.4.5.jar",
+        "sha256": "be30cd174fff0eb45a9e07a8fcba58e2b77341bbae0ae7dd5ea7b27f46549597"
+      },
+      {
+        "artifact": "org/springframework/spring-aop/6.2.6/spring-aop-6.2.6.jar",
+        "sha256": "0284d155c88789163670c8502aa4f26537cb2011291acf850cdbf17f49bec508"
+      },
+      {
+        "artifact": "org/springframework/spring-beans/6.2.6/spring-beans-6.2.6.jar",
+        "sha256": "723e8e68709ff7c8759ceadba6df4773be7a46dee438745a4a85d0019e8a03b2"
+      },
+      {
+        "artifact": "org/aspectj/aspectjweaver/1.9.24/aspectjweaver-1.9.24.jar",
+        "sha256": "75e4227fb7dc5f97c3d4689cd1c2439f4db0bd18cea2fa242c4656cd93c599aa"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-cache/3.4.5/spring-boot-starter-cache-3.4.5.jar",
+        "sha256": "5f3f5e1168d20df5db842b83513346f4540259bdce5ea2cd4c37cbb601229403"
+      },
+      {
+        "artifact": "org/springframework/spring-context-support/6.2.6/spring-context-support-6.2.6.jar",
+        "sha256": "4feb4a1cfb3a184bcf5f199e209935de9944b18b68d0c0f43e606aac9de51fbf"
+      },
+      {
+        "artifact": "org/springframework/spring-context/6.2.6/spring-context-6.2.6.jar",
+        "sha256": "c0b16aea693b6b8e5350c3f3adbed21b88d9e84ec0d8bb3adea5575e9a515ffb"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-data-jpa/3.4.5/spring-boot-starter-data-jpa-3.4.5.jar",
+        "sha256": "2f1a31dd9a475a5750ee58ae9bdd50e75ff72e1cfbfe5a67ab8cd4d9f9ca37e3"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-jdbc/3.4.5/spring-boot-starter-jdbc-3.4.5.jar",
+        "sha256": "4d6681f9cd8744f6135ae4353b3a71e63aa5ecd767b1a1041f8259275c2027c6"
+      },
+      {
+        "artifact": "org/springframework/spring-jdbc/6.2.6/spring-jdbc-6.2.6.jar",
+        "sha256": "9672785a9e50ae653f2da218cee924eb31b016948896bc221eae28a22085447e"
+      },
+      {
+        "artifact": "org/springframework/data/spring-data-jpa/3.4.5/spring-data-jpa-3.4.5.jar",
+        "sha256": "9785d5a025207298c18b5c171665f4959d642a38f747412a500c31041266801d"
+      },
+      {
+        "artifact": "org/springframework/spring-orm/6.2.6/spring-orm-6.2.6.jar",
+        "sha256": "6051498b61763e8e1c449b7db540433f2dbaf152bf5ed47a90f07ae5df71e6f7"
+      },
+      {
+        "artifact": "org/springframework/spring-tx/6.2.6/spring-tx-6.2.6.jar",
+        "sha256": "98c8b59a2f59b575e166577316d6d0608c63d59592c502528ff6853ef639dfed"
+      },
+      {
+        "artifact": "org/springframework/spring-aspects/6.2.6/spring-aspects-6.2.6.jar",
+        "sha256": "00b16e2b501af661dff20ebf559e5958413d58435551ff38fcebba5adbf4c9e6"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-logging/3.4.5/spring-boot-starter-logging-3.4.5.jar",
+        "sha256": "d19449baa5dac37dd7cbd9b888907ea31620d8b3db5def7102e009a1cc68c4b5"
+      },
+      {
+        "artifact": "ch/qos/logback/logback-classic/1.5.18/logback-classic-1.5.18.jar",
+        "sha256": "3e1533d0321f8815eef46750aee0111b41554f9a4644c3c4d2d404744b09f60f"
+      },
+      {
+        "artifact": "ch/qos/logback/logback-core/1.5.18/logback-core-1.5.18.jar",
+        "sha256": "85139e7b57b464f8e5e36326dd81317648bed199ccc4f98cd42585f8d7571027"
+      },
+      {
+        "artifact": "org/apache/logging/log4j/log4j-to-slf4j/2.24.3/log4j-to-slf4j-2.24.3.jar",
+        "sha256": "c7f2b0c612a4eb05b1587d1c880eb4cf5f4f53850676a8ede8da2b8fabb4f73f"
+      },
+      {
+        "artifact": "org/apache/logging/log4j/log4j-api/2.24.3/log4j-api-2.24.3.jar",
+        "sha256": "5b4a0a0cd0e751ded431c162442bdbdd53328d1f8bb2bae5fc1bbeee0f66d80f"
+      },
+      {
+        "artifact": "org/slf4j/jul-to-slf4j/2.0.17/jul-to-slf4j-2.0.17.jar",
+        "sha256": "a7afcd23b9cfd1475e55c94f943b808c5922035e7e2c2a5c65a487a4106bc538"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-mail/3.4.5/spring-boot-starter-mail-3.4.5.jar",
+        "sha256": "e7bdd215fefeb1025a1bab75e58f1e6e4b2af0544c4c0512e9a1e310729473be"
+      },
+      {
+        "artifact": "org/eclipse/angus/jakarta.mail/2.0.3/jakarta.mail-2.0.3.jar",
+        "sha256": "efb946424933806bc6f8136752d22fdb3ba887ea0527ff849c474e51f7b3715e"
+      },
+      {
+        "artifact": "org/eclipse/angus/angus-activation/2.0.2/angus-activation-2.0.2.jar",
+        "sha256": "6dd3bcffc22bce83b07376a0e2e094e4964a3195d4118fb43e380ef35436cc1e"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-oauth2-resource-server/3.4.5/spring-boot-starter-oauth2-resource-server-3.4.5.jar",
+        "sha256": "e61dd8648649a6d99ebd5bf572e643201b00ed6315cce59cc962dcc2040d1eff"
+      },
+      {
+        "artifact": "org/springframework/security/spring-security-config/6.4.5/spring-security-config-6.4.5.jar",
+        "sha256": "e926de3d0fab3a6138f3e5f95d13ff822dcbd1a2d0906787778710bcaa20a527"
+      },
+      {
+        "artifact": "org/springframework/security/spring-security-core/6.4.5/spring-security-core-6.4.5.jar",
+        "sha256": "69e71f2a212ae48fe23f668c8b8edde2830b247bcde318d8e43997e5e1020586"
+      },
+      {
+        "artifact": "org/springframework/security/spring-security-crypto/6.4.5/spring-security-crypto-6.4.5.jar",
+        "sha256": "818777610ca925b9d98ea9b2d9a11c01cb0f8a7e2ccf27a30d94340768d0d3d7"
+      },
+      {
+        "artifact": "org/springframework/spring-expression/6.2.6/spring-expression-6.2.6.jar",
+        "sha256": "fdf355816be21474edf7a853ec0a6ec7fc5c9cabcb5bc44e9b3afb17a74e5f33"
+      },
+      {
+        "artifact": "org/springframework/security/spring-security-oauth2-resource-server/6.4.5/spring-security-oauth2-resource-server-6.4.5.jar",
+        "sha256": "b3c6ddf33cfbf9dc7b60da44cf925ffbf9914150f4e4a8235d82c0188dfbfb08"
+      },
+      {
+        "artifact": "org/springframework/security/spring-security-oauth2-core/6.4.5/spring-security-oauth2-core-6.4.5.jar",
+        "sha256": "c622562cbbf998fe385b6130884c610adac6f1b935ee120e0d092d9f6bd7ed9d"
+      },
+      {
+        "artifact": "org/springframework/security/spring-security-oauth2-jose/6.4.5/spring-security-oauth2-jose-6.4.5.jar",
+        "sha256": "3eb4b92596e4d9e4e57f96874471b302ebdf72aedf0fa1991cc612220bad059e"
+      },
+      {
+        "artifact": "com/nimbusds/nimbus-jose-jwt/9.37.3/nimbus-jose-jwt-9.37.3.jar",
+        "sha256": "12ae4a3a260095d7aeba2adea7ae396e8b9570db8b7b409e09a824c219cc0444"
+      },
+      {
+        "artifact": "com/github/stephenc/jcip/jcip-annotations/1.0-1/jcip-annotations-1.0-1.jar",
+        "sha256": "4fccff8382aafc589962c4edb262f6aa595e34f1e11e61057d1c6a96e8fc7323"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-security/3.4.5/spring-boot-starter-security-3.4.5.jar",
+        "sha256": "5badc3d0b5fde98258dcbf11cad7daa56b86176b81177f2f11bf2a9d2a441edf"
+      },
+      {
+        "artifact": "org/springframework/security/spring-security-web/6.4.5/spring-security-web-6.4.5.jar",
+        "sha256": "0631cb55a2c3fc5121c5e332a0f708d9f8d4ba2c53a98c964d3ab04daebdda31"
+      },
+      {
+        "artifact": "jakarta/xml/bind/jakarta.xml.bind-api/4.0.2/jakarta.xml.bind-api-4.0.2.jar",
+        "sha256": "0d6bcfe47763e85047acf7c398336dc84ff85ebcad0a7cb6f3b9d3e981245406"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-thymeleaf/3.4.5/spring-boot-starter-thymeleaf-3.4.5.jar",
+        "sha256": "c2971b394b70f8f2d185207b8e6b7bdd0c5971a8cce053516a83cfd4a311eb4e"
+      },
+      {
+        "artifact": "org/thymeleaf/thymeleaf-spring6/3.1.3.RELEASE/thymeleaf-spring6-3.1.3.RELEASE.jar",
+        "sha256": "79c7f0897008831e9cf87315c8ca452e5ea95d32cbf04648dc11f9e6bad0a50e"
+      },
+      {
+        "artifact": "org/thymeleaf/thymeleaf/3.1.3.RELEASE/thymeleaf-3.1.3.RELEASE.jar",
+        "sha256": "165ef16cd71020c4d572e77d73cf7baffd431f3f3e8c1d84b410de23dc79f92c"
+      },
+      {
+        "artifact": "org/attoparser/attoparser/2.0.7.RELEASE/attoparser-2.0.7.RELEASE.jar",
+        "sha256": "75dd1c045492bff8e1963aabb28bfe903c2064e11e27fe2f0f0aff1ad3d84476"
+      },
+      {
+        "artifact": "org/unbescape/unbescape/1.1.6.RELEASE/unbescape-1.1.6.RELEASE.jar",
+        "sha256": "597cf87d5b1a4f385b9d1cec974b7b483abb3ee85fc5b3f8b62af8e4bec95c2c"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-undertow/3.4.5/spring-boot-starter-undertow-3.4.5.jar",
+        "sha256": "fe488e09f6fc3014ae6746cf64371fa6bd579285790db5fc2aa019500a497f23"
+      },
+      {
+        "artifact": "io/undertow/undertow-core/2.3.18.Final/undertow-core-2.3.18.Final.jar",
+        "sha256": "7dabc02f846910d72591055df33913959130262b1071477ef3f25db45058110e"
+      },
+      {
+        "artifact": "org/jboss/xnio/xnio-api/3.8.16.Final/xnio-api-3.8.16.Final.jar",
+        "sha256": "3572098fe1687dabd90f0222080fb158f63ca771c42ef1d39974434849f78bc4"
+      },
+      {
+        "artifact": "org/wildfly/common/wildfly-common/1.5.4.Final/wildfly-common-1.5.4.Final.jar",
+        "sha256": "9fda3caf8bd528dec56ebc70daf78f5a9ff5d0bfcea8b3e41ab7ae838747e46a"
+      },
+      {
+        "artifact": "org/wildfly/client/wildfly-client-config/1.0.1.Final/wildfly-client-config-1.0.1.Final.jar",
+        "sha256": "80a4e963ce94ebb043ecb0f2c0e77d327f23dc87d81350b863752eedfa2c3bb3"
+      },
+      {
+        "artifact": "org/jboss/xnio/xnio-nio/3.8.16.Final/xnio-nio-3.8.16.Final.jar",
+        "sha256": "cee1ad9674ff4615f492a314a986c77b7c223ae03255c77aacc60c6cea62d59c"
+      },
+      {
+        "artifact": "org/jboss/threads/jboss-threads/3.5.0.Final/jboss-threads-3.5.0.Final.jar",
+        "sha256": "e150b67a7f528525fe68dd60841520c22d59e0a831ea237c45a704de48b990b1"
+      },
+      {
+        "artifact": "io/undertow/undertow-servlet/2.3.18.Final/undertow-servlet-2.3.18.Final.jar",
+        "sha256": "fbb3b931020d729a5fbd23d8cc59202fba1cc9b902f6c38981acf78a7bf020bd"
+      },
+      {
+        "artifact": "jakarta/servlet/jakarta.servlet-api/6.0.0/jakarta.servlet-api-6.0.0.jar",
+        "sha256": "c034eb1afb158987dbb53a5fea0cadf611c8dae8daadd59c44d9d5ab70129cef"
+      },
+      {
+        "artifact": "io/undertow/undertow-websockets-jsr/2.3.18.Final/undertow-websockets-jsr-2.3.18.Final.jar",
+        "sha256": "cd5dd3a7f731848768e80b45cd71c7414f40c27d88f53b20fdb440ffb41da75e"
+      },
+      {
+        "artifact": "jakarta/websocket/jakarta.websocket-api/2.1.1/jakarta.websocket-api-2.1.1.jar",
+        "sha256": "beadb92c26d04da653f6d2db2532b549b7a0dbe59c6e22c23e55bd03617f0120"
+      },
+      {
+        "artifact": "jakarta/websocket/jakarta.websocket-client-api/2.1.1/jakarta.websocket-client-api-2.1.1.jar",
+        "sha256": "e8fe8c1dff948385a461dbc85dec5467cbe350f065ec1a0f3bfed53b79e7b102"
+      },
+      {
+        "artifact": "org/apache/tomcat/embed/tomcat-embed-el/10.1.40/tomcat-embed-el-10.1.40.jar",
+        "sha256": "138e1b8bcb06890b38408b0801d2f4c2a5a375947aa8d3fc12ac2f98573d5385"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-validation/3.4.5/spring-boot-starter-validation-3.4.5.jar",
+        "sha256": "1a77dc6e74e43343adb482f4ed0a00e54f03aa5b0e15a686f866ff148c0487e6"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-web/3.4.5/spring-boot-starter-web-3.4.5.jar",
+        "sha256": "a2d56567d02b0904032db04c78303333e68c0b7559a94e54cb734f7a56d2a132"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot-starter-json/3.4.5/spring-boot-starter-json-3.4.5.jar",
+        "sha256": "c7d38229cc4e960a944bc0a6d10e1e81731b03b088092d15400f678f3b00ccb3"
+      },
+      {
+        "artifact": "com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.18.3/jackson-datatype-jdk8-2.18.3.jar",
+        "sha256": "1f517af91ace54150525cdb30a012fca19a536194564756f580c21acfc7e04a0"
+      },
+      {
+        "artifact": "com/fasterxml/jackson/module/jackson-module-parameter-names/2.18.3/jackson-module-parameter-names-2.18.3.jar",
+        "sha256": "3797241e299fcde9be2bf5f3a52ac61b66f749e7157478f5b246eb597e962c26"
+      },
+      {
+        "artifact": "org/springframework/spring-web/6.2.6/spring-web-6.2.6.jar",
+        "sha256": "8341ae44880fe417d1bc9856d016bb1826976b3092a8aab7d9f242af60a5b702"
+      },
+      {
+        "artifact": "org/springframework/spring-webmvc/6.2.6/spring-webmvc-6.2.6.jar",
+        "sha256": "f9cef27298b4b2a2ec00d3fd301c1900b537fb70b2ace3837f3ac538431d1fef"
+      },
+      {
+        "artifact": "org/springframework/boot/spring-boot/3.4.5/spring-boot-3.4.5.jar",
+        "sha256": "09ac6906e2d038c2e286b671b4a30cafbba06a3adecddd4ded426fca112b97ee"
+      },
+      {
+        "artifact": "org/springframework/security/spring-security-data/6.4.5/spring-security-data-6.4.5.jar",
+        "sha256": "7220e2e96eebb40c76dbda8d1c29cab856e466147c63a0a5be86906ff8268397"
+      },
+      {
+        "artifact": "org/springframework/data/spring-data-commons/3.4.5/spring-data-commons-3.4.5.jar",
+        "sha256": "790ba8b3aa088301b8cfa7ad6ff11f1326fc61575cefe163e33817a471e22ae3"
+      },
+      {
+        "artifact": "org/springdoc/springdoc-openapi-starter-webmvc-api/2.8.8/springdoc-openapi-starter-webmvc-api-2.8.8.jar",
+        "sha256": "1c1d5cf3f9f40597b92c9c6158b70a187ec19f90787f2b4b5cc673aa88dd6ee0"
+      },
+      {
+        "artifact": "org/springdoc/springdoc-openapi-starter-common/2.8.8/springdoc-openapi-starter-common-2.8.8.jar",
+        "sha256": "d61a0aa8a042cb5a6e82b597cb42ade7f829435052b96dcab3ceb0eee9d78ef6"
+      },
+      {
+        "artifact": "io/swagger/core/v3/swagger-core-jakarta/2.2.30/swagger-core-jakarta-2.2.30.jar",
+        "sha256": "af6e6d5ce2ce865a022bab9cc8652bdfbcb2dc45796387bcb1f3c5c2ad3fa12d"
+      },
+      {
+        "artifact": "io/swagger/core/v3/swagger-annotations-jakarta/2.2.30/swagger-annotations-jakarta-2.2.30.jar",
+        "sha256": "2a3f16f20c6567e3e5e9a146acef8d6aa71cab68baea621556ac2d37978e06e2"
+      },
+      {
+        "artifact": "io/swagger/core/v3/swagger-models-jakarta/2.2.30/swagger-models-jakarta-2.2.30.jar",
+        "sha256": "e96d031483cbda22deeaa5157bc73d6d46bfcca2d2e955ab56a198b2ae55693e"
+      },
+      {
+        "artifact": "com/fasterxml/jackson/dataformat/jackson-dataformat-yaml/2.18.3/jackson-dataformat-yaml-2.18.3.jar",
+        "sha256": "3ca00e47cfcb43e79438ddcfc8fc735e9ebac3824fb7769138609be6bd56e483"
+      },
+      {
+        "artifact": "com/fasterxml/jackson/datatype/jackson-datatype-hibernate6/2.18.3/jackson-datatype-hibernate6-2.18.3.jar",
+        "sha256": "668980aaff17bb4941776965f40b36395d200be1e85ca5a8a0abf112581e8c8f"
+      },
+      {
+        "artifact": "jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar",
+        "sha256": "50c0a7c760c13ae6c042acf182b28f0047413db95b4636fb8879bcffab5ba875"
+      },
+      {
+        "artifact": "com/fasterxml/jackson/core/jackson-core/2.18.3/jackson-core-2.18.3.jar",
+        "sha256": "056bc4d3e5e53ce821450fa97b3f9e0f8dde125cf6da6884353bb1f09582e1d9"
+      },
+      {
+        "artifact": "com/fasterxml/jackson/core/jackson-databind/2.18.3/jackson-databind-2.18.3.jar",
+        "sha256": "510bdda75a7a6186c5bf33b851239488a1450906ae5757121f2e1cc48a7e108f"
+      },
+      {
+        "artifact": "com/fasterxml/jackson/datatype/jackson-datatype-hppc/2.18.3/jackson-datatype-hppc-2.18.3.jar",
+        "sha256": "34ff57197f2b9c9bf0b6637fa70e8fcf9760993f46a6e5d11a5036e4d97b8267"
+      },
+      {
+        "artifact": "com/carrotsearch/hppc/0.9.1/hppc-0.9.1.jar",
+        "sha256": "d58706a2be60c972452550cdba79870bf481447c50eb718308e33a6ba45c65ec"
+      },
+      {
+        "artifact": "com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.18.3/jackson-datatype-jsr310-2.18.3.jar",
+        "sha256": "2e1df2feb93683d379969ceaf78b76a0ac115c67d04671958fddf4eed6e6401d"
+      },
+      {
+        "artifact": "com/fasterxml/jackson/core/jackson-annotations/2.18.3/jackson-annotations-2.18.3.jar",
+        "sha256": "8aa5740d80b5a5025508b41bbadbaa1fb3772267c628b2e30681a4f45f8b8931"
+      },
+      {
+        "artifact": "com/fasterxml/jackson/module/jackson-module-jaxb-annotations/2.18.3/jackson-module-jaxb-annotations-2.18.3.jar",
+        "sha256": "699ca6a1033ab53cd78504a776c3e35f6b1af41967e7fc350b9c19d0bf26f3b0"
+      },
+      {
+        "artifact": "javax/xml/bind/jaxb-api/2.2.12/jaxb-api-2.2.12.jar",
+        "sha256": "68a621ec18485f951d09ac76f43e57eee394dbe42cb8f2a4c59c93296fa9dcc6"
+      },
+      {
+        "artifact": "jakarta/activation/jakarta.activation-api/2.1.3/jakarta.activation-api-2.1.3.jar",
+        "sha256": "01b176d718a169263e78290691fc479977186bcc6b333487325084d6586f4627"
+      },
+      {
+        "artifact": "com/zaxxer/HikariCP/5.1.0/HikariCP-5.1.0.jar",
+        "sha256": "a47a6ee62379694ee52c30036f0931b72f9aee2a801d590341ed82bd839e2134"
+      },
+      {
+        "artifact": "org/slf4j/slf4j-api/2.0.17/slf4j-api-2.0.17.jar",
+        "sha256": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832"
+      },
+      {
+        "artifact": "io/micrometer/micrometer-registry-prometheus-simpleclient/1.14.6/micrometer-registry-prometheus-simpleclient-1.14.6.jar",
+        "sha256": "c50f9b1f9040c2d14c1f6c5229fd9d709d9c3499587d0217c8679f43f2fd66a8"
+      },
+      {
+        "artifact": "io/micrometer/micrometer-core/1.14.6/micrometer-core-1.14.6.jar",
+        "sha256": "5494326c07eb7ba7645c0784e8797aad654bee6d3fb625b92b88a07761d902d4"
+      },
+      {
+        "artifact": "org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar",
+        "sha256": "22d1d4316c4ec13a68b559e98c8256d69071593731da96136640f864fa14fad8"
+      },
+      {
+        "artifact": "org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar",
+        "sha256": "a32a9ffa06b2f4e01c5360f8f9df7bc5d9454a5d373cd8f361347fa5a57165ec"
+      },
+      {
+        "artifact": "io/prometheus/simpleclient_common/0.16.0/simpleclient_common-0.16.0.jar",
+        "sha256": "eba6ec26ce7e40cbb8725e05fb83247a9f4f44945b9e7522e3375dde67b9f059"
+      },
+      {
+        "artifact": "io/prometheus/simpleclient/0.16.0/simpleclient-0.16.0.jar",
+        "sha256": "22c374f237f7bc4fdb1f0ec2da379c0ba00e69ad2ffe8b6ade543d73062d377f"
+      },
+      {
+        "artifact": "io/prometheus/simpleclient_tracer_otel/0.16.0/simpleclient_tracer_otel-0.16.0.jar",
+        "sha256": "a2a84c59bef3796bb7f9c6f2ae8b7de8b905313ef28180ac3de7ff61dd68df3f"
+      },
+      {
+        "artifact": "io/prometheus/simpleclient_tracer_common/0.16.0/simpleclient_tracer_common-0.16.0.jar",
+        "sha256": "e84a784ac8e24f182ee62da80b6b5c8140774b75bfa4bf9cc3d3b8390db625f6"
+      },
+      {
+        "artifact": "io/prometheus/simpleclient_tracer_otel_agent/0.16.0/simpleclient_tracer_otel_agent-0.16.0.jar",
+        "sha256": "7ad2bb40df74a772d9f5445a3d03579b49d6b37a47d5e90f6cf3f59ecf41ad06"
+      },
+      {
+        "artifact": "jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar",
+        "sha256": "5f65fdaf424eee2b55e1d882ba9bb376be93fb09b37b808be6e22e8851c909fe"
+      },
+      {
+        "artifact": "javax/cache/cache-api/1.1.1/cache-api-1.1.1.jar",
+        "sha256": "9f34e007edfa82a7b2a2e1b969477dcf5099ce7f4f926fb54ce7e27c4a0cd54b"
+      },
+      {
+        "artifact": "org/apache/commons/commons-lang3/3.17.0/commons-lang3-3.17.0.jar",
+        "sha256": "6ee731df5c8e5a2976a1ca023b6bb320ea8d3539fbe64c8a1d5cb765127c33b4"
+      },
+      {
+        "artifact": "org/ehcache/ehcache/3.10.8/ehcache-3.10.8-jakarta.jar",
+        "sha256": "4530ba51c1768f680bffcc5af722f7b65a0abb3874d9f17a731c7085eb2613e7"
+      },
+      {
+        "artifact": "org/hibernate/orm/hibernate-core/6.6.13.Final/hibernate-core-6.6.13.Final.jar",
+        "sha256": "bd5f765533660485f7533d17c26d598ea5042c90dbf52e6502919bec334061ab"
+      },
+      {
+        "artifact": "jakarta/persistence/jakarta.persistence-api/3.1.0/jakarta.persistence-api-3.1.0.jar",
+        "sha256": "475389446d35c6f46c565728b756dc508c284644ea2690644e0d8e7e339d42fd"
+      },
+      {
+        "artifact": "org/jboss/logging/jboss-logging/3.6.1.Final/jboss-logging-3.6.1.Final.jar",
+        "sha256": "5e08a4b092dc85b337f0910a740571d8720cfa565fabd880a8caf94a657ca416"
+      },
+      {
+        "artifact": "org/hibernate/common/hibernate-commons-annotations/7.0.3.Final/hibernate-commons-annotations-7.0.3.Final.jar",
+        "sha256": "0db2fd57d5e43688ac6ed5cdf36deaf05d84340dcc24c2dd2a2114de38e5175d"
+      },
+      {
+        "artifact": "io/smallrye/jandex/3.2.0/jandex-3.2.0.jar",
+        "sha256": "6da3e9ce8d0c0a433f3e7ce610a3c66accb00c71fee67aa0ff3e5a841395ac15"
+      },
+      {
+        "artifact": "com/fasterxml/classmate/1.7.0/classmate-1.7.0.jar",
+        "sha256": "cb868f231c5cceb89d795ea00e6e1b7a93b8f4ac1ce1d8be76dde322dff4a046"
+      },
+      {
+        "artifact": "net/bytebuddy/byte-buddy/1.15.11/byte-buddy-1.15.11.jar",
+        "sha256": "fa08998aae1e7bdae83bde0712c50e8444d71c0e0c196bb2247ade8d4ad0eb90"
+      },
+      {
+        "artifact": "jakarta/inject/jakarta.inject-api/2.0.1/jakarta.inject-api-2.0.1.jar",
+        "sha256": "f7dc98062fccf14126abb751b64fab12c312566e8cbdc8483598bffcea93af7c"
+      },
+      {
+        "artifact": "org/antlr/antlr4-runtime/4.13.0/antlr4-runtime-4.13.0.jar",
+        "sha256": "bd7f7b5d07bc0b047f10915b32ca4bb1de9e57d8049098882e4453c88c076a5d"
+      },
+      {
+        "artifact": "org/hibernate/orm/hibernate-jcache/6.6.13.Final/hibernate-jcache-6.6.13.Final.jar",
+        "sha256": "48fbaf23cb96d8d6ef3317087ca472943cb6042761d7baae1f2a96dddc87c704"
+      },
+      {
+        "artifact": "jakarta/validation/jakarta.validation-api/3.0.2/jakarta.validation-api-3.0.2.jar",
+        "sha256": "291c25e6910cc6a7ebd96d4c6baebf6d7c37676c5482c2d96146e901b62c1fc9"
+      },
+      {
+        "artifact": "org/hibernate/validator/hibernate-validator/8.0.2.Final/hibernate-validator-8.0.2.Final.jar",
+        "sha256": "2f2224a5a19bdcfa73540e9ff5c971b6c425ad80415876f305259fe873a15b2f"
+      },
+      {
+        "artifact": "org/liquibase/liquibase-core/4.29.2/liquibase-core-4.29.2.jar",
+        "sha256": "e69b5ec55891bef987f2e3f83d199a210f3ef2a7fcd6f6c255a2327693739d40"
+      },
+      {
+        "artifact": "com/opencsv/opencsv/5.9/opencsv-5.9.jar",
+        "sha256": "2023969b86ce968ad8ae549648ac587d141c19ae684a9a5c67c9105f37ab0d1c"
+      },
+      {
+        "artifact": "org/yaml/snakeyaml/2.3/snakeyaml-2.3.jar",
+        "sha256": "63a76fe66b652360bd4c2c107e6f0258daa7d4bb492008ba8c26fcd230ff9146"
+      },
+      {
+        "artifact": "commons-io/commons-io/2.16.1/commons-io-2.16.1.jar",
+        "sha256": "f41f7baacd716896447ace9758621f62c1c6b0a91d89acee488da26fc477c84f"
+      },
+      {
+        "artifact": "org/apache/commons/commons-collections4/4.4/commons-collections4-4.4.jar",
+        "sha256": "1df8b9430b5c8ed143d7815e403e33ef5371b2400aadbe9bda0883762e0846d1"
+      },
+      {
+        "artifact": "org/apache/commons/commons-text/1.12.0/commons-text-1.12.0.jar",
+        "sha256": "de023257ff166044a56bd1aa9124e843cd05dac5806cc705a9311f3556d5a15f"
+      },
+      {
+        "artifact": "org/mapstruct/mapstruct/1.6.3/mapstruct-1.6.3.jar",
+        "sha256": "00b52467f31d482f8673b0b74306f4be0a305cdce31e587bc1b3d7bf779f1dbf"
+      },
+      {
+        "artifact": "org/postgresql/postgresql/42.7.5/postgresql-42.7.5.jar",
+        "sha256": "69020b3bd20984543e817393f2e6c01a890ef2e37a77dd11d6d8508181d079ab"
+      },
+      {
+        "artifact": "org/checkerframework/checker-qual/3.48.3/checker-qual-3.48.3.jar",
+        "sha256": "443685b1b232803baaf803c15d6f5a425473c6f7b81c5f276dfcf93288e389a5"
+      }
+    ]
+  },
+  "projects": {
+    "petclinic": {
+      "revision": "6b2ad3e46f086bcafdb102314a605e837f582e1e",
+      "source_sha256": "5c51e9139b2102f908be87c3e848ea14a0d7d1fe650d087da8de6d96f62b2c31",
+      "source_files_unchanged": true,
+      "profiles": [],
+      "classpath_matches_original_bom": true,
+      "runtime_artifacts": 107,
+      "bom_only_artifacts": [],
+      "jaxb_dependency_tree": "org.springframework.samples:spring-petclinic:jar:4.0.0-SNAPSHOT\n\\- org.springframework.boot:spring-boot-starter-data-jpa:jar:4.2.0:compile\n   \\- org.springframework.boot:spring-boot-data-jpa:jar:4.2.0:compile\n      \\- org.springframework.boot:spring-boot-hibernate:jar:4.2.0:compile\n         \\- org.hibernate.orm:hibernate-core:jar:7.4.15.Final:compile\n            \\- org.glassfish.jaxb:jaxb-runtime:jar:4.0.9:runtime\n               \\- org.glassfish.jaxb:jaxb-core:jar:4.0.9:runtime\n                  +- org.glassfish.jaxb:txw2:jar:4.0.9:runtime\n                  \\- com.sun.istack:istack-commons-runtime:jar:4.1.2:runtime\n",
+      "build_command": [
+        "mvn",
+        "-B",
+        "-s",
+        "/tmp/shelfmark-cache-runtime-661ksaoz/settings.xml",
+        "-Dmaven.repo.local=/tmp/shelfmark-open-source-m2",
+        "org.apache.maven.plugins:maven-resources-plugin:3.3.1:resources",
+        "org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile",
+        "org.apache.maven.plugins:maven-dependency-plugin:3.9.0:build-classpath",
+        "org.apache.maven.plugins:maven-dependency-plugin:3.9.0:tree",
+        "-DincludeScope=runtime",
+        "-Dmdep.outputFile=/tmp/shelfmark-cache-runtime-661ksaoz/petclinic.classpath",
+        "-Dincludes=org.glassfish.jaxb:*,com.sun.istack:*",
+        "-DoutputFile=/tmp/shelfmark-cache-runtime-661ksaoz/petclinic.jaxb-tree.txt"
+      ],
+      "source_files": {
+        "pom.xml": "42f37b3bd06f0c9bcce21aae6b6e573532a183367749745c3771fe581c81b87f",
+        "src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java": "9d99b4b59cc6e185e9a27964b24ede04180ca34211a7e19f968249ee3dac9df3",
+        "src/main/java/org/springframework/samples/petclinic/PetClinicRuntimeHints.java": "13c0992f4eb6b52e58f1f23a86c9f7c3c933e843e968ae620b3f31837d78a337",
+        "src/main/java/org/springframework/samples/petclinic/model/BaseEntity.java": "2c8f47a328f8bc4ad0ed887890dcf731469ec8f1032b5420d173c7aa5a352600",
+        "src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java": "6695dafa9b8d4cc67c0cf9305b17b897c58103ca33c12dd0f9375edcfe815b32",
+        "src/main/java/org/springframework/samples/petclinic/model/Person.java": "a872c368cd5b09a7cb8a3f42e1baff1f6b0adc7cfc5bccf5f426374292ba4244",
+        "src/main/java/org/springframework/samples/petclinic/model/package-info.java": "60ad8255055c10e2af03b3b456527ba28f8def8d520037eb7230f647a634b387",
+        "src/main/java/org/springframework/samples/petclinic/owner/Owner.java": "a5273cbccaf4993c92cc204c4481d52ebc611b731862f078b203b2a7eefa5f8a",
+        "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java": "611115841f671065ca2796fbb096102d56ce6aafd20bfe9a264f0a6968cca3ff",
+        "src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java": "654cc5a38b2806748116caf4fbd6a99010a35605db32a12707078c34ccec2cd9",
+        "src/main/java/org/springframework/samples/petclinic/owner/Pet.java": "ec77c2d70ae043c6eb441e47ebc93a3d848d8ae9729068e8f4e997aedfa0bbd7",
+        "src/main/java/org/springframework/samples/petclinic/owner/PetController.java": "1a8a8097ff334b85d3a62c4df79ec52c2dbee8777925970e140081cff7e7c25e",
+        "src/main/java/org/springframework/samples/petclinic/owner/PetType.java": "9e64329633ce98a96f18cecf7426338d57b753fd24b7b47f7af483467a3df92e",
+        "src/main/java/org/springframework/samples/petclinic/owner/PetTypeFormatter.java": "af232944dba211094ee5f6b5b3e2bc9696e46ba8f40cad0e5bf7e0b283aacac7",
+        "src/main/java/org/springframework/samples/petclinic/owner/PetTypeRepository.java": "696705e51ab5835ac28630397de2d3f3541d3f419f19461e11755a9aac2afa04",
+        "src/main/java/org/springframework/samples/petclinic/owner/PetValidator.java": "1cee4c2a57afd7edb3521fa7a19c4b643f23c2f5b91406ecd638319c6cce9f7f",
+        "src/main/java/org/springframework/samples/petclinic/owner/Visit.java": "587191bc74fbbb696e90114366db6988cd6f07c25cd2e991c038d6bda52df123",
+        "src/main/java/org/springframework/samples/petclinic/owner/VisitController.java": "b7c8f9cb7b2b2b5827d85787d1f18c95762a0213760013cef9d0a9e1c2c0f8d8",
+        "src/main/java/org/springframework/samples/petclinic/owner/package-info.java": "ef81fe2aec55635182295f564699812c334c9a6ccf85b0bae1fe7e38d487c05a",
+        "src/main/java/org/springframework/samples/petclinic/package-info.java": "517071851080c7b62c81842b14d0abf5a8cbc2b270fecd00b19ef580c9e29d59",
+        "src/main/java/org/springframework/samples/petclinic/system/CacheConfiguration.java": "1375dfc554a1efa859d2e54cf6fe82724aecea8b46d0c2ab06aabd1aa14ef9da",
+        "src/main/java/org/springframework/samples/petclinic/system/CrashController.java": "d7c003dc6357596eefa345eff63ecf3909a50238e030e3c93f09426e537ba517",
+        "src/main/java/org/springframework/samples/petclinic/system/WebConfiguration.java": "1b60f6a1fb3f45db25f21630ecfab82368dfe2358d10f33bb5b361a49fd03aa8",
+        "src/main/java/org/springframework/samples/petclinic/system/WelcomeController.java": "cfdffa794c8ec7a0c634a7d39d39f9abc1dd2ddc4b4d7a591b341136015a6f66",
+        "src/main/java/org/springframework/samples/petclinic/system/package-info.java": "0abef93e8f17f46c984af46d98e7e5308dea22b4bce4cca6c7776d6773aa968a",
+        "src/main/java/org/springframework/samples/petclinic/vet/Specialty.java": "0fa07bcb3b7b4ddb380a278d98dcfe03bec5e3a1e42b9f08c555d75a6be256d0",
+        "src/main/java/org/springframework/samples/petclinic/vet/Vet.java": "8548e47aaf310b276d5cc9f58976756339b16a02ac47944f778260f2ed121b78",
+        "src/main/java/org/springframework/samples/petclinic/vet/VetController.java": "8fb67351a3d4b28c220a870178cb72998ef6dfaa303dd65f2e8c242eb2ddbbfa",
+        "src/main/java/org/springframework/samples/petclinic/vet/VetRepository.java": "732888e66084f9f94dd79c181e29dbbe2c752959c10ebf82b0940700f61c0dde",
+        "src/main/java/org/springframework/samples/petclinic/vet/Vets.java": "8a9b86de5dd337047eacd492f03526974d82e3765e0a628341a190ffb1bb1707",
+        "src/main/java/org/springframework/samples/petclinic/vet/package-info.java": "a30b355dc2cfabd423e1c9171331288f5e343d8746ad8d12363e9d3f87816fc3",
+        "src/main/resources/application-mysql.properties": "a9c49d859a6df2d2c0d3ebc9cfbef7b633593ad2610f162f5a09466b73a08123",
+        "src/main/resources/application-postgres.properties": "8ce709f68cabbd711d47856a73ec03a42f8fd1035aa6f4a96ae240ca768af4c5",
+        "src/main/resources/application.properties": "67c1e7e0a0443d290301449110005ab75d223add305ed9c06897437df686de0e",
+        "src/main/resources/banner.txt": "a1f737eeeb0a9b3dc9d6f9e0b991c9a1dced6db109d7309e7b7cb90f687f48e3",
+        "src/main/resources/db/h2/data.sql": "c2e67030c7e79b5dab10d6452d56ea3a234ebaf859dc1c0a8e724731df07a09f",
+        "src/main/resources/db/h2/schema.sql": "4ff59b25496040ae131160fb110a4207ff05ccab8e6695aa1ca79d963972e73c",
+        "src/main/resources/db/mysql/data.sql": "de5983e3f63069e89fdd5bfc4294b2a8458e1883f23b2cdb44abb216f26d0aee",
+        "src/main/resources/db/mysql/petclinic_db_setup_mysql.txt": "90ec2a23f78709c4e909dad0fac260acc6b54907cddd59fca24d1de9c6e532fc",
+        "src/main/resources/db/mysql/schema.sql": "f09e50bf4e8cec8a32df3aef0e00b815d89481fc386fad82f8ca1493caf0fa9c",
+        "src/main/resources/db/mysql/user.sql": "a0eb9310bd5a01dd47b622538d1d808a217a4a22478cd91bb6fee83c994c8002",
+        "src/main/resources/db/postgres/data.sql": "2d9e8bbf98d5267a15adb141342a67c5efef1e08de580fc7efa98c6d97b763a4",
+        "src/main/resources/db/postgres/petclinic_db_setup_postgres.txt": "19fb0228e4ca8c07d89f123204e7def18dcda519ff74819d0251dbcdbd958b29",
+        "src/main/resources/db/postgres/schema.sql": "c6e4b61e9ffabf2d89e2237738ac8a3a8b766030bd0a1b235e3f7b4be63221d0",
+        "src/main/resources/messages/messages.properties": "a42ec599fdd39375aa6ba848f4560f2c6366b09fa360631c9ab69051eb88328a",
+        "src/main/resources/messages/messages_de.properties": "7e10b49119c957ece586f6da1f2eb778d42bbde85423536be8da590b4e8a177b",
+        "src/main/resources/messages/messages_en.properties": "9a73ca97a971bcb58cf5819b00454e63c7339331d93f9ee4662162a838ad413b",
+        "src/main/resources/messages/messages_es.properties": "2150d5da4b9e486eb9907d4226e7ef4c06274cd99aa3e464860eac267fd36c9b",
+        "src/main/resources/messages/messages_fa.properties": "c80a395eee9cc7147b48fb4705401f57dbff6cfaf46da15050016c450d436ae6",
+        "src/main/resources/messages/messages_hi.properties": "4aca6c8603333662d9a9507d9d40f922718157b43a1ec9df49ee885f1ec7b440",
+        "src/main/resources/messages/messages_ja.properties": "f375a79014b4289571ef85ed290903bb08229afae77d55af452d0e45bd719b1b",
+        "src/main/resources/messages/messages_ko.properties": "7e8d64e2de5fed35b413c2215eff23dcac797e93a56efbe30b0b9fa51fb10bf0",
+        "src/main/resources/messages/messages_pt.properties": "f372835f966a8793d1b6553b04e50f92dcd19ea013dd8d0633dc680dd5ff2fe3",
+        "src/main/resources/messages/messages_ru.properties": "4fcb4afd2d30138996c019608c30f670b961647466dc9c37f173a899cc7d1d39",
+        "src/main/resources/messages/messages_tr.properties": "f73d06f2fc12d159b3b9fed831b3437f8b0245fb22f97e509df571b4f4cde103",
+        "src/main/resources/static/resources/css/petclinic.css": "4ac1fb7be7efdf50549449d08629f7ae379cc8a0b84f955bd048bc9f129569df",
+        "src/main/resources/static/resources/fonts/montserrat-webfont.eot": "29e202a22d1ee04e74893ebd3adf4103d09b191477077d10a7785915e7b62ee4",
+        "src/main/resources/static/resources/fonts/montserrat-webfont.svg": "b0f7c984e112956977df1ca3833838150b2fe786732411df9693cd9ec5a9f91c",
+        "src/main/resources/static/resources/fonts/montserrat-webfont.ttf": "de07c23f54404d0a3be116a48378b27ee588a63999f6e14e3276d807ec422e59",
+        "src/main/resources/static/resources/fonts/montserrat-webfont.woff": "effdf66928d36c8e909bd6ab7a976f1cc52647655d9c507cccbaed7c5fac4d4d",
+        "src/main/resources/static/resources/fonts/varela_round-webfont.eot": "a5a520a5875692ae39c2f99dcef268181bf53711636a450e9d4112c222ad4668",
+        "src/main/resources/static/resources/fonts/varela_round-webfont.svg": "79c3ac674e684446998f4dbfb72f5eea37a2d5a3d98504e47de478c7298f725f",
+        "src/main/resources/static/resources/fonts/varela_round-webfont.ttf": "43ae2535586cf9167c65c0a75143cf3e0e07e4eedb8d3de9adaaa003fec640c5",
+        "src/main/resources/static/resources/fonts/varela_round-webfont.woff": "65bafcfe682d2c1e13579ab9b44a72d4d4c7d13cfc114123051124e6f3907f33",
+        "src/main/resources/static/resources/images/favicon.png": "0bc3f6a4f2d564abab734219d24f2c33662c2fff62d3e0e484b0a0fe7d4e0b6c",
+        "src/main/resources/static/resources/images/pets.png": "b6c2e3df2f52fc3b31373cf8951778e41545591df0a8be0eca92e4f574769aef",
+        "src/main/resources/static/resources/images/spring-logo-dataflow-mobile.png": "298ad70d96d8acfd8e5084b756e03dfdc882579482222c44a62a6fa268effdbb",
+        "src/main/resources/static/resources/images/spring-logo-dataflow.png": "377d7fec1dd74c6990393d4c5638376d1ba0419e5160675774e6a326fbd0eb9c",
+        "src/main/resources/static/resources/images/spring-logo.svg": "00069072121a38646c0823eb053d62b7cae6eb07cd879402a042ce4ed0f30e21",
+        "src/main/resources/templates/error.html": "4803734326c42e1ba07b0f1b8e5471fbb919821188984f0abd6b28d02e7dea53",
+        "src/main/resources/templates/fragments/inputField.html": "5c6a3aca6d40db30508890d3e4833a0d0505d8deb36a751bc8eb554206ec9ad7",
+        "src/main/resources/templates/fragments/layout.html": "ed52e1986bad09c16367bdf97e5bafb6ca55f6754c7a24eab14d718b4cc44bd3",
+        "src/main/resources/templates/fragments/selectField.html": "bae17ba02ad58fbf59139cff8346c62352d56c4f977a06c414c8fdeec4a3eb98",
+        "src/main/resources/templates/owners/createOrUpdateOwnerForm.html": "a4672fd8918978eb6cbc975a202c948f7b1d525b596c7cb54fa7f637a3803c7f",
+        "src/main/resources/templates/owners/findOwners.html": "8e18cd0058ac41b8746aa21e6084f3e39b7c0a774defa918cfdc25513bf05c83",
+        "src/main/resources/templates/owners/ownerDetails.html": "7a7556390c6c22deafd0f336f9919776569ae23f9f896befc3a99f8757ef415a",
+        "src/main/resources/templates/owners/ownersList.html": "0592b5f3bd373b806e9bc7149f5d9667403f1b47cdb38d454cbffabdde82b6a0",
+        "src/main/resources/templates/pets/createOrUpdatePetForm.html": "b1af6097ef7275d1a59aa32e50835dc134702eb51a67aa0ed62e68b73deed268",
+        "src/main/resources/templates/pets/createOrUpdateVisitForm.html": "7c225e4ff3b1acf9bef865ca0c33b098f7c2581fba3923a4c02f6f42df0a7553",
+        "src/main/resources/templates/vets/vetList.html": "f3d365c7fbb347f829732f3d7d52b28a3256f026438e320b32da6df54d381ebb",
+        "src/main/resources/templates/welcome.html": "5c210fb0a3b5c32b1a2986beed3e4ca279df08b92e369ccc15cc65eda96d55ea",
+        "src/main/scss/header.scss": "d821032e01174e208f52eacc9a15987a63bc01eac3e0f1ed2682244ac30e5745",
+        "src/main/scss/petclinic.scss": "df8919d8604ea40035ef07bb0b47d617692b06d4be38b12b6796e71856de2294",
+        "src/main/scss/responsive.scss": "45c953ffce047758ef33c17793392397a2dc9d535fce79ea19a06a4b640c7ab4",
+        "src/main/scss/typography.scss": "5091e9376e4cf8117dde2fdb08ed3d91d1334966cfef0f7fe0e6b5d2879933a4"
+      }
+    },
+    "jhipster": {
+      "revision": "6f961d00ba3591f02cdf6d2b523c7aec86470171",
+      "source_sha256": "37c8545489094f62d95e47800bd5ae2b2fe5be2907d961cf2632e7f8ff936fca",
+      "source_files_unchanged": true,
+      "profiles": [
+        "prod"
+      ],
+      "classpath_matches_original_bom": false,
+      "runtime_artifacts": 130,
+      "bom_only_artifacts": [
+        "com/sun/istack/istack-commons-runtime/4.1.2/istack-commons-runtime-4.1.2.jar",
+        "org/glassfish/jaxb/jaxb-core/4.0.5/jaxb-core-4.0.5.jar",
+        "org/glassfish/jaxb/jaxb-runtime/4.0.5/jaxb-runtime-4.0.5.jar",
+        "org/glassfish/jaxb/txw2/4.0.5/txw2-4.0.5.jar"
+      ],
+      "jaxb_dependency_tree": "io.github.jhipster.sample:jhipster-sample-application:jar:0.0.1-SNAPSHOT\n\\- org.glassfish.jaxb:jaxb-runtime:jar:4.0.5:provided\n   \\- org.glassfish.jaxb:jaxb-core:jar:4.0.5:provided\n      +- org.glassfish.jaxb:txw2:jar:4.0.5:provided\n      \\- com.sun.istack:istack-commons-runtime:jar:4.1.2:provided\n",
+      "build_command": [
+        "mvn",
+        "-B",
+        "-s",
+        "/tmp/shelfmark-cache-runtime-661ksaoz/settings.xml",
+        "-Dmaven.repo.local=/tmp/shelfmark-open-source-m2",
+        "org.apache.maven.plugins:maven-resources-plugin:3.3.1:resources",
+        "org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile",
+        "org.apache.maven.plugins:maven-dependency-plugin:3.9.0:build-classpath",
+        "org.apache.maven.plugins:maven-dependency-plugin:3.9.0:tree",
+        "-DincludeScope=runtime",
+        "-Dmdep.outputFile=/tmp/shelfmark-cache-runtime-661ksaoz/jhipster.classpath",
+        "-Dincludes=org.glassfish.jaxb:*,com.sun.istack:*",
+        "-DoutputFile=/tmp/shelfmark-cache-runtime-661ksaoz/jhipster.jaxb-tree.txt",
+        "-Pprod"
+      ],
+      "source_files": {
+        "pom.xml": "c3a5291158735e1f9a0fd1248db079329cdcc0e79eea07214e4a27e510c66cd0",
+        "src/main/docker/app.yml": "8bf2ca9e0ec576426318b1239f3ed69d8312455b90626b07b56040ef12de08d8",
+        "src/main/docker/grafana/provisioning/dashboards/JVM.json": "ab3efeb81d24a6325a4a3c455d65578d15c14b93113e6bc512850a863e3fcdbc",
+        "src/main/docker/grafana/provisioning/dashboards/dashboard.yml": "5ad7e5a578af580b1f324d9e0d273dcd76683def23a06a9534b95f0157355d27",
+        "src/main/docker/grafana/provisioning/datasources/datasource.yml": "32aad5c023064cf378fb86bf632d01083a354a41fbe0e8d94347ece49fbfaab3",
+        "src/main/docker/jhipster-control-center.yml": "b602fbc277f63c25a8b89ac140e7e92aeeaf1ea19e89d1f02b80010e2a28d4e5",
+        "src/main/docker/jib/entrypoint.sh": "569bb331c0e27e7228b5ff61aac74146b7c25e586f2513eaf463525958de4377",
+        "src/main/docker/monitoring.yml": "f4501bf859108d97445154334757f6504de92a4c837c51cee0a049602eb214e0",
+        "src/main/docker/postgresql.yml": "203002fde37be51482f10e6b82411d4e3b9b88d8e41c5b1040185a512efe2a02",
+        "src/main/docker/prometheus/prometheus.yml": "61249d281c97970a96d305b6298a0a73e3fe405ee7b3650f5aad115a4a14ff7b",
+        "src/main/docker/services.yml": "ca6b0023add0d2bd81d7e0d77a46d70a2a4a7275e6e71948feab6a4a62a5adf4",
+        "src/main/docker/sonar.yml": "0133321fff8f998a79b9e7aaa6cde42dc3d160656d8d11b9339e6bdc9277f94e",
+        "src/main/java/io/github/jhipster/sample/ApplicationWebXml.java": "bf2b88fd4d057e670775d6be3cd605d2518e9b6b9975717a874fe22bea296c47",
+        "src/main/java/io/github/jhipster/sample/GeneratedByJHipster.java": "05a229ba949af42d3fafd378e0f50c53d6b189e3628eff12654d14e14168944d",
+        "src/main/java/io/github/jhipster/sample/JhipsterSampleApplicationApp.java": "f8d7321880bae60e03b27c516ead9fe31b6f811ffb66bc9ed8da520ef3be7e86",
+        "src/main/java/io/github/jhipster/sample/aop/logging/LoggingAspect.java": "ca131fc8cbdb291d99367f0754302e41e946b4e4d0d3f5782178780adf5364c0",
+        "src/main/java/io/github/jhipster/sample/aop/logging/package-info.java": "d3bdd8fb9ac73b065fb6ac1deb8b03e85d088e3f225e8ea05e35c7e56f066bed",
+        "src/main/java/io/github/jhipster/sample/config/ApplicationProperties.java": "0ca1297ea07ae54b048a2d79a15669d984d5285fa838babace3359855d7371d3",
+        "src/main/java/io/github/jhipster/sample/config/AsyncConfiguration.java": "e792f491fcb88693338de2a2d0bdb1aa36f64efa15ce7c506233584439fcc9f9",
+        "src/main/java/io/github/jhipster/sample/config/CRLFLogConverter.java": "7e94db81e402e85fb565d93e2544f47dde91d198590702d28a98d1f9f27327bf",
+        "src/main/java/io/github/jhipster/sample/config/CacheConfiguration.java": "9cc684cfa0cc43f20236d302b0239f67738c34a6e5d02e1b1b19d8659cc5b2bc",
+        "src/main/java/io/github/jhipster/sample/config/Constants.java": "c6be45e0d8309a550d680a8f9dc2554072034022e24e0696fc907c4f32be92ff",
+        "src/main/java/io/github/jhipster/sample/config/DatabaseConfiguration.java": "23f6ad6d7b12b207730dcdfa43cd38bf928a27cd67bfad878d64eefc605e2f46",
+        "src/main/java/io/github/jhipster/sample/config/DateTimeFormatConfiguration.java": "d121a95c2def681ff33b68c3b71043a31fc09a5885cf765a8435c60f069ceb0a",
+        "src/main/java/io/github/jhipster/sample/config/JacksonConfiguration.java": "a7bea65e6ed4716f1803aab39d02f897b874a59638d884c8c54384c0e401a667",
+        "src/main/java/io/github/jhipster/sample/config/LiquibaseConfiguration.java": "08d92f6c83af38bb586125bcccb15869dd45f15eca1a11be72e40fe58d8d4305",
+        "src/main/java/io/github/jhipster/sample/config/LoggingAspectConfiguration.java": "3bab028d6fc8cb2c95c24386329ca6bf53068cc65ae2b23532756c0e96e9b368",
+        "src/main/java/io/github/jhipster/sample/config/LoggingConfiguration.java": "14bc5ddaffe522cce502d20f8db1abe3c9e447ee02225ea6de324bcb35beae2c",
+        "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java": "d63cf164818617b5205ef01adc9ac2620d241fc6c1e9fa47daa60c0d3fe4b7b2",
+        "src/main/java/io/github/jhipster/sample/config/SecurityJwtConfiguration.java": "0410629bfb66b24c563223661c6a53643c50860806926bc081642fb899fce59a",
+        "src/main/java/io/github/jhipster/sample/config/StaticResourcesWebConfiguration.java": "cfb325ee7e87b0efeffd0fc92391a9e092fe9dbefe386adb5afe9b7b76b209dc",
+        "src/main/java/io/github/jhipster/sample/config/WebConfigurer.java": "31056d62e4dc94301f165c5e20b092c24c3f6f8f450484486f70c30899f26870",
+        "src/main/java/io/github/jhipster/sample/config/package-info.java": "f1e945503b9920b76392b318ffa44f58c385c5a903ab2e62ec623eb3090b53f9",
+        "src/main/java/io/github/jhipster/sample/domain/AbstractAuditingEntity.java": "ad39b51978a199d8dd14285526f11e02ed87b3153348394a50a20a818f05c879",
+        "src/main/java/io/github/jhipster/sample/domain/Authority.java": "a09e0ca75d8ac2e4db58ef381fa62ba4c6057de4bca46aeac64f5c01f71946c5",
+        "src/main/java/io/github/jhipster/sample/domain/BankAccount.java": "b44e77343f95dabd131d3f4ab1265118c2992d10081946045c60c35f35e74248",
+        "src/main/java/io/github/jhipster/sample/domain/Label.java": "fbc569af0555481cebe39486f4e350afbfcfe7f7a7c7f473db58309adc5d5b62",
+        "src/main/java/io/github/jhipster/sample/domain/Operation.java": "ee2cca173fc828836bd29394988f27b325d9aee852e6fbcc3db40b8678f0fa59",
+        "src/main/java/io/github/jhipster/sample/domain/User.java": "b3e807bb461f8702d5ee6e242ec6a1e336b4dfd3e6fb5f018115e595db555445",
+        "src/main/java/io/github/jhipster/sample/domain/package-info.java": "6774c8549aeea2f5df97d278fb13eb56aa5db063a735b0662b391ccc5862a4c7",
+        "src/main/java/io/github/jhipster/sample/management/SecurityMetersService.java": "7b3be601a0603819dcd0b3637e556be25e6e07ae61d72ba34f43a19e5b9b6780",
+        "src/main/java/io/github/jhipster/sample/management/package-info.java": "9ba154139d5199b744d6d9fe0f1b0dac6a53e77f4f1193c5f3f838f97a5c29c8",
+        "src/main/java/io/github/jhipster/sample/package-info.java": "84e3e3e3e48267bff8e74102f3a568f62f8b1223fb98a50fa795b84bb7f3055b",
+        "src/main/java/io/github/jhipster/sample/repository/AuthorityRepository.java": "587fe4f314f0353e16352ecfdfc71d5a5bdb3b8a171b1180d71190e4e43d8248",
+        "src/main/java/io/github/jhipster/sample/repository/BankAccountRepository.java": "d5c38287b580ecc3374d66503c3fc865c5d336efda1ce5920c3239ba660dd54b",
+        "src/main/java/io/github/jhipster/sample/repository/LabelRepository.java": "77997b30e8b5f0a81d8fc149479c0175ffee2647248b4d411f9c0b1f08c46eda",
+        "src/main/java/io/github/jhipster/sample/repository/OperationRepository.java": "2394be25f45af455240df9490a18c4b9a039c71d6c46ae06937245052d15013e",
+        "src/main/java/io/github/jhipster/sample/repository/OperationRepositoryWithBagRelationships.java": "466ea51b5f6e8559ca7657df40cc877c0d0bab346ffa4da8198673393ea35074",
+        "src/main/java/io/github/jhipster/sample/repository/OperationRepositoryWithBagRelationshipsImpl.java": "b597230fedd406d76f2e01b117a9fa63c8f0ffc7d09b26469e09225e0cb662e4",
+        "src/main/java/io/github/jhipster/sample/repository/UserRepository.java": "de444361c31b50eacdcaff43f883cd4a8bc13216b52725150c1789611b189975",
+        "src/main/java/io/github/jhipster/sample/repository/package-info.java": "ef6f0ed83e64ad3ef5f59714c49a77c3eeb595a5e7a602d783af1f94749e7381",
+        "src/main/java/io/github/jhipster/sample/security/AuthoritiesConstants.java": "802472f2f4bb3aa61892639b022e7ba052459f39f8628eedf27cf8fea7e52496",
+        "src/main/java/io/github/jhipster/sample/security/DomainUserDetailsService.java": "bd64fc2945bd5674e7668472c2f2b1eaacdadfee1f0157a697832d27959e8578",
+        "src/main/java/io/github/jhipster/sample/security/SecurityUtils.java": "40a9a23140d46890b59a8ccc5e8281faa88e0c661e56d4fc4be6da213a20aeae",
+        "src/main/java/io/github/jhipster/sample/security/SpringSecurityAuditorAware.java": "3be546a97ad3986afeb01e2153bafa677f4d42e15b36e1c4396ea60e2e1c1a5e",
+        "src/main/java/io/github/jhipster/sample/security/UserNotActivatedException.java": "1eb46fb1f15ea92c0dda4b30698124d167d18ab6a7723df4831ce36d1a5765e5",
+        "src/main/java/io/github/jhipster/sample/security/package-info.java": "cd8c9b52d4ae2528c82eb4debdc95e1952c3a51bcbf260bc800b935befb7fc09",
+        "src/main/java/io/github/jhipster/sample/service/EmailAlreadyUsedException.java": "16a59c55bb5ea15549b02bdffa20740caeb4efc7230b99e1bf44b9101c766739",
+        "src/main/java/io/github/jhipster/sample/service/InvalidPasswordException.java": "3706ff5c076582f6c0bc58a77144170e3ab26a609aa92b9b7b863e9b6c1be997",
+        "src/main/java/io/github/jhipster/sample/service/MailService.java": "df63f7033689d3d16aca2ee0e7ffa6c51db0aeda8a4509e3a7cb6d573687651b",
+        "src/main/java/io/github/jhipster/sample/service/UserService.java": "3797f8b982c6d00deb466dcb8d0d4112a8a29302e29acdb9cc843ec7b631a737",
+        "src/main/java/io/github/jhipster/sample/service/UsernameAlreadyUsedException.java": "886ebaa3d0ecd504180dd6c50d42511f8e2b45d7e63336504d68262bd9537f94",
+        "src/main/java/io/github/jhipster/sample/service/dto/AdminUserDTO.java": "242998f16a7014f952d15b54a0e50916cb55a398f7db1bce5d37f8d0f2dd0cbc",
+        "src/main/java/io/github/jhipster/sample/service/dto/PasswordChangeDTO.java": "712b78fcccc0d63aa8e17f08b1076acf160c0b1f18e4f09a13510f1f28bf424a",
+        "src/main/java/io/github/jhipster/sample/service/dto/UserDTO.java": "8d9d8b34ce76782681f3c23dd4fc76bf3b89460d886969751c33f9e1d2767647",
+        "src/main/java/io/github/jhipster/sample/service/dto/package-info.java": "21d21ec514fea6d3295422b5d5778e116d9404399d5c148c444884604b9533ae",
+        "src/main/java/io/github/jhipster/sample/service/mapper/UserMapper.java": "b5bf69af0f395186f19c854f08528169a9ad16d2d477ba28f2ac83a53f89dc3a",
+        "src/main/java/io/github/jhipster/sample/service/mapper/package-info.java": "2e3a9477b8af7bf37b96a2a23b892e68416d0822b6c372903b33ce236759ab31",
+        "src/main/java/io/github/jhipster/sample/service/package-info.java": "bc34893dd343419d89ded5bfe4e598e6e62f9e451fefea0ccb9f5e617635b3b0",
+        "src/main/java/io/github/jhipster/sample/web/filter/SpaWebFilter.java": "91a8ac294f3bf377afec90fb6e9b5fe3314d372d73b1f0dacc337bb8fcc38a8a",
+        "src/main/java/io/github/jhipster/sample/web/filter/package-info.java": "2944f42ac3a401feab18b22d7b9fb6b9f323e0f4048e70392f3303c4fd465d5e",
+        "src/main/java/io/github/jhipster/sample/web/rest/AccountResource.java": "f8e31daddee323accfea2a703c6e716bf737ce93b50f9a40ff474bf055d4150d",
+        "src/main/java/io/github/jhipster/sample/web/rest/AuthenticateController.java": "497eedd6614058000589e48d15fb8997e064f893a35914ddf23090a9d03d6883",
+        "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java": "7807a1f6f7e4eae33ee2b7309ba189e43413ab3eecfd3bf8774158bc4b87f962",
+        "src/main/java/io/github/jhipster/sample/web/rest/BankAccountResource.java": "f89e087bb128c85e9bf47c9f8b3de91b09c480559b4c962b267732b377f16b87",
+        "src/main/java/io/github/jhipster/sample/web/rest/LabelResource.java": "e42b05d53a051de72c3a4eab3875f04b83a0c97be226f65a1ac52af75c684352",
+        "src/main/java/io/github/jhipster/sample/web/rest/OperationResource.java": "aca945971e3de87fe3de368c9103f5b0919eb27627d92e1dd6715785707bce9b",
+        "src/main/java/io/github/jhipster/sample/web/rest/PublicUserResource.java": "e64456c891819a31252aa3b83e351b44fd2831b0b67cd70592d50e858bd45d36",
+        "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java": "6bb2be142a42d904eea8d05671f151274bd18f149d1a56071813b85627175e14",
+        "src/main/java/io/github/jhipster/sample/web/rest/errors/BadRequestAlertException.java": "5e1a7718f2ffa4f4904b3a59bc08e6a7e9fed736ab87ce3413ab050aeb295b58",
+        "src/main/java/io/github/jhipster/sample/web/rest/errors/EmailAlreadyUsedException.java": "5de813d5a5cacfe3dd97c9157190e899151fd80378330bbaf8aeb9bfb16396d3",
+        "src/main/java/io/github/jhipster/sample/web/rest/errors/ErrorConstants.java": "79a2b0e364745090a9a70a589e7d5bf48d8e8105325f7656fe6710fc13870bd5",
+        "src/main/java/io/github/jhipster/sample/web/rest/errors/ExceptionTranslator.java": "780333e7a4c7f31263b623d6ba72c08d5822c3d0f0a5457458dc771dda3afd70",
+        "src/main/java/io/github/jhipster/sample/web/rest/errors/FieldErrorVM.java": "3ee5946796181cfa0e340c409fe611cbc8421191f6cc734043c005f7430024fe",
+        "src/main/java/io/github/jhipster/sample/web/rest/errors/InvalidPasswordException.java": "1f0cbe066e6f6d5355e42d436ce5be58579a5e1f09bff6558a49fc4760e3679f",
+        "src/main/java/io/github/jhipster/sample/web/rest/errors/LoginAlreadyUsedException.java": "637dff1aa696ce15b6554ca8e3a23c434aeaf74bfe8e96e89b3ce37e476ad0b9",
+        "src/main/java/io/github/jhipster/sample/web/rest/errors/package-info.java": "7160e38534fcae7cb3a6b6f34c97861c01931416082392d849ea0528957ecb97",
+        "src/main/java/io/github/jhipster/sample/web/rest/package-info.java": "74c107cb3b9e52ac074bf06f01e44343f69828dc8bbc1666eeb5687b9017226d",
+        "src/main/java/io/github/jhipster/sample/web/rest/vm/KeyAndPasswordVM.java": "920835800fb6f660f720dd9cc40d0b3a08136890aff67d3a77302b66dd493cc4",
+        "src/main/java/io/github/jhipster/sample/web/rest/vm/LoginVM.java": "b52516c196b3f9772ec3f781d47005f7914af6cd72a9ec1412d2bbd9cc00ddbe",
+        "src/main/java/io/github/jhipster/sample/web/rest/vm/ManagedUserVM.java": "883c3d54c7fbe92962c2047fdd78ecae9395d6dfce49887caed14c260d482720",
+        "src/main/java/io/github/jhipster/sample/web/rest/vm/package-info.java": "d03bca67671076da193120a49033700e75faf332423c87aefafe545664a963c8",
+        "src/main/resources/.h2.server.properties": "96664742cd8773212a3acf2d8e413293f75bb1bbf54ca18140a96e6fea26b624",
+        "src/main/resources/banner.txt": "f21cbb6d93864d2afb57df5b0c26c43f668345fd84f427175f0fe0d1320efb1f",
+        "src/main/resources/config/application-dev.yml": "6e92eafbfda0c11a43983bac9cf2e6338f171f839644b911969efd5ba520c211",
+        "src/main/resources/config/application-prod.yml": "f719f5df06f58b61adac2ef9f6bb9386610b4d11e2720949a24785fbb65bab82",
+        "src/main/resources/config/application-tls.yml": "7d505a29290171b68ab4e3904eedc0030526bc8bb9116dab03a215d9aaedcf46",
+        "src/main/resources/config/application.yml": "c581830ef53a375c6af9823240599950db66cd3606b643102498047ce4575c65",
+        "src/main/resources/config/liquibase/changelog/00000000000000_initial_schema.xml": "4d18c1419989fb98cfc85fa5b747c65985e439f44fc4f3108bb241b5f468e623",
+        "src/main/resources/config/liquibase/changelog/20150805124838_added_entity_BankAccount.xml": "89aaa165dc28541c380a6fdf235a8df7c7e0ca21099c05afd5f33cd3f3cad179",
+        "src/main/resources/config/liquibase/changelog/20150805124838_added_entity_constraints_BankAccount.xml": "1de28fbd667ddc9c1a19fc75e9bcdf3304bcb0f13f8c8e5b99914de12ae33047",
+        "src/main/resources/config/liquibase/changelog/20150805124936_added_entity_Label.xml": "551f8fe8d078aac97f928655e9f8752db1d961cdf68d072ebcd30c0d91269d87",
+        "src/main/resources/config/liquibase/changelog/20150805125054_added_entity_Operation.xml": "877e59da4f6bee4fad43d29814d4d37e5ab978bbdf55313d89c82ae0cad6f703",
+        "src/main/resources/config/liquibase/changelog/20150805125054_added_entity_constraints_Operation.xml": "63c4b17bc2402af61266543d7c3aa9653627592c90638bdc87b5d0177ceeab77",
+        "src/main/resources/config/liquibase/data/authority.csv": "4c3c50d84505e167b50d59638b4ca1737e180838382bccddf1059435b8f1cb4f",
+        "src/main/resources/config/liquibase/data/user.csv": "c5ab67c9312f9c683005a9d6efb20166a4834ebbe0ab30bf1552b2dbe3f1a2f5",
+        "src/main/resources/config/liquibase/data/user_authority.csv": "d5f957ca84470ed0c741946479f374f30892003d516126da5da771bc85e689d9",
+        "src/main/resources/config/liquibase/fake-data/bank_account.csv": "cdbf752c2334bd5e831d00aceb4d0ae13c37ebf24277521f427fc51050c431ac",
+        "src/main/resources/config/liquibase/fake-data/label.csv": "5795bd0f6df933115b44279c25379e907c102e86824ee1a84acea93b7ecabe20",
+        "src/main/resources/config/liquibase/fake-data/operation.csv": "5df71eee98ff402ec073ccd6d1c4921ecb247e957be327eba6c81dc0c9d20815",
+        "src/main/resources/config/liquibase/master.xml": "4b7d519fc24fbc8452bf166cd76d77fe45a96617aeb8a591cf69c28b6f8c8fc2",
+        "src/main/resources/config/tls/keystore.p12": "9cf396f6c1cc8403ffbbc29f344c8c8a8439ed54a48eb241c9bfa04be6951072",
+        "src/main/resources/i18n/messages.properties": "d77c0bf4f7d8372f4163c05cc2b67c6f700cd5f11b26e991d95e35ed38b2a0cc",
+        "src/main/resources/i18n/messages_en.properties": "e312e56dab6e15a00b33f86ee33ff29196f6cde48a5ac613d2bf7cd151ff2ca6",
+        "src/main/resources/logback-spring.xml": "9e4670ee6e37ad297132f45d09ddbc1bbcd484db6fdc6becee46a8dae6511ca6",
+        "src/main/resources/templates/error.html": "06134cde951706ea5f90f3b10d5ec667b350a2b3b916bbfe0c09c54124b20f19",
+        "src/main/resources/templates/mail/activationEmail.html": "7e793c90f96e886549cc36df1293b2b6dad79afdccfdf5ca468ed4e6e8763228",
+        "src/main/resources/templates/mail/creationEmail.html": "8e4b8cd6e8c511048401e6558ec714da4e4d705dbbc7d515bd1bc62c4097d71b",
+        "src/main/resources/templates/mail/passwordResetEmail.html": "539995b5f338e4ade62aeeb9404c8775389815b25dfb44983357b2884d3cb17d",
+        "src/main/webapp/404.html": "3a9b6b39335ba680549b574d03e0e075eea9b5dd5034a5c1fe09821603486cb9",
+        "src/main/webapp/WEB-INF/web.xml": "df0441384bb34f2657365b1714e59fe48902ec98568ac6498c95bda26628d4a7",
+        "src/main/webapp/app/account/account.route.ts": "f0ffb8eea58694731d44980f2e76ef6e6d5e20b9a84804e2a7fc786cc7bc06d7",
+        "src/main/webapp/app/account/activate/activate.component.html": "48d2f119fdc3b620c31fa14219c1175448638f2e2a8f8f4bad1e2b088f974a4e",
+        "src/main/webapp/app/account/activate/activate.component.spec.ts": "fced5ab1f9c19d0a0448dafdb3feff8366ffe526885bf0e15388c49988ae3429",
+        "src/main/webapp/app/account/activate/activate.component.ts": "391ff8e067c4bda324c8c77ab55be854555a010c33041ca19bca94bdb5514a9e",
+        "src/main/webapp/app/account/activate/activate.route.ts": "0cb05e435c2aca0e3880ab27a9bd59b6251253804a1a483d4e3fbec219c8909b",
+        "src/main/webapp/app/account/activate/activate.service.spec.ts": "e6ae258e8b8d86af4e6e37c300ef95dd3dc10b6e522420be2e9bc46d1af09ef7",
+        "src/main/webapp/app/account/activate/activate.service.ts": "a524991acc4441b0618e6dcead78bd8c4a9b601cde3b74a39e9561a3ebb71ce8",
+        "src/main/webapp/app/account/password/password-strength-bar/password-strength-bar.component.html": "fce56b7bb34b818b5565ee5ee8e47c6a68edf40fb3f86b0332f805ea68845ab5",
+        "src/main/webapp/app/account/password/password-strength-bar/password-strength-bar.component.scss": "2a00abbf22ba447efb640cabb807e9dffbd5294e9bec23b3ca5e5aedf1731726",
+        "src/main/webapp/app/account/password/password-strength-bar/password-strength-bar.component.spec.ts": "7882bd7858f2f9b703f8c52b5af83191d21bcbf938548561512f93ffaeb3e1aa",
+        "src/main/webapp/app/account/password/password-strength-bar/password-strength-bar.component.ts": "da4d394aac2c90c8e9e8373798a2b80d6c9f6cf2be08cfe959885a33164819c2",
+        "src/main/webapp/app/account/password/password.component.html": "12db22ac50274ea78e3c3cc55b888fea8bbecbd61de1d0d17e0ede9458b5c4b0",
+        "src/main/webapp/app/account/password/password.component.spec.ts": "a870ec6d2bff8ff7f380c305f11b14e0b565d421d80285223fa45ef9afde6c2f",
+        "src/main/webapp/app/account/password/password.component.ts": "46e4d46c3144ff32fcdf342607c427bc31b5429f0041a8ad3d0fe7a38192b06e",
+        "src/main/webapp/app/account/password/password.route.ts": "010f2f268d6dfb73ffc34bd9d00dc9e64904c62008e2a7f12f71074bd4fa527c",
+        "src/main/webapp/app/account/password/password.service.spec.ts": "ae6d3ec5e62977528a8ca6a0f2fae033dbf4c9d881fa318aa8d6247c66363fca",
+        "src/main/webapp/app/account/password/password.service.ts": "518c89672660bfa3955fce3a4884c0020e815a07fc93c710fe69150573682a55",
+        "src/main/webapp/app/account/password-reset/finish/password-reset-finish.component.html": "983fbafc303a4d4e9317ea8ff2674dc8a004412422afdcd96d13559f39586e81",
+        "src/main/webapp/app/account/password-reset/finish/password-reset-finish.component.spec.ts": "e4eb71eb0c0ad923aae37292fb4506eb20a36387492d4025ca3925db7ec1d3d3",
+        "src/main/webapp/app/account/password-reset/finish/password-reset-finish.component.ts": "c001b1cb0e752df652d835fc14ce9ee76887605153b4b626e5769f77ff4f64de",
+        "src/main/webapp/app/account/password-reset/finish/password-reset-finish.route.ts": "1e3999dd3eefbde692b2dd5b278848ff719378582f898149319807c40c8734bc",
+        "src/main/webapp/app/account/password-reset/finish/password-reset-finish.service.spec.ts": "2bf17319a897f335dd546a79d0b6035083b9ec3d7396cd0af1ced7513a04499f",
+        "src/main/webapp/app/account/password-reset/finish/password-reset-finish.service.ts": "51f955358a09bac248c90b9106547aaf57bc9360924314282e4386b499ce414b",
+        "src/main/webapp/app/account/password-reset/init/password-reset-init.component.html": "2533640e94dca0283ff1ca432be75bfd3700181e50d40a64376ef05b1b2ca531",
+        "src/main/webapp/app/account/password-reset/init/password-reset-init.component.spec.ts": "7930c992f0a7fab2574d9550aca3669e4713bccfe3d89135cd4a0322cd7e9738",
+        "src/main/webapp/app/account/password-reset/init/password-reset-init.component.ts": "04274fa907267c07bc1090ae87401003487e62780c32af098f9cef7f7cf5ff80",
+        "src/main/webapp/app/account/password-reset/init/password-reset-init.route.ts": "d0bbf00e432a464b396085ed3ca095aa8fbb87e23e4b5b3c72a2601c0c0a81f5",
+        "src/main/webapp/app/account/password-reset/init/password-reset-init.service.spec.ts": "0d936225c2b139637e70e93b56d94acfd6dd84fc52e590f75797b5fab675eeb1",
+        "src/main/webapp/app/account/password-reset/init/password-reset-init.service.ts": "a68d4a84e4e72a955613c13e1285df6a59560d0af68f4608b6d318fe328ba054",
+        "src/main/webapp/app/account/register/register.component.html": "d6dff652e98448f31ade36604661660753de78c3ffb90bb88ac1fc7c5f7c1366",
+        "src/main/webapp/app/account/register/register.component.spec.ts": "01e8d5ee7696dc59c3c799084c7b7cab62a12d36d8c03d3f50891f8cd180931c",
+        "src/main/webapp/app/account/register/register.component.ts": "321df44eeb811dd0fc757d507fae2139360ad7dbfa3f2ea8ab3b5898676028da",
+        "src/main/webapp/app/account/register/register.model.ts": "81062107073f8c750763a32d080c03db4e718ac5204cb971b0da49846dd21fbc",
+        "src/main/webapp/app/account/register/register.route.ts": "17e14fcd0243b1dd598ac01a0cfd60492b039b7e72781af720ef04a8aba42bce",
+        "src/main/webapp/app/account/register/register.service.spec.ts": "c883558dbd3c08f00ee613a9480aeeb454b25513895522c84cc60aa8cf5ae94f",
+        "src/main/webapp/app/account/register/register.service.ts": "3e0b46d1f354e68254f713133ad97464bdec9fe27d5590453950945410c877f2",
+        "src/main/webapp/app/account/settings/settings.component.html": "e872cecdda3f526a57154b60e8109319650988119b51d827857d65fec3e973ac",
+        "src/main/webapp/app/account/settings/settings.component.spec.ts": "2cd439dc2f38ab4a2c2d50c85d14ad8f066ec658fafa537fcb4b813d09423431",
+        "src/main/webapp/app/account/settings/settings.component.ts": "afa076c7bcead367faee4a7c0cc216c454443b021ed38779c03cda63e77b7e63",
+        "src/main/webapp/app/account/settings/settings.route.ts": "49dd60ee9e48d8ba2d3bd8e4616d0069a6a3ba93351446ac2472195484bdf28c",
+        "src/main/webapp/app/admin/admin.routes.ts": "71088b293a2a640083f849297c44b98f77c19162b807b0d06e92a9ccdea5caa0",
+        "src/main/webapp/app/admin/configuration/configuration.component.html": "d816119d260bda7d2c0bdf7cce0d2ce6d0b6a401784dce60e02d2f85c85ed1f4",
+        "src/main/webapp/app/admin/configuration/configuration.component.spec.ts": "70b96efc62c501c71a8f956009b3d182b5e00e01cb1cd8406c69b1e8d2c0c208",
+        "src/main/webapp/app/admin/configuration/configuration.component.ts": "694a61031e5f165f3ff0283e7776ff56885b75dba67290e06b53ad049a9519f6",
+        "src/main/webapp/app/admin/configuration/configuration.model.ts": "c42a1c3f1269142a0ad088ff975feb92b5cb451db0050541c93d9a963946d44b",
+        "src/main/webapp/app/admin/configuration/configuration.service.spec.ts": "14e746fb5417434dd1fb4b73b1eb8bc9d784897b506064412332f78a1bc9e104",
+        "src/main/webapp/app/admin/configuration/configuration.service.ts": "63c847615b389e1ca5db22ab706103d01e191977d5871a3558ab3648fa58d54d",
+        "src/main/webapp/app/admin/docs/docs.component.html": "4124015b5cbedeff068597990b55cd28d8eea49c218fd9d0b184b145b894102f",
+        "src/main/webapp/app/admin/docs/docs.component.scss": "a5d29075d669454dceef7d0b28f26339290561b082b0cdaf34db6b04247e5818",
+        "src/main/webapp/app/admin/docs/docs.component.ts": "402696e92a75707c888f259e635b256332f06b15a901db0b0035cdb97d554b79",
+        "src/main/webapp/app/admin/health/health.component.html": "6165d5ea1a885e6badc1c18f550c0902ec73831e66df0d6f161e7d6173e52b8e",
+        "src/main/webapp/app/admin/health/health.component.spec.ts": "3e296db799927c786c94394aadb4c74f7698043d5885725c5718e454eaa8e0d3",
+        "src/main/webapp/app/admin/health/health.component.ts": "3534a717c9fa62b962a86ad4f29adc33d924564560887b6f9a9b53ea91749edc",
+        "src/main/webapp/app/admin/health/health.model.ts": "99b0e98ea52e4aaa3bcf926b976ead1d31f8625f1325d19ca742a52db4ae2a3f",
+        "src/main/webapp/app/admin/health/health.service.spec.ts": "d8a481bd5e92c61d36370a43065a87137dc83902caa0d39bd0e165b6bb3204ea",
+        "src/main/webapp/app/admin/health/health.service.ts": "4f389dc13a7e7e364bc9d0d34638defa17abb8d416ab7fe30c7faa8bacea8f95",
+        "src/main/webapp/app/admin/health/modal/health-modal.component.html": "34cdccbb25cf5be2df8be1c5869d309f193260152a19ff09f321b2c7a9c6f4db",
+        "src/main/webapp/app/admin/health/modal/health-modal.component.spec.ts": "ddf774bf7c391045edc4a9eec4ecdfe326d3ad2bb4c5dd53925b092176dbd877",
+        "src/main/webapp/app/admin/health/modal/health-modal.component.ts": "53227878f6f39e3e601b779ee118cbb0c7dfb343187d3e524b00bcdc008a82e9",
+        "src/main/webapp/app/admin/logs/log.model.ts": "f6f9f7d295a8616d63b067fab3d7a5dd498cdbb343a3c55f4d530fbcd7bd82cf",
+        "src/main/webapp/app/admin/logs/logs.component.html": "7f2009b415582a452d58b0168b85fa1494e9f1ba7d7056434420bf2d04e47984",
+        "src/main/webapp/app/admin/logs/logs.component.spec.ts": "2d4480e0b944ae4bb340a4eda7ab7ac410d28ec7243984fec2e8f0b4cf9667a6",
+        "src/main/webapp/app/admin/logs/logs.component.ts": "34e7e0e3bef5806b87be9d5cf0a49e1b07fe8cd7c845410880bb287f5ddf9c44",
+        "src/main/webapp/app/admin/logs/logs.service.spec.ts": "8fc25524dfe862b92bdfaac441d46bbf8c8c668a6cbb9b87d8e8252ec72176d8",
+        "src/main/webapp/app/admin/logs/logs.service.ts": "4e47a8733e743b02aaee0d777675563001f6cb507bd18f1b003cf816d66ae10c",
+        "src/main/webapp/app/admin/metrics/blocks/jvm-memory/jvm-memory.component.html": "9238c6c95282b139d5f15f780fefbf0b17b548350a1e3abd5c82e6fc2269c1e0",
+        "src/main/webapp/app/admin/metrics/blocks/jvm-memory/jvm-memory.component.ts": "9f70e27f09c13ec0c640fdf92db6b5ea8c992464e3a858328b0181ba65ae186b",
+        "src/main/webapp/app/admin/metrics/blocks/jvm-threads/jvm-threads.component.html": "3669b8bcc9da2377b5a78cda07b6b6b0470ff381b874155e582b8c999a3c2f2b",
+        "src/main/webapp/app/admin/metrics/blocks/jvm-threads/jvm-threads.component.ts": "0d0c8e82afed6aebd410f2970c854bd1a4ef3b67c170a0b79e2a6e73d6bc5643",
+        "src/main/webapp/app/admin/metrics/blocks/metrics-cache/metrics-cache.component.html": "ef5bf5b501366639349843a468b803e3fc7a116e79bae38ffde2ee4a868863a5",
+        "src/main/webapp/app/admin/metrics/blocks/metrics-cache/metrics-cache.component.ts": "4142651ba540d165963e7efc7d1b5ff23a52d64062c72644c340cd60ad75f646",
+        "src/main/webapp/app/admin/metrics/blocks/metrics-datasource/metrics-datasource.component.html": "841f52ad8f0baf160516dc9300de94e19a1f11b9edeef76b2c8eef6694d5b902",
+        "src/main/webapp/app/admin/metrics/blocks/metrics-datasource/metrics-datasource.component.ts": "bada94563c9e80a734f943b4125d9e417f1fc4e519ac4d29b7935d577001fc35",
+        "src/main/webapp/app/admin/metrics/blocks/metrics-endpoints-requests/metrics-endpoints-requests.component.html": "49f3b1712a90ed6db5163b5cd78dc310f1c6ca02d9640e8128dff6f9d623a117",
+        "src/main/webapp/app/admin/metrics/blocks/metrics-endpoints-requests/metrics-endpoints-requests.component.ts": "df5021abfccb04216a5159b31b07224a467621d6ddaf53d9ad88b2f1bb7f4fde",
+        "src/main/webapp/app/admin/metrics/blocks/metrics-garbagecollector/metrics-garbagecollector.component.html": "bca962a99b4a680231f829bbaad4bc95abcd0901dd005a3884090e16490a240b",
+        "src/main/webapp/app/admin/metrics/blocks/metrics-garbagecollector/metrics-garbagecollector.component.ts": "217b5c5c37d6ae36358ed6d231fd4ee33188e7c7773dfe7ca9b26adde87ff7bf",
+        "src/main/webapp/app/admin/metrics/blocks/metrics-modal-threads/metrics-modal-threads.component.html": "edb7f1b7941dc840e0b52bb801cc54a5b02785190ed57ee93cd8a54af7415191",
+        "src/main/webapp/app/admin/metrics/blocks/metrics-modal-threads/metrics-modal-threads.component.spec.ts": "b3701bce6fe32d4a408d20c553f4fce1550f9147f9d2aeb795c26a0385964ede",
+        "src/main/webapp/app/admin/metrics/blocks/metrics-modal-threads/metrics-modal-threads.component.ts": "816245c516329cc502354e844beeb22a66c7cb3fd2bfaf6578fbf4934aec18fa",
+        "src/main/webapp/app/admin/metrics/blocks/metrics-request/metrics-request.component.html": "8de2df9b93807ae1dc327cb9d78054a327ff63c524b3d40907bda48b379c1484",
+        "src/main/webapp/app/admin/metrics/blocks/metrics-request/metrics-request.component.ts": "97869bb2aed86b2f48d69272fa93dd902d71cf0ddbe3994bcc152f0b51983f59",
+        "src/main/webapp/app/admin/metrics/blocks/metrics-system/metrics-system.component.html": "bb24f2dc94a754c99b298ed951256fd31600fdebf5258e9a5e6f7497e55061f8",
+        "src/main/webapp/app/admin/metrics/blocks/metrics-system/metrics-system.component.ts": "7d5171f366f6d0692ac08b7bd130bd059a5827d6032ecb141fba27223df0be24",
+        "src/main/webapp/app/admin/metrics/metrics.component.html": "ea933b11f8c23fffc1c995c11442607d7d0d5dc0de51194299d0824c41136f00",
+        "src/main/webapp/app/admin/metrics/metrics.component.spec.ts": "3c9058e59a8dddcc66bf8bb352b367e884ed1cb272fd6d016400791d5995f063",
+        "src/main/webapp/app/admin/metrics/metrics.component.ts": "aa284f42b6d3ea69429e3f6504b675969c52b0c65187637dc729e6612deefdcc",
+        "src/main/webapp/app/admin/metrics/metrics.model.ts": "95b9fa4eb410204cc8f31d13098acefb573c72f639024674ca6f3f81f3cf3c01",
+        "src/main/webapp/app/admin/metrics/metrics.service.spec.ts": "9ecd80085896846f52496c1c36b28c50feaf03d38c037c6090610c69bff4c7ea",
+        "src/main/webapp/app/admin/metrics/metrics.service.ts": "06e58ccff01751c60f2cf66b0bcbf2c6559432788a5ceb58a98f6460441c4d55",
+        "src/main/webapp/app/admin/user-management/delete/user-management-delete-dialog.component.html": "070eb6987c725f2777d103e7432918c80ea5391218f8a8212efdb308619ef8e3",
+        "src/main/webapp/app/admin/user-management/delete/user-management-delete-dialog.component.spec.ts": "9d85e31b5ddd265a39a880b130db5e220fe7ee7c5fcad69807ad5158e55e130e",
+        "src/main/webapp/app/admin/user-management/delete/user-management-delete-dialog.component.ts": "8461a81e0427d9f15e10af6ce44cc8f77e492c74992236e668a6f437f98d28df",
+        "src/main/webapp/app/admin/user-management/detail/user-management-detail.component.html": "76ea5310323c71efbad0d96977543282231278c512f6678e8e6664cca665e97b",
+        "src/main/webapp/app/admin/user-management/detail/user-management-detail.component.spec.ts": "a94f731da90d517445849d326da0736e1ad9e70dd53608105393749bef2e2e87",
+        "src/main/webapp/app/admin/user-management/detail/user-management-detail.component.ts": "6a8563649a228625554fcbd0c1bdfe5a967778ace414818665ede2a28712cef1",
+        "src/main/webapp/app/admin/user-management/list/user-management.component.html": "50278a51db4ba182d0d4669087ccde0da33821282ee18fc2bc4f0df41a5e4224",
+        "src/main/webapp/app/admin/user-management/list/user-management.component.spec.ts": "ada41aac93f522fddee17ce22e94f5a9635cbf74993607c5bea702733200284b",
+        "src/main/webapp/app/admin/user-management/list/user-management.component.ts": "ac30a91fadb520192a291d74447f8f36c1ed9bb9737b9334bbc952580785607e",
+        "src/main/webapp/app/admin/user-management/service/user-management.service.spec.ts": "d6f9ade98d534d61e60db660ceb17ca0f7e752b43db30490e22f17bc78cd4e5f",
+        "src/main/webapp/app/admin/user-management/service/user-management.service.ts": "ab8ef628a7db186c25f0e3a096e86a0f9069d7c6ef12636337618794b0eeaf58",
+        "src/main/webapp/app/admin/user-management/update/user-management-update.component.html": "d823c9993b3727e36b2d229be9d264acefe261c7b590d7d8b7390fb1b299a5f4",
+        "src/main/webapp/app/admin/user-management/update/user-management-update.component.spec.ts": "de7ea470d3eb1f026dcff7a7cb9ccc9febbbe4fc98938c811bec110b3f86c9be",
+        "src/main/webapp/app/admin/user-management/update/user-management-update.component.ts": "2c2fc31462632986f0a0a6babc6c240408b62b980d6dac37f2ff597b44003a12",
+        "src/main/webapp/app/admin/user-management/user-management.model.ts": "48efeceafb63dcfebcc1cec72c00407f55d67fdbfa5045ea163721d6038383cd",
+        "src/main/webapp/app/admin/user-management/user-management.route.ts": "4a9ec52d3f5a787d50087597784b78f00ac9f31ddb0db651c5e5de890dbff20e",
+        "src/main/webapp/app/app-page-title-strategy.ts": "5a91e7951afbbe7f2054b19d695bf7f770a80daa2614bc154365691debf290ed",
+        "src/main/webapp/app/app.component.ts": "4d6c470900dedbf6a42718bd8fa372427362d13ea11debe141e07a6858f3b841",
+        "src/main/webapp/app/app.config.ts": "ce01d3b7b1b628cca513dfe797b6a37cf9e8610a2ca634736cac04ffee93df20",
+        "src/main/webapp/app/app.routes.ts": "bffb5f89783591fb69d0362aec6216d87bb89bb075161b689ce8b8fc57fa8772",
+        "src/main/webapp/app/config/authority.constants.ts": "3bf02325cab36bafb0f40a5d5645d032b4306b33c03f628d3b091dc73a7ae808",
+        "src/main/webapp/app/config/datepicker-adapter.ts": "babaf9726d229b88b4d4593789cedf5a75e0a94bcd7998e440a8978bff4e64ce",
+        "src/main/webapp/app/config/dayjs.ts": "1abfc283488efa39dbeb2c789d7f2d68c6f3a58fa1d6ccf8ba1a8f553e5ebfea",
+        "src/main/webapp/app/config/error.constants.ts": "40fa44220027c0bba69064e23e76fec5a6bbd9e35e6e6979b7f11d6be7fa5077",
+        "src/main/webapp/app/config/font-awesome-icons.ts": "ab008682a9f5674a42129dea75d2ee5f051923a306be39780f886b9492a6b9e8",
+        "src/main/webapp/app/config/input.constants.ts": "fc3d9794d61093e5677c2fc3bd4a071703561100df73b3b37593289bde450474",
+        "src/main/webapp/app/config/language.constants.ts": "292b28800a63ae26da9abcabadad7dfe2959eb9dd2241d9835ff5bb72ff7fbb6",
+        "src/main/webapp/app/config/navigation.constants.ts": "e23713a08e839bab22a5d7e6caecd52899abdbd5be14ef39a1d5d8b748641692",
+        "src/main/webapp/app/config/pagination.constants.ts": "428113a42c098b67ef5e6cd3a65704217861d003f89fa0750c5a7a55f37d900b",
+        "src/main/webapp/app/config/translation.config.ts": "4e8f6b90b16bf728f94a9eaced5ebc246a413707fcede22601890b4a813b9bfd",
+        "src/main/webapp/app/config/uib-pagination.config.ts": "30aa790b6171ed504cb1069bd7af2c3348173967687ad8778e0a40bf940ce85d",
+        "src/main/webapp/app/core/auth/account.model.ts": "f264cfa02e7264a69ceba73b3a026ee4c1c7df7badd9cdd98eb723dd3534ba2c",
+        "src/main/webapp/app/core/auth/account.service.spec.ts": "562fc14a5999155742d0cf6706a7749dfa9a9821c61d6a938ad82d7d351dd307",
+        "src/main/webapp/app/core/auth/account.service.ts": "d944658cebe23c54d47e1affed2fbfc5078df93def63c0c4db7572dc6e51ae12",
+        "src/main/webapp/app/core/auth/auth-jwt.service.spec.ts": "dcb2df92b11d5a20b0f4ba47b8c8987554dd77c1c9b5b006cb4c3923aab2167f",
+        "src/main/webapp/app/core/auth/auth-jwt.service.ts": "0a2d52cef36587117a1f40d0c39a341cde832c0fe39d1d19a9b8e37e79c97c0e",
+        "src/main/webapp/app/core/auth/state-storage.service.ts": "2ceb27f9ec45802260ec18b7aceaafd516e52462b4ad43ecfc56f7c4d85165d4",
+        "src/main/webapp/app/core/auth/user-route-access.service.ts": "d6d2dcceb9f44bf85d51599a85bb0f6c718d369347912629609a2d5443fc6030",
+        "src/main/webapp/app/core/config/application-config.service.spec.ts": "7f643916f354b8c899d7c9516b6ae3cb69a8e2f538d7aca14612e2cbfe3a6aa1",
+        "src/main/webapp/app/core/config/application-config.service.ts": "91e91ea45782309b9b1fb271271dd3d692ee351a94a9c28773e1bfbca61017da",
+        "src/main/webapp/app/core/interceptor/auth-expired.interceptor.ts": "da512c6a1849986da322ceaaee07ae18df077edea35df550e3e9d7bea62bc782",
+        "src/main/webapp/app/core/interceptor/auth.interceptor.ts": "0af8438f2667c63468c731a6d64886217cb6c1b0deaac643dee7d0c754707c73",
+        "src/main/webapp/app/core/interceptor/error-handler.interceptor.ts": "0da8edf50a8a99468667d9b6c8eb006a9970411c3538d29424172feb32ba7dbe",
+        "src/main/webapp/app/core/interceptor/index.ts": "114d16d6f7858710f87224a3299551ab871833a430ec1f7c253d60ab3dd87f33",
+        "src/main/webapp/app/core/interceptor/notification.interceptor.ts": "9268d5acd4fb4b2eb814ff092a71db3c4383f23a2fbf6b40f47db27b35b01ea2",
+        "src/main/webapp/app/core/request/request-util.ts": "4c3cacd65dfb8f637c423002f29ad3198e559fedaab80cba35fdd8ca8063d615",
+        "src/main/webapp/app/core/request/request.model.ts": "bd4479aa7d57caf45aa9097916b7c897edcda1b6191e95f765070da751c0a8f6",
+        "src/main/webapp/app/core/util/alert.service.spec.ts": "f15a1627046a1956ca0a0d9d5677c6ab82dd31eaa020d79bbd8fc2c5848a4b48",
+        "src/main/webapp/app/core/util/alert.service.ts": "526b6182a3c712258f80c20d6e9e3d5e2a2f34cfb2595a564f94caf2ad165713",
+        "src/main/webapp/app/core/util/data-util.service.spec.ts": "344d1f7b524e825dbb2cc78460673d42ee05f0c857cb7652f17078a786f6b9cd",
+        "src/main/webapp/app/core/util/data-util.service.ts": "625068070063f096ad4db4789b4701fa24c975e06bae48ff0b5c349d46339164",
+        "src/main/webapp/app/core/util/event-manager.service.spec.ts": "68940d10e7ad612ea071a6542557c333d499554a727c691857bf295502a446e3",
+        "src/main/webapp/app/core/util/event-manager.service.ts": "22e406a1165587db61d4b2c62eab21ebbf6e913939c9cc2c05dec93a5fc51ba9",
+        "src/main/webapp/app/core/util/operators.spec.ts": "29bf74227746624e8ff3790ff4622138c52a915f9a831a7bd000d801fc8b3194",
+        "src/main/webapp/app/core/util/operators.ts": "8bcdd3c6c214efe20ab292f5992bcd922a1183722143f73769ec8627c26eccb0",
+        "src/main/webapp/app/core/util/parse-links.service.spec.ts": "e1b2cd36985d8c88593d0e4937d160219a71f8955af9176e681cf64e2704d51e",
+        "src/main/webapp/app/core/util/parse-links.service.ts": "56c9602ab65a30a1402234301154e9e624ec16b1b35a44fb5b77fb4d57307a46",
+        "src/main/webapp/app/entities/admin/authority/authority.model.ts": "8778caba7a1444f27112a6db845cd8d3da5d6d696799ce89a16ffccef33311af",
+        "src/main/webapp/app/entities/admin/authority/authority.routes.ts": "8b5bd154a6e422b478949647a3533772920beff02dbdd380661e3e294b7c1a85",
+        "src/main/webapp/app/entities/admin/authority/authority.test-samples.ts": "8c61f8f3457df315ec9bd92c215eef6da4867fc5627a232edf14992f8d75c743",
+        "src/main/webapp/app/entities/admin/authority/delete/authority-delete-dialog.component.html": "3b726ada6dde4971df4ccdf01c54e96252a274cc3df45ed01713d5b9f6cd7c17",
+        "src/main/webapp/app/entities/admin/authority/delete/authority-delete-dialog.component.spec.ts": "1271e9c876a6462d821d93219c4f14c0125bf0567fc8ba0e6eb96f922d8cf1ff",
+        "src/main/webapp/app/entities/admin/authority/delete/authority-delete-dialog.component.ts": "008d5836d6914ba3520b035278e19c84defdeb931fb264bd11cc63b76309abc1",
+        "src/main/webapp/app/entities/admin/authority/detail/authority-detail.component.html": "297eab09d29bcd62ae7372b6eae17ba942c95142f4a8a890195664737356575d",
+        "src/main/webapp/app/entities/admin/authority/detail/authority-detail.component.spec.ts": "5177d3e1a185ca239a4865baf85d1b73a0fcb4db5f77b21922a47a997d1ea395",
+        "src/main/webapp/app/entities/admin/authority/detail/authority-detail.component.ts": "50ff8c7b951a49406ce43da2b042dac19f7febfcf877f0389d93b3461f6f3ece",
+        "src/main/webapp/app/entities/admin/authority/list/authority.component.html": "71fec0370fe6d7ba87fd747c94c742f1c05fb38be853cc6b942b887e553fac83",
+        "src/main/webapp/app/entities/admin/authority/list/authority.component.spec.ts": "503911587cb66e3fb19079cffa6c4b04e3ac9bc9f429cd1d58c1a63d8b60d6e7",
+        "src/main/webapp/app/entities/admin/authority/list/authority.component.ts": "64e2d57ad94bdc816da32101bd7fc1dd1a81d2a95047e96c96aa32f267cee43f",
+        "src/main/webapp/app/entities/admin/authority/route/authority-routing-resolve.service.spec.ts": "8bc607d7e6cbddc169c11e2f1252b0fd9dd93186545b981ad64a9cb15235b874",
+        "src/main/webapp/app/entities/admin/authority/route/authority-routing-resolve.service.ts": "ac8fb43466f38ef3aa0da3bb4a5d99712336d3c518403155d9191ef6120e8920",
+        "src/main/webapp/app/entities/admin/authority/service/authority.service.spec.ts": "cee0a98b3cc7a36927516bdf6e74341372f78b3e3467e1f6cfb16b9fecc7195a",
+        "src/main/webapp/app/entities/admin/authority/service/authority.service.ts": "0e00492309c818d3956571dca5d1029785ffbdfca288444ada552a5f2325186e",
+        "src/main/webapp/app/entities/admin/authority/update/authority-form.service.spec.ts": "9ccb7bf8b198dd0f049ca2ae55cd780ec0a9911ed82328c5d5e99168b3b914c0",
+        "src/main/webapp/app/entities/admin/authority/update/authority-form.service.ts": "149d0494fa8ecfb8ddea3eb81d09bf026a8723e1682180bad1e639c29070ec02",
+        "src/main/webapp/app/entities/admin/authority/update/authority-update.component.html": "232f8a7802deadd5b736f1b06217b2cd70912b69858260d81196f736900c8370",
+        "src/main/webapp/app/entities/admin/authority/update/authority-update.component.spec.ts": "7e41c7d0e5cba2e90c8417a46b8b0b5bf92400d58fa22aa92f04603edc4d010e",
+        "src/main/webapp/app/entities/admin/authority/update/authority-update.component.ts": "5db84097f628723d906dee77a21122265250cc9e748cc0a858e1aff09aa9ed93",
+        "src/main/webapp/app/entities/bank-account/bank-account.model.ts": "4510bcc2afc23cbc7f820f5a40e3b8a025de13fd397ee149217b0d7998df3964",
+        "src/main/webapp/app/entities/bank-account/bank-account.routes.ts": "3e401af411b6efd0b1f578d9ce6e84e72dc4e93839dfd50476d1f6eb5b8f59ee",
+        "src/main/webapp/app/entities/bank-account/bank-account.test-samples.ts": "be6164ac3bf63fb78647114a2d5a45116fdc75041402858b305bd8e6bac4a1b4",
+        "src/main/webapp/app/entities/bank-account/delete/bank-account-delete-dialog.component.html": "ea9c49393492309acd52072b456bafe4be5facfcb056de3c080cd1764c4aa8d8",
+        "src/main/webapp/app/entities/bank-account/delete/bank-account-delete-dialog.component.spec.ts": "e27d17871ddf9032a1e6cf1f28563a4a443898d6f49deb1fc0332200a27e8bc8",
+        "src/main/webapp/app/entities/bank-account/delete/bank-account-delete-dialog.component.ts": "0b6a3ece88b02a7a4e0cecdaf718f44e2258d07a53c970480d934b91109ed90e",
+        "src/main/webapp/app/entities/bank-account/detail/bank-account-detail.component.html": "2b93b35327a3203712f843dae1beabd94901760d000a01018861ec0ae576cd53",
+        "src/main/webapp/app/entities/bank-account/detail/bank-account-detail.component.spec.ts": "07d0c044a7d688b17445bd6d59ab67714f302f138f82d83a8a066a02e48a4bc2",
+        "src/main/webapp/app/entities/bank-account/detail/bank-account-detail.component.ts": "7c3c7f586bed7b263c3537638d59550e6f797b1a0f4c1e93afe488ab4e58acbd",
+        "src/main/webapp/app/entities/bank-account/list/bank-account.component.html": "fcb6fc361336c938d3529e35917cc68e18e77f287f4cce5b884a1aaa775512cf",
+        "src/main/webapp/app/entities/bank-account/list/bank-account.component.spec.ts": "9c5d06721a093c320cc6c25ea07701a4e719849f03a85f9d59984b93e540eea6",
+        "src/main/webapp/app/entities/bank-account/list/bank-account.component.ts": "7466fb0f51c5f37dcc0b1fc98a7e185cf2f144e0a2d13911c398502fe68504de",
+        "src/main/webapp/app/entities/bank-account/route/bank-account-routing-resolve.service.spec.ts": "1fda1cc9c7a0fb018fb818449ea754d826fa9f377973a20a74cf88423d2d2d42",
+        "src/main/webapp/app/entities/bank-account/route/bank-account-routing-resolve.service.ts": "73a62411880bce40c72d527b5eb070d7dde36515b8bb4b48f9a4456f073a9e1e",
+        "src/main/webapp/app/entities/bank-account/service/bank-account.service.spec.ts": "6427f1a929e68b42e8395c470da6e9be82409ab98b1b94f3e98b5c545cfb37be",
+        "src/main/webapp/app/entities/bank-account/service/bank-account.service.ts": "642530bb1e788ef7d84dd5d6b1ff5f9567833f8b71462f8e16af80215ac24e71",
+        "src/main/webapp/app/entities/bank-account/update/bank-account-form.service.spec.ts": "7833cf3bfc45c190b7f2a5ed6f2b51bd8b322245e2035d961b1aceb4264779e6",
+        "src/main/webapp/app/entities/bank-account/update/bank-account-form.service.ts": "522c4358830ea1c25d5eaaf310f497c4b0190a1fdf3055a08dc32b05fcbd7db7",
+        "src/main/webapp/app/entities/bank-account/update/bank-account-update.component.html": "03f82fe7f52b4c9d8d55f33791a441cf6bae471ef34f4ffcca228bb8ae84f421",
+        "src/main/webapp/app/entities/bank-account/update/bank-account-update.component.spec.ts": "8cb017f1f15d86e19762e3755939e35db885c850b1a4ac9470689a595dd03e50",
+        "src/main/webapp/app/entities/bank-account/update/bank-account-update.component.ts": "8b8dc5b7d844b7f0c8ef11039cf567a18a40b184698a3c111fc2ded12b09705b",
+        "src/main/webapp/app/entities/entity-navbar-items.ts": "439f94167e7703e21370e4be8a7de8aa23f659927c1c20a6ba8d8f8433f3be0b",
+        "src/main/webapp/app/entities/entity.routes.ts": "77acb064903bc8dc4e1857d81d21b0a050e6ce3e25195529d1b740e308952147",
+        "src/main/webapp/app/entities/label/delete/label-delete-dialog.component.html": "a8054565a6846a2f79962f6ae2a1c915213445bda6d747162447239facf926bf",
+        "src/main/webapp/app/entities/label/delete/label-delete-dialog.component.spec.ts": "fd1f731a68964456515aab710d45b3dd72116f1a6a38176e7278d2e11b2a9765",
+        "src/main/webapp/app/entities/label/delete/label-delete-dialog.component.ts": "a85dd26effa61f9994ee366890d50917c300d77361cf90fd26da88775cb07988",
+        "src/main/webapp/app/entities/label/detail/label-detail.component.html": "679778c91ab496ad007de27d81607c4f62651c5e2a44c6738f3da513b208c5f9",
+        "src/main/webapp/app/entities/label/detail/label-detail.component.spec.ts": "70c7f1fc8a8105eb49f2ad0c5818346c59fc6cba89ff43c4b99e36d507dbfd90",
+        "src/main/webapp/app/entities/label/detail/label-detail.component.ts": "873dc8ba2fa4002e4fa912b3a433d1a052657575f9cd45f7794e4a07814aba38",
+        "src/main/webapp/app/entities/label/label.model.ts": "c3d609e5e766486684e0d721b712d4becfadd385166a0e3fc06009df9dfd9a73",
+        "src/main/webapp/app/entities/label/label.routes.ts": "9f55ee86b6355cdf9ade897c62985e9dfb69633d1458abdad9b94da72c75d546",
+        "src/main/webapp/app/entities/label/label.test-samples.ts": "7b3d457d1f6de12672c004de590e78e4470b16e89150b4c2f0c79b91e3cb03ae",
+        "src/main/webapp/app/entities/label/list/label.component.html": "0eee60bde8b038b34c6c0ce3bba85ad33055f046e51058a12382741af03c4481",
+        "src/main/webapp/app/entities/label/list/label.component.spec.ts": "6b3113aaee6bd88f08f9f181ac76818e2542604f833d4ed8c898ecc0ae59b525",
+        "src/main/webapp/app/entities/label/list/label.component.ts": "9f894681f239706e655d2c477099999624938defc335aae75756d6be84d1a035",
+        "src/main/webapp/app/entities/label/route/label-routing-resolve.service.spec.ts": "9e482a250e593b30bd55718e7140bb4c300bf51371eab35aaa8a73907d3793e7",
+        "src/main/webapp/app/entities/label/route/label-routing-resolve.service.ts": "9fc85e84f381dc24965a420ae7b2de636d2bf8821a0aaeb1be8b1782e1acd81f",
+        "src/main/webapp/app/entities/label/service/label.service.spec.ts": "16f9787a1ae3bc3a5afe1e0ae3afec69b84e8e16a0410d3992b3b03a5eb076a1",
+        "src/main/webapp/app/entities/label/service/label.service.ts": "32e115af0b49ba8c412f8a615ee82ed0ff277da4c03d71fdbfb48925655fbb9a",
+        "src/main/webapp/app/entities/label/update/label-form.service.spec.ts": "d72deef7f34bd2e867d654b07a7473ceedef0fbd6e1b3c07712e11b4b83a6550",
+        "src/main/webapp/app/entities/label/update/label-form.service.ts": "c86fef31e5e9d72d3f01490570dc1cde8eb0c493413f25c643f91e0c5af7e0e3",
+        "src/main/webapp/app/entities/label/update/label-update.component.html": "0bf2ad764b60af6dcfe7601523f22c577893f5d1b97bf8cf5ceecd5abf499df2",
+        "src/main/webapp/app/entities/label/update/label-update.component.spec.ts": "0994ecddd3db958fc55c01e207160d61d28d85ead5d2fdb3d7b3bb15ada538c1",
+        "src/main/webapp/app/entities/label/update/label-update.component.ts": "712c612b86daf8ceaf0c72278c4165c41cc1ddbd1fcf9d877bd3b490731ca7da",
+        "src/main/webapp/app/entities/operation/delete/operation-delete-dialog.component.html": "c9645b1b259c7f857a6a98a4d324a5f0cd2a81aa10f23672bbc9b5e2ac27387c",
+        "src/main/webapp/app/entities/operation/delete/operation-delete-dialog.component.spec.ts": "7a34b4f4f16221b515e7f2120c1de832ad678d2c88502b2504766206ea004c46",
+        "src/main/webapp/app/entities/operation/delete/operation-delete-dialog.component.ts": "d5a504b043c8aae360ea04a90c47423c427b3e4e6f4a9d134ede9685d240342c",
+        "src/main/webapp/app/entities/operation/detail/operation-detail.component.html": "30777bff2a55b4157f0803cdd347b15cf0a3f15a8fbfca626d2a4c55ebf591dd",
+        "src/main/webapp/app/entities/operation/detail/operation-detail.component.spec.ts": "7952925b4fde34b45434793f8c2b239fa6518d7e8bbce19116749c42fa77f4f7",
+        "src/main/webapp/app/entities/operation/detail/operation-detail.component.ts": "3e97d46e12d55bfef503e36c24caf49f0263598f74d916d88b2920b8a2d1e5aa",
+        "src/main/webapp/app/entities/operation/list/operation.component.html": "7f25c72af8937a8d34b0bb8a659b557180e0da5a1c070d75cff453c5adf1575d",
+        "src/main/webapp/app/entities/operation/list/operation.component.spec.ts": "c70fb341a5edab9bff6c6669f32e6f4da4f5a65ddf0b115e0ec88edf0ed1a838",
+        "src/main/webapp/app/entities/operation/list/operation.component.ts": "525f82eb5a6096734db856d411235b54521ba328cd3beca96293919dd55966fe",
+        "src/main/webapp/app/entities/operation/operation.model.ts": "8598081cd530fd57bb10836c0d42ea7a91c6ef891a26f06a824a398759e7fbe3",
+        "src/main/webapp/app/entities/operation/operation.routes.ts": "574e59045c27d19b96fb6dac19500bb4f70f66c0f12d0c4ba9920c48392a6553",
+        "src/main/webapp/app/entities/operation/operation.test-samples.ts": "88ad04425067b60edbba4529990b80a4fd2973d61be29fd2d77ebd7d7469340b",
+        "src/main/webapp/app/entities/operation/route/operation-routing-resolve.service.spec.ts": "2924feccf1b34838bb968e54f5fa3f72ab4fb6bb355f361f2b8498495dc69c2c",
+        "src/main/webapp/app/entities/operation/route/operation-routing-resolve.service.ts": "6eace2be1a2ba3fb21a8fdb7cabc44916dd91b15aeabcfc1b2798aa9c08fb2a8",
+        "src/main/webapp/app/entities/operation/service/operation.service.spec.ts": "5aeaf5c94b70926ab046ff136093fce8d739925ca3c55fd796d6272d6b398fee",
+        "src/main/webapp/app/entities/operation/service/operation.service.ts": "6f48de104c6c3b3c7381f717a5c9505d69258db2a0278fb06a57f51e74c42137",
+        "src/main/webapp/app/entities/operation/update/operation-form.service.spec.ts": "490666ba5d146f342a83bf12b49df54cb199d5a4ce06908b72e2f92bbdcddd17",
+        "src/main/webapp/app/entities/operation/update/operation-form.service.ts": "3c657b2dbb545c3e676427b65d0a87e3a020ca86bc50f62de1c2e26f55347112",
+        "src/main/webapp/app/entities/operation/update/operation-update.component.html": "5d08c3b0fbd4374c8d8006a84ca24aecff75dd5ffc6dfb56aff7b4b7f54d38ff",
+        "src/main/webapp/app/entities/operation/update/operation-update.component.spec.ts": "b65751902d9a2579f4bf29853e995ab674038dff6fda570ff6448ebfd75936c8",
+        "src/main/webapp/app/entities/operation/update/operation-update.component.ts": "8938fd71b5199d4a8b428453cfa5b2b45b8f0b3a70dee206abda74af28fe1d78",
+        "src/main/webapp/app/entities/user/service/user.service.spec.ts": "c4301af2f527a26cdef30bebc8b21f08ec5cc5ff2d9f31f9993f935615d5d526",
+        "src/main/webapp/app/entities/user/service/user.service.ts": "2715fd4b0ceef376570433c3f09c31f5e80224e6bcc26df58621774c676b0eac",
+        "src/main/webapp/app/entities/user/user.model.ts": "a1f2dac065f0d69c8f753e3a5c5aae05f1575193b583c9c492fb16bfe0e3c896",
+        "src/main/webapp/app/entities/user/user.test-samples.ts": "6cd618ff0473ea4e19d0240901717efa57226c0b66672451fd2856b97b3299a3",
+        "src/main/webapp/app/home/home.component.html": "93b77f0f841bb1d6c56b4317f687d096e8d01d3bdbc685b12ed20f9659b6386e",
+        "src/main/webapp/app/home/home.component.scss": "6bc33f64094995385f4fe9e78d4a6471d9152f9b20498fa9aa29cee994d0303f",
+        "src/main/webapp/app/home/home.component.spec.ts": "aa5bb94ed628500d25470282169dbcbef6ffe4b340e6541131dd4504a28f5c8f",
+        "src/main/webapp/app/home/home.component.ts": "be35448c035881f4b98cd35fc525e82159971e71e78053136bf6ccd444d5e233",
+        "src/main/webapp/app/layouts/error/error.component.html": "784c3de69ec815fe972bdf429f7ce76a07a316816db26a4534a2a3230d8a5f24",
+        "src/main/webapp/app/layouts/error/error.component.ts": "434b546d8be094a0dba9e4bf5ed8a0a3eadc993463138863915850b420bd0eb9",
+        "src/main/webapp/app/layouts/error/error.route.ts": "b2978ff38ebd5c393ccc1e3910979dc5c0bf5295c84e83b3e7e6314950c4ac59",
+        "src/main/webapp/app/layouts/footer/footer.component.html": "189f41721b97a7243b545bd5131cd97fc45ff87ede55b2532b1874a53a01c9fc",
+        "src/main/webapp/app/layouts/footer/footer.component.ts": "8d4fffc32c62838777df9c42c270b4b6f285ae574a09ef7772b13c011a09db34",
+        "src/main/webapp/app/layouts/main/main.component.html": "5f9c4ca425b287af0df857934cf755bf9c098ca8aedf6bc3b3333d4391cb7dbe",
+        "src/main/webapp/app/layouts/main/main.component.spec.ts": "66cd2776f22def77bcff42c3d43956810b002436557275acfa175f2f556836bb",
+        "src/main/webapp/app/layouts/main/main.component.ts": "1ec220c3b257712b4da9c8c6a6d7fe4a2f4522a9fd817d8a55228847cfedc805",
+        "src/main/webapp/app/layouts/navbar/active-menu.directive.ts": "e319c28a8a4f659f8316c7e234b2d603e29cae44ed47dc87c7034289b1396350",
+        "src/main/webapp/app/layouts/navbar/navbar-item.model.d.ts": "96c48ebf86fe5ac224e2271e2b362a675907d8509f8498e2e1c06dcf4f00c5b1",
+        "src/main/webapp/app/layouts/navbar/navbar.component.html": "fc1650c542a4c4cfa6023827b6d35add0bf35cfc5d3bbb582cb104f6a949878d",
+        "src/main/webapp/app/layouts/navbar/navbar.component.scss": "c285270be0f1b9cba327816ef0c6b3cf843e97335f2277773e64bb1325ff51fd",
+        "src/main/webapp/app/layouts/navbar/navbar.component.spec.ts": "2093ee39cf58d596c589048a8d96be9a7bc76f3013f87fb401ea58bc8f0135a6",
+        "src/main/webapp/app/layouts/navbar/navbar.component.ts": "3add23434b93dfbd2a5d1738eaf6c1b9d754cd6156a63e432b0a00b68780200c",
+        "src/main/webapp/app/layouts/profiles/page-ribbon.component.scss": "3d82796ad0f375d702c0474af82020a72604d439b9bb280cd61d97432e60f8e5",
+        "src/main/webapp/app/layouts/profiles/page-ribbon.component.spec.ts": "3788de5a0a0f6789e1d5aa23ddc4f68bf0df8ae7cc178526055c42e05ea9b44e",
+        "src/main/webapp/app/layouts/profiles/page-ribbon.component.ts": "8fb44ad4fc457286dacd1e7af90f74567bb5d3ace0cb097accf557eab5aae30e",
+        "src/main/webapp/app/layouts/profiles/profile-info.model.ts": "c9d074b29d61e8197779d504b268ff076e82aadfce88df9a4981c732aed2df05",
+        "src/main/webapp/app/layouts/profiles/profile.service.ts": "e5a8c0e9a4822154e39e964eaf72b13ed4b0027ce44a710f7a5d704d4d6ccca1",
+        "src/main/webapp/app/login/login.component.html": "d3ee276f9c46527879f3d725a8a9dbfd0a44126ad1cd63e207465f896e7ff92e",
+        "src/main/webapp/app/login/login.component.spec.ts": "186a07366ea2368b62c6b98c9d0ad01756149172767c86551b0396a219e31501",
+        "src/main/webapp/app/login/login.component.ts": "f5a5193970a65d55b0da57cc5135a76cce7c240b0495ceb89b068b735f17af76",
+        "src/main/webapp/app/login/login.model.ts": "a99cac191dfe52449c8116af01c7dd54f2160f27c05cb1b3f6e524949ecbdda9",
+        "src/main/webapp/app/login/login.service.ts": "1769032f19de59a2c732ee60eeb66e6536033d6eeaf424ccd2ccc3cbede70b6b",
+        "src/main/webapp/app/shared/alert/alert-error.component.html": "fefe16adbdda76462373371f3619ed3f9348361a6dcdb5102c8b731024bf0a67",
+        "src/main/webapp/app/shared/alert/alert-error.component.spec.ts": "945488321315c2067b9d7fad3c1e4aaa26f05d4296532da31be297b589a3266f",
+        "src/main/webapp/app/shared/alert/alert-error.component.ts": "a3fb3927e3d1901eba98f73fb1979ad0c6f4ac1d64b1d4de6c9855efc9129299",
+        "src/main/webapp/app/shared/alert/alert-error.model.ts": "6220abd07f080243d8433a3a9570a53fa5092704f7e21a9ce487b6ab8225d53b",
+        "src/main/webapp/app/shared/alert/alert.component.html": "fefe16adbdda76462373371f3619ed3f9348361a6dcdb5102c8b731024bf0a67",
+        "src/main/webapp/app/shared/alert/alert.component.spec.ts": "f32f5fc91a946d38054b63cc6b4bc177aee4a4a8151c2e1421811ea23d35c0e8",
+        "src/main/webapp/app/shared/alert/alert.component.ts": "18bda3d8f64dc2ce4700f7da3ec27dc82e2c0a3d726be51ac9ee88d93dd85675",
+        "src/main/webapp/app/shared/auth/has-any-authority.directive.spec.ts": "569d9a42540f1a7ae950fb74f3c445c3e714f1b9172a114a77b097997b327993",
+        "src/main/webapp/app/shared/auth/has-any-authority.directive.ts": "af4fc2301bc8aef89cd5c8e3b2978ddafaaaeee2d05644ad598a37ee53f07104",
+        "src/main/webapp/app/shared/date/duration.pipe.ts": "ec94743fc08d215b5b8c533bda5bb1df9707d09a8b4ad5f1a4cc68caffeeccee",
+        "src/main/webapp/app/shared/date/format-medium-date.pipe.spec.ts": "034deebb7fda729f0831a22fa3978fa311f876e9d8873e81633e4c1017cdfeab",
+        "src/main/webapp/app/shared/date/format-medium-date.pipe.ts": "3646dd3c92a2cffb0e373641a765011b364ce6973655aa14e6fd82ee2ff943c7",
+        "src/main/webapp/app/shared/date/format-medium-datetime.pipe.spec.ts": "fd3f939fa7ed798faa07715f95afda3dd3a9ea1b17862c5c76d0864faea81eb4",
+        "src/main/webapp/app/shared/date/format-medium-datetime.pipe.ts": "4e28ebf47fc7d66bbcb24e0d9aec57760391aa7a171b1da08ea71eda47711d22",
+        "src/main/webapp/app/shared/date/index.ts": "ab17326ee5383343bf930886cb1cedf6620030980ff06531930bf42d04d31cc6",
+        "src/main/webapp/app/shared/filter/filter.component.html": "aa223e6541be1877a5f657f3a2014d771bc2df02fdaf6da203fdf489d3e736c8",
+        "src/main/webapp/app/shared/filter/filter.component.ts": "20e7cc47cfbd77cc837f05ae212c27de5ab713e4cf2199eb42a4900fc2f00663",
+        "src/main/webapp/app/shared/filter/filter.model.spec.ts": "227d79fb238ddca09eaaccda38427691c503b3048145696a8825101966334706",
+        "src/main/webapp/app/shared/filter/filter.model.ts": "8822e8924a4602dc551a59bba45c01dd507708228c50afd3c4b92c30a4b676b6",
+        "src/main/webapp/app/shared/filter/index.ts": "7454d69f422409660cb4b033eb985ebc357bb97cc7ee2501739fbbfe3de737e4",
+        "src/main/webapp/app/shared/language/find-language-from-key.pipe.ts": "34ee713ba870e17c1b8b32c5399b811660731bfceeaa29c2fad72591821686d1",
+        "src/main/webapp/app/shared/language/index.ts": "1b4cc24305d58efb1489c37b6a0bc28fca263473e5222297c137db60e1c65971",
+        "src/main/webapp/app/shared/language/translate.directive.spec.ts": "aaaa81470be473cf9ff2cde8849ecd230c5282842dd64f8b26f75c7dab03f14c",
+        "src/main/webapp/app/shared/language/translate.directive.ts": "d6e805fb7606e2b6799d7d83a602d9687d5250c186ebbca36c4477aec7a2a182",
+        "src/main/webapp/app/shared/language/translation.module.ts": "54cc167dc12047204d6a04611e347633b71fa30044a6c4b23b6e4510386d929c",
+        "src/main/webapp/app/shared/pagination/index.ts": "55438c2f868e0613dfea7172dc4d25d72f1f2bf43affa9178b4f1ff3d9548964",
+        "src/main/webapp/app/shared/pagination/item-count.component.spec.ts": "91b0419ecd89fa8da5f3b3f27d93be818aea83f4c54f07bf5737b558fccc083f",
+        "src/main/webapp/app/shared/pagination/item-count.component.ts": "b1ee70c0142f258c5e079788204576f585cda6cfb565f48d70b4f9eca95b0ea8",
+        "src/main/webapp/app/shared/shared.module.ts": "b7c040a29987e788204ff2937384c4128e1fbee197cca78d6f15e0d5d32d4e81",
+        "src/main/webapp/app/shared/sort/index.ts": "507d944522ed1c5215a569e5f68262513445416cb8354deddb3a6b7d997f798e",
+        "src/main/webapp/app/shared/sort/sort-by.directive.spec.ts": "498a12a7c6b17124cf508c53cb5efb71023111dd97d85bf01d461a1bbefa1f1d",
+        "src/main/webapp/app/shared/sort/sort-by.directive.ts": "7dd29788a6412864eb8f7df70a0991d95768fac51e14828cdd034685d10d73e8",
+        "src/main/webapp/app/shared/sort/sort-state.ts": "195b49187dda0ca7c5a390d81755993ff69ae3725a35f26cbdf0c4cbb94ca5e4",
+        "src/main/webapp/app/shared/sort/sort.directive.spec.ts": "f234466d79246d5bc0821afedb6ebb53702670d08735a5080299355c8cefa246",
+        "src/main/webapp/app/shared/sort/sort.directive.ts": "65697615f550ad31dafedc2b8acfbb19a2cc56e8e7671cebc73b325f5a6deac1",
+        "src/main/webapp/app/shared/sort/sort.service.spec.ts": "3333aedb37cb3f69e925f24757476ee5a529fa47023f7214111159c095aeb711",
+        "src/main/webapp/app/shared/sort/sort.service.ts": "e7f0f1d1a4671d9f994c36333b6ee00c809628d8b3cd01c3afe46ddaf256d67d",
+        "src/main/webapp/bootstrap.ts": "cc0999d0224f69cf9e9d2b6b409bdcc065805be74c3fa4226d5ed971615bd7a0",
+        "src/main/webapp/content/css/loading.css": "3dd3ac00a0a42b979f66a4b40bd7546a67bf9850067f6ad3dab3d52c57bc0598",
+        "src/main/webapp/content/images/jhipster_family_member_0.svg": "18ed58edd4bcc324ef886d5674f4548ef8d82937a205d43216f08815c18ca8e2",
+        "src/main/webapp/content/images/jhipster_family_member_0_head-192.png": "baab05deaf96210f1558e3f6ee7c19de2e72201f72a42bf843228d337d1e3280",
+        "src/main/webapp/content/images/jhipster_family_member_0_head-256.png": "c67519e69afa8625a6ad6ad8d0d91cac19f2395d2ac623f31f9cba97217572c9",
+        "src/main/webapp/content/images/jhipster_family_member_0_head-384.png": "0501b7d383e7310b58ed2fe2906c34c496e5b9bb8b5aa90ce3a65de1f9999c6f",
+        "src/main/webapp/content/images/jhipster_family_member_0_head-512.png": "50248079102100ffe93a696f1bf4b4fd9cbc56411d57b300c4ef42f4b1ee4c64",
+        "src/main/webapp/content/images/jhipster_family_member_1.svg": "e25aec239170e88a890e3c0ab1e63a78c47a2afc33fb61ae36fe90546ce5f422",
+        "src/main/webapp/content/images/jhipster_family_member_1_head-192.png": "ac3d4b16640c0844049c5270b5f489c0c7ad14947dffa1a384b84a052ca55814",
+        "src/main/webapp/content/images/jhipster_family_member_1_head-256.png": "93314e17529ea3fbf527a486c015b3c4742bbf71032782b5530b83dc76924e09",
+        "src/main/webapp/content/images/jhipster_family_member_1_head-384.png": "48a13418fdc488e705951430c42ef6012cb16cac835223a8fcfa7495724e1da3",
+        "src/main/webapp/content/images/jhipster_family_member_1_head-512.png": "91fb65773c9c5572b6a466891d3344a669a82ea6f7aa530b42430e1b5d36d5e7",
+        "src/main/webapp/content/images/jhipster_family_member_2.svg": "f9b847a95e3dde4bca984227f9d623d312c3462d030dedf62533b3577c76b2c3",
+        "src/main/webapp/content/images/jhipster_family_member_2_head-192.png": "dab4a802f999f84bc5f85498196acf7de99712ec55720dad8bec0f07e1845770",
+        "src/main/webapp/content/images/jhipster_family_member_2_head-256.png": "0d7a336ea1bc9f49d5ef73d58b56a7e3f4e6a6f69aaa18e9f6d41910895b5835",
+        "src/main/webapp/content/images/jhipster_family_member_2_head-384.png": "605022b738dc2a2baac90c952dd6f9b2ab6281f4f8353955bce4d7e8a6d5077a",
+        "src/main/webapp/content/images/jhipster_family_member_2_head-512.png": "bf42898b57624bd12c664ffea4e3ee8da3ad5987dc46c4adc705e42048332407",
+        "src/main/webapp/content/images/jhipster_family_member_3.svg": "2b068c86012ace45ced6d85ab6a3ed74c699e7caabda5a3bbb522cc8d58ad68b",
+        "src/main/webapp/content/images/jhipster_family_member_3_head-192.png": "ee9a358d7f168ca0cb85cb71df0d92f1719dc48169c32c1f469575101ad2d5b1",
+        "src/main/webapp/content/images/jhipster_family_member_3_head-256.png": "97c29382ee672762dbda763fc6f6d65df13848778bf44d4ee468c6332f61bee8",
+        "src/main/webapp/content/images/jhipster_family_member_3_head-384.png": "0ee7ac05310006b97fb6e89d824c2cabc662d895b72519bf877693a7139fa7a5",
+        "src/main/webapp/content/images/jhipster_family_member_3_head-512.png": "2b9ae26f01cccf8dc6aa9d3c3f2838efa72f7170b1af40980fb8ddc03a989586",
+        "src/main/webapp/content/images/logo-jhipster.png": "3739ed3988e21170422b67e73b0585919df52f5782012c057163b63af3e6bdcc",
+        "src/main/webapp/content/scss/_bootstrap-variables.scss": "e91659e8936f39915235fbf421acd09511fae7ec733c4e648a19fa8132841d22",
+        "src/main/webapp/content/scss/global.scss": "f35c9e34cee3f501c84195f985237c43d31953a07dbef0574d645178e26e5a59",
+        "src/main/webapp/content/scss/vendor.scss": "303fcae523c848875c731b5a1d1948a3fa0b5fcd46ebeb517399a33abeaea47c",
+        "src/main/webapp/declarations.d.ts": "d80fef96dfa7bce0ae6845b32121c0fb239b85a54818ffee247d8ebd0c03f465",
+        "src/main/webapp/environments/environment.development.ts": "473005469ff69e1f1a518ae59330cfceca29e70cc4ae670f96f3063e1fa5ab7a",
+        "src/main/webapp/environments/environment.ts": "27595ceac9d3d53553d517de9bec602cde472d27c2a16cb46996944a76a4e2ef",
+        "src/main/webapp/favicon.ico": "6caeba3b5c7a7b091fab2ec1c4de2a8d48553bafb896c4c3c1c7f1e4804ab4ca",
+        "src/main/webapp/i18n/en/activate.json": "abd3ef4c4f36f5aca1274a36440c4d1295f5c86945ed90bdad7f8bd3f6bb0d54",
+        "src/main/webapp/i18n/en/adminAuthority.json": "8df8e966bbdd0518fc9e8b09ac4a54f34b410861284a5b81a67c9298975f582f",
+        "src/main/webapp/i18n/en/bankAccount.json": "f85cc86586e7f12f840000872cdcc1ca1ff6dfd40ce55498702212d5fb725234",
+        "src/main/webapp/i18n/en/configuration.json": "814e223c504cb86aa4e91daccb4efe7e9e8da0a7f7d29235ece7fffb39ed8d18",
+        "src/main/webapp/i18n/en/error.json": "5578b455df729499e584c8892c113aa44984dee75a27556f6444201d061a3732",
+        "src/main/webapp/i18n/en/global.json": "0db72a726151099d1596b3a62bce557ed31fccf6c73c37e4e70ee1b73da1fc5a",
+        "src/main/webapp/i18n/en/health.json": "c4573714598f81445c3a27791b4df4f93026189164916a20a8691da0c71df115",
+        "src/main/webapp/i18n/en/home.json": "ca5ed67a7f1adb46c3cf99bdf015fff26f89b5b4e3482af6143d064015cac9ad",
+        "src/main/webapp/i18n/en/label.json": "b7b78f61a0384690cf005f93f6040fd49ad599060aa204520cd7b989e77a9677",
+        "src/main/webapp/i18n/en/login.json": "6e1a550c560f8602f521466673c38c45c09cb75397a8f0b9b272973f5d51c2c7",
+        "src/main/webapp/i18n/en/logs.json": "cd02f642b5dc71e8a3b69e4805b56b474b40585e76366a3607418521f48d0784",
+        "src/main/webapp/i18n/en/metrics.json": "92c67328ce21e776d6dd8b88b85c26266e095b138a7eb2aaf347a838184f9649",
+        "src/main/webapp/i18n/en/operation.json": "3e913c4c3efd66ee868ed2f9ae224c6f22bb2db63ff50a1ab40ccabb3db7aafe",
+        "src/main/webapp/i18n/en/password.json": "5a0d6f8b97b36153aba2b7c0dc7bd459287765f99a6fb1de69616b1f3c329f66",
+        "src/main/webapp/i18n/en/register.json": "04fe85be411f4433bc3dc96838bbc2744a9fc0f2fb582c1b820639567dc80bfc",
+        "src/main/webapp/i18n/en/reset.json": "85154b909b092adcae012cad50aae42ed548a61f5d6da5f8f5f6fbfc5f071e66",
+        "src/main/webapp/i18n/en/sessions.json": "041ac3cac85877948614ad815d475d4489a7ab15cf34793d762c14f372124e7a",
+        "src/main/webapp/i18n/en/settings.json": "7092ed0c1e969682efb8d607ff68eaf349aeb98e3e97ed7c23f4e41fb9b093d2",
+        "src/main/webapp/i18n/en/user-management.json": "f097fdf08abab6946426c725623c85d7b4c137ff49283d083f9f1e543279fa48",
+        "src/main/webapp/index.html": "3d7ad4a1b4d10b7b6c5e43ec58c485a93fa5c09a65f47b8cf3578be7914bc3a4",
+        "src/main/webapp/main.ts": "69c08e1568f9eab9fcb64a9622dd940dc913306aa21c454dba9df4b74347c975",
+        "src/main/webapp/manifest.webapp": "1d4972ebc9ba34901ef66a911eeafc314b8024035bf421dedf1ff2975d969e1c",
+        "src/main/webapp/robots.txt": "c7efb6916db9aded66ffc6518af3e128e7ea20b08e6a9f98649fc28541f2a081",
+        "src/main/webapp/swagger-ui/index.html": "4b90a0105fc29f30ed894ccc2e8ec1ba8e3184d3f9088be323b03f4dc481ac91"
+      }
+    }
+  },
+  "scenarios": {
+    "petclinic-default": {
+      "result": "pass",
+      "seconds": 10.302,
+      "controlled_ttl_override": false,
+      "controlled_capacity_override": false,
+      "spring_cache_manager": "org.springframework.cache.caffeine.CaffeineCacheManager",
+      "spring_cache_names": [
+        "vets"
+      ],
+      "policy": {
+        "native_class": "com.github.benmanes.caffeine.cache.UnboundedLocalCache$UnboundedLocalManualCache",
+        "eviction_configured": false,
+        "expireAfterWrite_configured": false,
+        "expireAfterAccess_configured": false,
+        "expireVariably_configured": false
+      },
+      "jcache_provider_beans": {},
+      "active_profiles": [],
+      "http_health_status": 200,
+      "application_cache": {
+        "cold_queries": 1,
+        "queries_after_clear": 1,
+        "cold_sql": 2,
+        "warm_queries": 0,
+        "warm_sql": 0,
+        "same_reference": true
+      },
+      "hibernate": {
+        "second_level_enabled": false,
+        "query_cache_enabled": false
+      }
+    },
+    "jhipster-prod": {
+      "result": "pass",
+      "seconds": 16.874,
+      "controlled_ttl_override": false,
+      "controlled_capacity_override": false,
+      "spring_cache_manager": "org.springframework.cache.jcache.JCacheCacheManager",
+      "spring_cache_names": [
+        "io.github.jhipster.sample.domain.User",
+        "io.github.jhipster.sample.domain.Operation",
+        "usersByEmail",
+        "io.github.jhipster.sample.domain.Operation.labels",
+        "usersByLogin",
+        "io.github.jhipster.sample.domain.Label.operations",
+        "io.github.jhipster.sample.domain.Authority",
+        "io.github.jhipster.sample.domain.BankAccount.operations",
+        "io.github.jhipster.sample.domain.Label",
+        "io.github.jhipster.sample.domain.BankAccount",
+        "io.github.jhipster.sample.domain.User.authorities"
+      ],
+      "policy": {
+        "native_class": "org.ehcache.jsr107.Eh107Cache",
+        "expiry_policy_class": "org.ehcache.config.builders.ExpiryPolicyBuilder$TimeToLiveExpiryPolicy",
+        "creation_ttl": "PT1H",
+        "heap_entries": 1000,
+        "heap_unit": "entries"
+      },
+      "jcache_provider_beans": {
+        "jCacheCacheManager": "org.ehcache.jsr107.EhcacheCachingProvider"
+      },
+      "active_profiles": [
+        "prod"
+      ],
+      "http_health_status": 200,
+      "application_cache": {
+        "warm_sql": 0,
+        "same_reference": false,
+        "cold_queries": 1,
+        "queries_after_clear": 1,
+        "cold_sql": 1,
+        "warm_queries": 0
+      },
+      "hibernate": {
+        "second_level_enabled": true,
+        "query_cache_enabled": false,
+        "cold_sql": 1,
+        "cumulative_warm_sql": 1,
+        "hits": 1,
+        "misses": 1,
+        "orm_update_visible": true,
+        "entity_cache_manager_shared": true
+      }
+    },
+    "jhipster-short-ttl": {
+      "result": "pass",
+      "seconds": 17.125,
+      "controlled_ttl_override": true,
+      "controlled_capacity_override": true,
+      "spring_cache_manager": "org.springframework.cache.jcache.JCacheCacheManager",
+      "spring_cache_names": [
+        "io.github.jhipster.sample.domain.User",
+        "io.github.jhipster.sample.domain.Operation",
+        "usersByEmail",
+        "io.github.jhipster.sample.domain.Operation.labels",
+        "usersByLogin",
+        "io.github.jhipster.sample.domain.Label.operations",
+        "io.github.jhipster.sample.domain.Authority",
+        "io.github.jhipster.sample.domain.BankAccount.operations",
+        "io.github.jhipster.sample.domain.Label",
+        "io.github.jhipster.sample.domain.BankAccount",
+        "io.github.jhipster.sample.domain.User.authorities"
+      ],
+      "policy": {
+        "native_class": "org.ehcache.jsr107.Eh107Cache",
+        "expiry_policy_class": "org.ehcache.config.builders.ExpiryPolicyBuilder$TimeToLiveExpiryPolicy",
+        "creation_ttl": "PT1S",
+        "heap_entries": 10,
+        "heap_unit": "entries"
+      },
+      "jcache_provider_beans": {
+        "jCacheCacheManager": "org.ehcache.jsr107.EhcacheCachingProvider"
+      },
+      "active_profiles": [
+        "prod"
+      ],
+      "http_health_status": 200,
+      "short_ttl_expired": true
+    },
+    "jhipster-small-capacity": {
+      "result": "pass",
+      "seconds": 19.909,
+      "controlled_ttl_override": false,
+      "controlled_capacity_override": true,
+      "spring_cache_manager": "org.springframework.cache.jcache.JCacheCacheManager",
+      "spring_cache_names": [
+        "io.github.jhipster.sample.domain.User",
+        "io.github.jhipster.sample.domain.Operation",
+        "usersByEmail",
+        "io.github.jhipster.sample.domain.Operation.labels",
+        "usersByLogin",
+        "io.github.jhipster.sample.domain.Label.operations",
+        "io.github.jhipster.sample.domain.Authority",
+        "io.github.jhipster.sample.domain.BankAccount.operations",
+        "io.github.jhipster.sample.domain.Label",
+        "io.github.jhipster.sample.domain.BankAccount",
+        "io.github.jhipster.sample.domain.User.authorities"
+      ],
+      "policy": {
+        "native_class": "org.ehcache.jsr107.Eh107Cache",
+        "expiry_policy_class": "org.ehcache.config.builders.ExpiryPolicyBuilder$TimeToLiveExpiryPolicy",
+        "creation_ttl": "PT1H",
+        "heap_entries": 10,
+        "heap_unit": "entries"
+      },
+      "jcache_provider_beans": {
+        "jCacheCacheManager": "org.ehcache.jsr107.EhcacheCachingProvider"
+      },
+      "active_profiles": [
+        "prod"
+      ],
+      "http_health_status": 200,
+      "capacity_writes": 200,
+      "capacity_retained": 10
+    }
+  },
+  "instrumentation": [
+    "Full SpringApplication context with embedded HTTP server on loopback/random port.",
+    "External launcher, no replaced application beans or edited upstream sources.",
+    "Hibernate statistics enabled; devtools restart and Docker Compose discovery disabled.",
+    "Browser asset build omitted; Java backend/resource/compiler goals only."
+  ],
+  "accepted_migrations": 0,
+  "postgres_version": "16.15",
+  "result": "pass"
+}
