@@ -24,7 +24,7 @@ Rzeczywisty Postgres i lokalny podpisujący provider OIDC: pending → approval 
 - [x] UI logowania, pending i akceptacji.
 - [x] Testy bezpieczeństwa/integracyjne/UI/E2E i gates.
 - [x] Runbook i konfiguracja; odbiór rzeczywistego Google i produkcji jawnie osobno.
-- [ ] PR do `shape/shelfmark`.
+- [x] PR do `shape/shelfmark`: [#37](https://github.com/tswierszcz/shelfmark/pull/37).
 
 ## Wyniki weryfikacji (2026-12-02)
 
