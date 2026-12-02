@@ -4,6 +4,7 @@ import { createUser, listUsers, type User } from "../lib/users";
 import { RequireAuth } from "../lib/require-auth";
 import { Button } from "../components/button";
 import { Nav } from "../components/nav";
+import { AccessRequests } from "../components/access-requests";
 
 function UsersContent() {
   const [email, setEmail] = useState("");
@@ -58,6 +59,8 @@ function UsersContent() {
     <main className="mx-auto max-w-4xl p-6">
       <Nav />
       <h1 className="font-serif text-xl font-semibold">Users</h1>
+
+      <AccessRequests onReviewed={refreshUsers} />
 
       <section className="mt-6 rounded-lg border border-rule bg-bg-soft p-4">
         <h2 className="font-serif text-lg font-medium">Add user</h2>

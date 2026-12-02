@@ -22,6 +22,7 @@ export function renderRoute(
   { path = "/page", role, fetch = {} }: RenderRouteOptions,
 ) {
   stubFetch({
+    "/api/auth/providers": { body: { google_enabled: false } },
     "/api/me":
       role === null
         ? { status: 401 }

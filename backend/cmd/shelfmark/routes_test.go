@@ -23,7 +23,12 @@ var expectedRoles = map[string][]auth.Role{
 	"GET /healthz":                                  nil,
 	"POST /api/login":                               nil,
 	"POST /api/logout":                              nil,
-	"GET /":                                         nil,
+	"GET /api/auth/providers":                       nil,
+	"GET /api/auth/google":                          nil,
+	"GET /api/auth/google/callback":                 nil,
+	"GET /api/access-requests":                      {auth.RoleAdmin},
+	"POST /api/access-requests/{identityID}/review": {auth.RoleAdmin},
+	"GET /": nil,
 
 	"GET /api/me":                                                                      {auth.RoleAdmin, auth.RoleArchitect, auth.RoleViewer},
 	"POST /api/users":                                                                  {auth.RoleAdmin},
@@ -56,6 +61,7 @@ var expectedRoles = map[string][]auth.Role{
 // pathValues are concrete values substituted for pattern wildcards so the
 // request matches the registered route.
 var pathValues = map[string]string{
+	"{identityID}": "11111111-1111-1111-1111-111111111111",
 	"{id}":         "release-1",
 	"{uuid}":       "11111111-1111-1111-1111-111111111111",
 	"{batchID}":    "3f2b8c1e-6a4d-4e1f-9b7a-1c2d3e4f5a6b",

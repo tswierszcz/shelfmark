@@ -27,6 +27,12 @@ func SessionFromContext(ctx context.Context) (Session, bool) {
 // via SessionFromContext, and the caller's role and hashed identity are
 // recorded on the request's obs.RequestInfo for logging.
 func RequireRole(allowed ...Role) func(http.HandlerFunc) http.HandlerFunc {
+	return RequireRoleWithStore(nil, allowed...)
+}
+
+// External sessions resolve current approval/role on every request, so revocation
+// and role changes take effect without waiting for the signed cookie to expire.
+func RequireRoleWithStore(store *UsersStore, allowed ...Role) func(http.HandlerFunc) http.HandlerFunc {
 	return func(next http.HandlerFunc) http.HandlerFunc {
 		return func(w http.ResponseWriter, r *http.Request) {
 			session, err := VerifySession(r)
@@ -45,6 +51,19 @@ func RequireRole(allowed ...Role) func(http.HandlerFunc) http.HandlerFunc {
 				return
 			}
 
+			if session.ExternalIdentityID != "" {
+				if store == nil {
+					w.WriteHeader(http.StatusUnauthorized)
+					return
+				}
+				identity, err := store.ExternalIdentity(r.Context(), session.ExternalIdentityID)
+				if err != nil || identity.Status != "approved" || identity.UserEmail == "" || identity.Revision != session.ExternalIdentityVersion {
+					w.WriteHeader(http.StatusUnauthorized)
+					return
+				}
+				session.Email = identity.UserEmail
+				session.Role = identity.Role
+			}
 			permitted := false
 			for _, role := range allowed {
 				if session.Role == role {

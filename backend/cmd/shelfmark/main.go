@@ -59,6 +59,11 @@ func main() {
 		fatal("public catalog initialization failed", err)
 	}
 	usersStore := auth.NewUsersStore(pool)
+	googleConfig, err := auth.GoogleConfigFromEnv()
+	if err != nil {
+		fatal("Google login configuration invalid", err)
+	}
+	googleAuth := auth.NewGoogleAuth(googleConfig, usersStore)
 	if err := usersStore.SeedFromEnvIfEmpty(context.Background()); err != nil {
 		pool.Close()
 		fatal("auth: failed to seed accounts", err)
@@ -86,6 +91,7 @@ func main() {
 	mux := newMux(deps{
 		Pool:            pool,
 		Users:           usersStore,
+		Google:          googleAuth,
 		Catalog:         catalogStore,
 		Queue:           catalogQueue,
 		DependencyTrack: dt,
