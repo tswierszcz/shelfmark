@@ -13,6 +13,18 @@ export type Me = {
   role: "admin" | "architect" | "viewer";
 };
 
+export function useGoogleLoginEnabled(): boolean {
+  const [enabled, setEnabled] = useState(false);
+  useEffect(() => {
+    let active = true;
+    fetch("/api/auth/providers").then(async res => res.ok ? res.json() : null)
+      .then(result => { if (active) setEnabled(result?.google_enabled === true); })
+      .catch(() => { if (active) setEnabled(false); });
+    return () => { active = false; };
+  }, []);
+  return enabled;
+}
+
 export async function login(email: string, password: string): Promise<Me> {
   const res = await fetch("/api/login", {
     method: "POST",

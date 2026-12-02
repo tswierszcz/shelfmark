@@ -20,6 +20,11 @@ async function settle() {
 }
 
 describe("Home", () => {
+  test("offers reviewed demo access when Google is enabled", async () => {
+    renderRoute(Home, { path: "/", role: null, fetch: { "/api/auth/providers": { body: { google_enabled: true } } } });
+    expect((await screen.findByRole("link", { name: "Request demo access" })).getAttribute("href")).toBe("/login");
+    expect(screen.getByText(/Every account is reviewed/)).toBeTruthy();
+  });
   test("shows the landing to a visitor without a session", async () => {
     renderRoute(Home, { path: "/", role: null });
     await settle();

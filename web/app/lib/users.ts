@@ -1,5 +1,31 @@
 export type User = { email: string; role: "admin" | "architect" | "viewer" };
 
+export type AccessRequest = {
+  id: string;
+  email: string;
+  status: "pending" | "approved" | "denied" | "revoked";
+  role: User["role"] | "";
+  revision: number;
+  requested_at: string;
+  reviewed_at: string | null;
+  reviewed_by: string;
+};
+
+export async function listAccessRequests(): Promise<AccessRequest[]> {
+  const res = await fetch("/api/access-requests");
+  if (!res.ok) throw new Error(await errorMessage(res, "Failed to load access requests"));
+  return (await res.json()) ?? [];
+}
+
+export async function reviewAccess(request: AccessRequest, action: "approved" | "denied" | "revoked", role: "viewer" | "architect" = "viewer"): Promise<void> {
+  const res = await fetch(`/api/access-requests/${request.id}/review`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action, role, expected_status: request.status, expected_revision: request.revision }),
+  });
+  if (!res.ok) throw new Error(await errorMessage(res, "Failed to review access request"));
+}
+
 async function errorMessage(res: Response, fallback: string): Promise<string> {
   try {
     const body = (await res.json()) as { error?: string };

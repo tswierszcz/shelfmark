@@ -39,7 +39,7 @@ func NewUsersStore(pool *pgxpool.Pool) *UsersStore {
 // that as an error condition.
 func (s *UsersStore) GetByEmail(ctx context.Context, email string) (Account, bool, error) {
 	var account Account
-	row := s.pool.QueryRow(ctx, `SELECT password_hash, role FROM users WHERE email = $1`, email)
+	row := s.pool.QueryRow(ctx, `SELECT COALESCE(password_hash,''), role FROM users WHERE email = $1`, email)
 	if err := row.Scan(&account.PasswordHash, &account.Role); err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return Account{}, false, nil

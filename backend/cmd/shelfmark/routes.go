@@ -19,6 +19,7 @@ type deps struct {
 	PublicCatalog   *integrations.PublicCatalog
 	Pool            *pgxpool.Pool
 	Users           *auth.UsersStore
+	Google          *auth.GoogleAuth
 	Catalog         *catalog.Store
 	Queue           catalog.Enqueuer
 	StaticDir       string
@@ -47,6 +48,11 @@ func routes(d deps) []route {
 		{"GET", "/healthz", nil, db.HealthCheck(d.Pool)},
 		{"POST", "/api/login", nil, auth.LoginHandler(d.Users)},
 		{"POST", "/api/logout", nil, auth.LogoutHandler()},
+		{"GET", "/api/auth/providers", nil, http.HandlerFunc(d.Google.Providers)},
+		{"GET", "/api/auth/google", nil, http.HandlerFunc(d.Google.Begin)},
+		{"GET", "/api/auth/google/callback", nil, http.HandlerFunc(d.Google.Callback)},
+		{"GET", "/api/access-requests", admin, auth.ListAccessRequestsHandler(d.Users)},
+		{"POST", "/api/access-requests/{identityID}/review", admin, auth.ReviewAccessHandler(d.Users)},
 		{"GET", "/api/me", everyone, auth.MeHandler()},
 		{"POST", "/api/users", admin, auth.CreateUserHandler(d.Users)},
 		{"GET", "/api/users", admin, auth.ListUsersHandler(d.Users)},
@@ -88,7 +94,7 @@ func newMux(d deps) *http.ServeMux {
 	for _, rt := range routes(d) {
 		h := rt.Handler
 		if rt.Roles != nil {
-			h = auth.RequireRole(rt.Roles...)(h.ServeHTTP)
+			h = auth.RequireRoleWithStore(d.Users, rt.Roles...)(h.ServeHTTP)
 		}
 		mux.Handle(rt.Method+" "+rt.Pattern, h)
 	}

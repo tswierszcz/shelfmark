@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router";
 import type { Route } from "./+types/home";
 import { BUTTON_VARIANT_CLASSES } from "../components/button";
 import { Logo } from "../components/logo";
-import { useAuth } from "../lib/auth";
+import { useAuth, useGoogleLoginEnabled } from "../lib/auth";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -37,6 +37,7 @@ const POINTS = [
 
 export default function Home() {
   const { me, loading } = useAuth();
+  const googleEnabled = useGoogleLoginEnabled();
   const navigate = useNavigate();
 
   // The landing renders at once for everyone; a signed-in user is sent on to
@@ -97,12 +98,13 @@ export default function Home() {
               Built on the SBOMs you already produce. Runs on your own
               infrastructure — your dependency data never leaves it.
             </p>
-            <a
+            {googleEnabled ? <Link
               className="inline-block rounded-full bg-accent px-6 py-3 text-[.95rem] font-medium text-bg transition hover:-translate-y-px hover:shadow-[0_6px_20px_-6px_color-mix(in_srgb,var(--color-accent)_50%,transparent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-accent"
-              href="mailto:hello@shelfmark.online?subject=Shelfmark"
+              to="/login"
             >
-              Get in touch
-            </a>
+              Request demo access
+            </Link> : <a className="inline-block rounded-full bg-accent px-6 py-3 text-[.95rem] font-medium text-bg" href="mailto:hello@shelfmark.online?subject=Shelfmark">Get in touch</a>}
+            {googleEnabled && <p className="mt-3 text-sm text-ink-faint">Sign in with Google to request access. Every account is reviewed before approval.</p>}
           </div>
         </div>
       </main>

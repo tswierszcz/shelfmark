@@ -47,6 +47,28 @@ fly secrets set ADMIN_PASSWORD_HASH='$2a$10$...'   # correct
 fly secrets set ADMIN_PASSWORD_HASH="$2a$10$..."   # WRONG: hash is mangled
 ```
 
+## Google login and manual account approval
+
+Google login is optional. Leave `GOOGLE_OIDC_CLIENT_ID`, `GOOGLE_OIDC_CLIENT_SECRET` and `GOOGLE_OIDC_REDIRECT_URL` empty to disable it. Set all three together; partial or invalid configuration fails startup. Discovery is lazy, so a Google outage does not prevent startup or password login. The issuer is fixed to Google in production; there is no configurable alternate provider.
+
+Prepare a Google OAuth web client and consent screen using the [Google OpenID Connect setup guide](https://developers.google.com/identity/openid-connect/openid-connect#settingup). Register the exact callback `https://<demo-host>/api/auth/google/callback` and put that same value in `GOOGLE_OIDC_REDIRECT_URL`. The application requests only `openid email`. Store the client ID, client secret and redirect URL in deployment secrets; never in SPA settings or committed files. Apply secret changes through the operator's deployment procedure. Keep `GOOGLE_OIDC_ALLOW_LOCAL_HTTP=false` in production; `true` permits only loopback HTTP callbacks for local development. Client secret rotation requires restarting the app with the new value.
+
+Before opening a demo, inspect its database and retain only public sample data. All approved users see the same portfolio: viewer is read-only, architect can change shared data. Approval does not create a tenant. Keep a working local admin account and verify password login before enabling Google. Existing local accounts are not automatically linked by email; a collision blocks approval and requires a separate identity verification process, which this feature does not implement.
+
+First Google login creates a pending request and no app session. Admin opens Users → Google access requests, refreshes and approves viewer (default) or architect, or denies access. The user signs in with Google again after approval. Revoke invalidates existing Google sessions on their next protected request. Reapproval does not revive old sessions. Denied/revoked requests stay closed on subsequent login until an admin explicitly approves them. Decisions are recorded in `access_request_reviews`; local password accounts are unaffected by Google revocation. Google-only users have no password and cannot use password login.
+
+Migration 0013 adds external identities, review history and short-lived, single-use login flows, and allows null password hashes for Google-only accounts. It preserves existing password hashes. Its downgrade refuses while any Google-only account exists; provision credentials through a separately reviewed process before downgrade. Do not remove user records to force a production rollback. Rolling back only the binary leaves the new schema in place and disables Google login if that binary predates the feature.
+
+Local verification uses disposable Postgres containers and a signing OIDC fixture, never Google credentials:
+
+```sh
+cd web && npm run typecheck && npm test && npm run build
+cd ../backend && go vet ./... && go test ./...
+GOOGLE_APPROVAL_BROWSER=1 go test ./internal/auth -run TestGoogle -v -count=1
+```
+
+Install the Playwright Chromium browser first if it is absent (`cd web && npx playwright install chromium`). `TestGoogleBrowser` provisions the local provider, API and database and invokes `web/playwright.google.config.ts` against the built SPA; dashboard data alone is stubbed. Running that Playwright config directly without the harness skips the test. Real deployment acceptance remains separate: verify HTTPS cookies, pending → approval → fresh Google login → viewer restrictions → revoke, including an already open session. Confirm public demo contents before inviting users. This change does not set OAuth secrets or publish a demo.
+
 ## Classification modes and migration 0008
 
 `CLASSIFICATION_MODE=legacy` is the default and preserves the current external classification pipeline. `organization` uses only the local resolver and does not construct metadata or LLM clients; `OPENROUTER_API_KEY` is unused and optional. Unknown imported libraries settle to `needs_manual` while project import can succeed. Existing legacy classifications remain local version overrides, with original sources, until an admin explicitly restores inheritance. A package override does not supersede a version override.
