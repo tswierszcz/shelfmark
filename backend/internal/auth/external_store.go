@@ -28,13 +28,14 @@ type AccessRequest struct {
 	ReviewedAt  *time.Time `json:"reviewed_at"`
 	ReviewedBy  string     `json:"reviewed_by"`
 	UserEmail   string     `json:"-"`
+	UserID      string     `json:"-"`
 }
 
-const externalColumns = `e.access_version,e.id::text,e.email,e.status,COALESCE(u.role,''),e.requested_at,e.reviewed_at,COALESCE(e.reviewed_by,''),COALESCE(u.email,''),e.self_linked`
+const externalColumns = `e.access_version,e.id::text,e.email,e.status,COALESCE(u.role,''),e.requested_at,e.reviewed_at,COALESCE(e.reviewed_by,''),COALESCE(u.email,''),e.self_linked,COALESCE(u.id::text,'')`
 
 func scanAccess(row pgx.Row) (AccessRequest, error) {
 	var a AccessRequest
-	err := row.Scan(&a.Revision, &a.ID, &a.Email, &a.Status, &a.Role, &a.RequestedAt, &a.ReviewedAt, &a.ReviewedBy, &a.UserEmail, &a.SelfLinked)
+	err := row.Scan(&a.Revision, &a.ID, &a.Email, &a.Status, &a.Role, &a.RequestedAt, &a.ReviewedAt, &a.ReviewedBy, &a.UserEmail, &a.SelfLinked, &a.UserID)
 	return a, err
 }
 

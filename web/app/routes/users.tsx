@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 
-import { createUser, listUsers, type User } from "../lib/users";
+import { createUser, deleteUser, listUsers, type User } from "../lib/users";
+import { useAuth } from "../lib/auth";
 import { RequireAuth } from "../lib/require-auth";
 import { Button } from "../components/button";
 import { Nav } from "../components/nav";
@@ -8,6 +9,11 @@ import { AccessRequests } from "../components/access-requests";
 import { GoogleAccountLink } from "../components/google-account-link";
 
 function UsersContent() {
+  const { me } = useAuth();
+  const [deleteTarget, setDeleteTarget] = useState<User | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [requestsRevision, setRequestsRevision] = useState(0);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState<User["role"]>("viewer");
@@ -56,6 +62,20 @@ function UsersContent() {
     }
   }
 
+  async function handleDelete() {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    setDeleteError(null);
+    try {
+      await deleteUser(deleteTarget);
+      setDeleteTarget(null);
+      setRequestsRevision(value => value + 1);
+      await refreshUsers();
+    } catch (err) {
+      setDeleteError(err instanceof Error ? err.message : "Failed to delete user.");
+    } finally { setDeleting(false); }
+  }
+
   return (
     <main className="mx-auto max-w-4xl p-6">
       <Nav />
@@ -63,7 +83,7 @@ function UsersContent() {
 
       <GoogleAccountLink />
 
-      <AccessRequests onReviewed={refreshUsers} />
+      <AccessRequests key={requestsRevision} onReviewed={refreshUsers} />
 
       <section className="mt-6 rounded-lg border border-rule bg-bg-soft p-4">
         <h2 className="font-serif text-lg font-medium">Add user</h2>
@@ -125,12 +145,22 @@ function UsersContent() {
 
         {usersError && <p className="mt-2 text-sm text-destructive">{usersError}</p>}
 
+        {deleteTarget && <div className="mt-3 rounded border border-rule p-3">
+          <p className="text-sm">Delete <strong>{deleteTarget.email}</strong>? This removes their account and Google connection and ends their sessions. Shared projects and libraries stay available.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button variant="destructive" disabled={deleting} onClick={() => void handleDelete()}>{deleting ? "Deleting…" : `Confirm delete ${deleteTarget.email}`}</Button>
+            <Button variant="secondary" disabled={deleting} onClick={() => { setDeleteTarget(null); setDeleteError(null); }}>Cancel</Button>
+          </div>
+          {deleteError && <p role="alert" className="mt-2 text-sm text-destructive">{deleteError}</p>}
+        </div>}
+
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-rule">
                 <th className="py-2 pr-4">Email</th>
                 <th className="py-2 pr-4">Role</th>
+                <th className="py-2 pr-4">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -138,18 +168,19 @@ function UsersContent() {
                 <tr key={user.email} className="border-b border-rule">
                   <td className="py-2 pr-4">{user.email}</td>
                   <td className="py-2 pr-4">{user.role}</td>
+                  <td className="py-2 pr-4">{user.email === me?.email ? <span className="text-ink-faint">You</span> : <Button variant="destructive" disabled={deleting || usersLoading || !user.id} aria-label={`Delete user ${user.email}`} onClick={() => { setDeleteTarget(user); setDeleteError(null); }}>Delete user</Button>}</td>
                 </tr>
               ))}
               {usersLoading && users.length === 0 && (
                 <tr>
-                  <td colSpan={2} className="py-4 text-center text-ink-faint">
+                  <td colSpan={3} className="py-4 text-center text-ink-faint">
                     Loading…
                   </td>
                 </tr>
               )}
               {!usersLoading && !usersError && users.length === 0 && (
                 <tr>
-                  <td colSpan={2} className="py-4 text-center text-ink-faint">
+                  <td colSpan={3} className="py-4 text-center text-ink-faint">
                     No users yet.
                   </td>
                 </tr>

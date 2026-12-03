@@ -63,7 +63,7 @@ func LoginHandler(store *UsersStore) http.HandlerFunc {
 			return
 		}
 
-		if err := IssueSession(w, r, req.Email, account.Role); err != nil {
+		if err := issueLocalSession(w, r, req.Email, account.Role, account.ID); err != nil {
 			writeUserError(w, r, http.StatusInternalServerError, "could not issue session", err)
 			return
 		}

@@ -59,6 +59,7 @@ func routes(d deps) []route {
 		{"GET", "/api/me", everyone, auth.MeHandler()},
 		{"POST", "/api/users", admin, auth.CreateUserHandler(d.Users)},
 		{"GET", "/api/users", admin, auth.ListUsersHandler(d.Users)},
+		{"DELETE", "/api/users/{userID}", admin, auth.DeleteUserHandler(d.Users)},
 		{"POST", "/api/catalog/upload", admin, catalog.UploadHandler(d.Catalog, d.Queue)},
 		{"GET", "/api/catalog/batches/{batchID}", adminArchitect, catalog.BatchProgressHandler(d.Catalog)},
 		{"GET", "/api/catalog/libraries", admin, catalog.ListLibrariesHandler(d.Catalog)},

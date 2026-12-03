@@ -36,6 +36,7 @@ var expectedRoles = map[string][]auth.Role{
 	"GET /api/me":                                                                      {auth.RoleAdmin, auth.RoleArchitect, auth.RoleViewer},
 	"POST /api/users":                                                                  {auth.RoleAdmin},
 	"GET /api/users":                                                                   {auth.RoleAdmin},
+	"DELETE /api/users/{userID}":                                                       {auth.RoleAdmin},
 	"POST /api/catalog/upload":                                                         {auth.RoleAdmin},
 	"GET /api/catalog/batches/{batchID}":                                               {auth.RoleAdmin, auth.RoleArchitect},
 	"GET /api/catalog/libraries":                                                       {auth.RoleAdmin},
@@ -64,6 +65,7 @@ var expectedRoles = map[string][]auth.Role{
 // pathValues are concrete values substituted for pattern wildcards so the
 // request matches the registered route.
 var pathValues = map[string]string{
+	"{userID}":     "11111111-1111-1111-1111-111111111111",
 	"{identityID}": "11111111-1111-1111-1111-111111111111",
 	"{id}":         "release-1",
 	"{uuid}":       "11111111-1111-1111-1111-111111111111",

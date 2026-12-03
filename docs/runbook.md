@@ -67,6 +67,16 @@ Disconnect Google requires a local administrator session and password confirmati
 
 Migration 0014 adds the connection marker, link-flow target/session binding and audit table. Its downgrade refuses while any self-linked identity exists, including disconnected identities, to avoid exposing privileged identities to the older access-review flow. Do not remove identities to force a downgrade. Once administrator linking is used, do not roll back to an application version that lacks the self-linked identity guard; fix forward instead. Deployment acceptance: local admin → password confirmation → Google selection → same admin account via Google → disconnect locally → old Google session rejected → password login still works.
 
+### Delete users
+
+An administrator opens Users → Existing users, selects Delete user and confirms the displayed email. Their own account has no delete action; the API also refuses self-deletion and protects the last administrator. Concurrent deletions recheck the acting administrator inside a serialized transaction.
+
+Deletion removes the user, attached Google identities and outstanding link flows. Password and Google sessions lose authorization on their next protected request. Shared projects, libraries and reports remain; historical `created_by` values are preserved. Returning Google accounts start a new pending request or can be explicitly connected to an existing admin; previous sessions cannot regain access through a recreated email or a new approval. New local accounts can reuse a deleted email but receive a new UUID.
+
+Migration 0015 adds `user_deletions`. It records the deleted UUID/email/role, acting administrator and a snapshot of the removed Google identity/review/link history. Password hashes, login-flow verifiers and tokens are never copied. This is an administrative audit, not a backup or an undo feature. Dropping the audit table does not restore accounts.
+
+Password sessions now include the user's immutable UUID and resolve the current user/role on each protected request. **On first deployment of this version, existing email-only password sessions must sign in again.** Existing Google sessions keep their format and remain valid unless their identity is revoked/deleted. Do not roll back to a binary without UUID session validation after enabling deletion: older email-only cookies could otherwise authorize a deleted or recreated account. Fix forward; an emergency binary rollback also needs a reviewed session-key rotation to invalidate all old cookies.
+
 Migration 0013 adds external identities, review history and short-lived, single-use login flows, and allows null password hashes for Google-only accounts. It preserves existing password hashes. Its downgrade refuses while any Google-only account exists; provision credentials through a separately reviewed process before downgrade. Do not remove user records to force a production rollback. Rolling back only the binary leaves the new schema in place and disables Google login if that binary predates the feature.
 
 Local verification uses disposable Postgres containers and a signing OIDC fixture, never Google credentials:

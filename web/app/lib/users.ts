@@ -1,4 +1,13 @@
-export type User = { email: string; role: "admin" | "architect" | "viewer" };
+export type User = { id: string; email: string; role: "admin" | "architect" | "viewer" };
+
+export async function deleteUser(user: User): Promise<void> {
+  const res = await fetch(`/api/users/${encodeURIComponent(user.id)}`, {
+    method: "DELETE",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: user.email }),
+  });
+  if (!res.ok) throw new Error(await errorMessage(res, "Failed to delete user."));
+}
 
 export type AccessRequest = {
   id: string;

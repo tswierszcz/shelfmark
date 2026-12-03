@@ -61,8 +61,22 @@ func RequireRoleWithStore(store *UsersStore, allowed ...Role) func(http.HandlerF
 					w.WriteHeader(http.StatusUnauthorized)
 					return
 				}
+				session.UserID = identity.UserID
 				session.Email = identity.UserEmail
 				session.Role = identity.Role
+			} else if store != nil {
+				// Legacy email-only cookies cannot distinguish a recreated account.
+				// Require one fresh password login when upgrading to UUID sessions.
+				if session.UserID == "" {
+					w.WriteHeader(http.StatusUnauthorized)
+					return
+				}
+				user, err := store.UserByID(r.Context(), session.UserID)
+				if err != nil {
+					w.WriteHeader(http.StatusUnauthorized)
+					return
+				}
+				session.Email, session.Role = user.Email, user.Role
 			}
 			permitted := false
 			for _, role := range allowed {
