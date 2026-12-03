@@ -1,0 +1,61 @@
+{
+  "plugin": "org.cyclonedx:cyclonedx-maven-plugin:2.9.1:makeBom",
+  "scope": {
+    "test": false,
+    "provided": false,
+    "system": false,
+    "compile": true,
+    "runtime": true,
+    "optional": "Maven optional declarations retained; not proof of deployed usage"
+  },
+  "projects": [
+    {
+      "name": "petclinic",
+      "repository": "spring-projects/spring-petclinic",
+      "tag": "main snapshot pinned 2026-12-01",
+      "revision": "6b2ad3e46f086bcafdb102314a605e837f582e1e",
+      "pom": "pom.xml",
+      "profiles": [],
+      "output_timestamp": "2026-12-01T00:00:00Z",
+      "kind": "veterinary web application",
+      "source_url": "https://codeload.github.com/spring-projects/spring-petclinic/tar.gz/6b2ad3e46f086bcafdb102314a605e837f582e1e",
+      "source_sha256": "5c51e9139b2102f908be87c3e848ea14a0d7d1fe650d087da8de6d96f62b2c31",
+      "bom_sha256": "80b4c1f6c5cc6b54f7544105e51feefb28a10eb57238f9cc69250594db2499d2",
+      "components": 107,
+      "root_purl": "pkg:maven/org.springframework.samples/spring-petclinic@4.0.0-SNAPSHOT?type=jar"
+    },
+    {
+      "name": "jhipster",
+      "repository": "jhipster/jhipster-sample-app",
+      "tag": "v8.11.0",
+      "revision": "6f961d00ba3591f02cdf6d2b523c7aec86470171",
+      "pom": "pom.xml",
+      "profiles": [
+        "prod"
+      ],
+      "output_timestamp": "2026-12-01T00:00:00Z",
+      "kind": "full-stack business application sample",
+      "source_url": "https://codeload.github.com/jhipster/jhipster-sample-app/tar.gz/6f961d00ba3591f02cdf6d2b523c7aec86470171",
+      "source_sha256": "37c8545489094f62d95e47800bd5ae2b2fe5be2907d961cf2632e7f8ff936fca",
+      "bom_sha256": "3c7fd83ebb1f7253841868aeeea4297e6a7416633bdb1f1f009cb5e9f2f870a9",
+      "components": 134,
+      "root_purl": "pkg:maven/io.github.jhipster.sample/jhipster-sample-application@0.0.1-SNAPSHOT?type=jar"
+    },
+    {
+      "name": "checkstyle",
+      "repository": "checkstyle/checkstyle",
+      "tag": "checkstyle-14.4.0",
+      "revision": "7d9e9489b58531edd4447503f694a5bd4f475209",
+      "pom": "pom.xml",
+      "profiles": [],
+      "output_timestamp": "2026-12-01T00:00:00Z",
+      "include_not_deployed": true,
+      "kind": "command-line Java code analysis application",
+      "source_url": "https://codeload.github.com/checkstyle/checkstyle/tar.gz/7d9e9489b58531edd4447503f694a5bd4f475209",
+      "source_sha256": "511f716ff3ec9f7cbcb6a49b31bf960aa8ecebedcc12d0d5cfe4ed2c09493b69",
+      "bom_sha256": "63a42d458fb744673e2ca8399c0a02188e7e0f4df975e122a81a1af46a160575",
+      "components": 19,
+      "root_purl": "pkg:maven/com.puppycrawl.tools/checkstyle@14.4.0?type=jar"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "categories": [
+    {"key": "public:logging", "name": "logging"},
+    {"key": "public:utility", "name": "utility"}
+  ],
+  "proposals": [
+    {
+      "package_key": "maven:org.apache.commons:commons-lang3",
+      "category_keys": ["public:utility"],
+      "evidence": [{"url": "https://commons.apache.org/proper/commons-lang/", "summary": "Helpers for core Java types, strings, numbers, reflection and common utility operations. Proposal prepared from project documentation; operator review required."}]
+    },
+    {
+      "package_key": "maven:com.google.guava:guava",
+      "category_keys": ["public:utility"],
+      "evidence": [{"url": "https://github.com/google/guava", "summary": "Google core Java libraries including collection types, caching and utility APIs. Proposal prepared from the upstream README; operator review required."}]
+    },
+    {
+      "package_key": "maven:org.slf4j:slf4j-api",
+      "category_keys": ["public:logging"],
+      "evidence": [{"url": "https://www.slf4j.org/manual.html", "summary": "Logging facade/API allowing applications to use a selected logging provider. Proposal prepared from the upstream manual; operator review required."}]
+    }
+  ]
+}

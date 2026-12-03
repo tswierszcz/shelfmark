@@ -22,8 +22,8 @@ type Categorizer interface {
 // ProcessLibrary runs the per-library categorization cascade: find the
 // library's GitHub repo (trying each RepoFinder in order until one
 // succeeds), fetch its GitHub topics, then ask the LLM to pick taxonomy
-// categories that confidently apply. Categories are persisted via
-// store.AttachCategory, with source "github" when a GitHub topic
+// categories that confidently apply. A complete revision and its projection
+// are persisted atomically, with source "github" when a GitHub topic
 // case-insensitively matches the category name exactly, else "llm".
 //
 // If no RepoFinder resolves a repo, the LLM returns zero confident
@@ -44,7 +44,7 @@ func ProcessLibrary(ctx context.Context, store *Store, repoFinders []RepoFinder,
 		return err
 	}
 	if !found {
-		return store.UpdateLibraryStatus(ctx, lib.ID, "needs_manual", nil, nil)
+		return store.saveAutomatedClassification(ctx, lib.ID, nil, nil)
 	}
 
 	githubTopics, err := topics.Topics(ctx, repo)
@@ -66,10 +66,10 @@ func ProcessLibrary(ctx context.Context, store *Store, repoFinders []RepoFinder,
 		return fmt.Errorf("catalog: failed to categorize %q: %w", lib.Purl, err)
 	}
 	if !confident {
-		return store.UpdateLibraryStatus(ctx, lib.ID, "needs_manual", &repo, nil)
+		return store.saveAutomatedClassification(ctx, lib.ID, nil, &repo)
 	}
 
-	attached := 0
+	attachments := make([]classificationCategory, 0)
 	for _, categoryName := range categories {
 		categoryID, ok := taxonomyIDByName(taxonomy, categoryName)
 		if !ok {
@@ -82,18 +82,9 @@ func ProcessLibrary(ctx context.Context, store *Store, repoFinders []RepoFinder,
 			source = "github"
 		}
 
-		if err := store.AttachCategory(ctx, lib.ID, categoryID, source); err != nil {
-			return fmt.Errorf("catalog: failed to attach category %q to %q: %w", categoryName, lib.Purl, err)
-		}
-		attached++
+		attachments = append(attachments, classificationCategory{categoryID, source})
 	}
-	if attached == 0 {
-		// "categorized" with no category would read as success while the
-		// library is invisible to every category-based view.
-		return store.UpdateLibraryStatus(ctx, lib.ID, "needs_manual", &repo, nil)
-	}
-
-	return store.UpdateLibraryStatus(ctx, lib.ID, "categorized", &repo, nil)
+	return store.saveAutomatedClassification(ctx, lib.ID, attachments, &repo)
 }
 
 // findRepo tries each finder in order until one reports found=true. A

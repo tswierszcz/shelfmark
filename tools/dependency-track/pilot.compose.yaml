@@ -1,0 +1,13 @@
+services:
+  shelfmark-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shelfmark
+      POSTGRES_USER: shelfmark
+      POSTGRES_PASSWORD: local-pilot-only
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U shelfmark -d shelfmark"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    networks: [contract]

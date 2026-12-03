@@ -20,10 +20,18 @@ function statsBody(overrides: Partial<DashboardStats> = {}): DashboardStats {
     projects: 4,
     strategic_marks: 3,
     hotspots: [
-      { category_id: "c1", category_name: "logging", library_count: 3, reviewed: false },
-      { category_id: "c2", category_name: "json-processing", library_count: 2, reviewed: true },
+      { category_id: "c1", category_name: "logging", library_count: 4, package_count: 3, reviewed: false },
+      { category_id: "c2", category_name: "json-processing", library_count: 2, package_count: 2, reviewed: true },
     ],
     unreviewed_hotspots: 2,
+    version_drift: [{
+      package_id: "package-1", package_key: "maven:example:logger", name: "example/logger", ecosystem: "maven", project_count: 2,
+      versions: [
+        { version: "1.0", projects: [{ id: "alpha", name: "Alpha" }] },
+        { version: "2.0", projects: [{ id: "beta", name: "Beta" }] },
+      ],
+    }],
+    version_drift_packages: 1,
     ...overrides,
   };
 }
@@ -90,8 +98,8 @@ describe("Dashboard", () => {
     const hotspots = screen.getByRole("heading", { name: "Redundancy hotspots" }).parentElement!;
     const rows = within(hotspots).getAllByRole("listitem");
     expect(rows.map((row) => row.textContent)).toEqual([
-      "logging3 librariesNo decision",
-      "json-processing2 librariesReviewed",
+      "logging3 packagesNo decision",
+      "json-processing2 packagesReviewed",
     ]);
     expect(screen.getByRole("heading", { level: 1, name: "Dashboard" })).toBeTruthy();
   });
@@ -158,10 +166,33 @@ describe("Dashboard", () => {
   test("renders null hotspots and ecosystems without crashing", async () => {
     const body = statsBody() as unknown as Record<string, unknown>;
     body.hotspots = null;
+    body.version_drift = null;
     (body.libraries as Record<string, unknown>).by_ecosystem = null;
     renderRoute(Dashboard, { path: "/dashboard", role: "viewer", fetch: { "/api/dashboard": { body } } });
 
     expect(await screen.findByText("No redundancy found yet.")).toBeTruthy();
+    expect(screen.getByText("No version drift found in direct dependencies.")).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Ecosystems" })).toBeTruthy();
+  });
+
+  test.each(["architect", "viewer"] as const)("shows version drift separately with project links for %s", async (role) => {
+    renderRoute(Dashboard, { path: "/dashboard", role, fetch: { "/api/dashboard": { body: statsBody({ hotspots: [], unreviewed_hotspots: 0, version_drift_packages: 7 }) } } });
+    expect(await screen.findByText("No redundancy found yet.")).toBeTruthy();
+    const section = screen.getByRole("heading", { name: "Version drift" }).parentElement!;
+    expect(within(section).getByText("example/logger")).toBeTruthy();
+    expect(within(section).getByText("2 versions · 2 projects")).toBeTruthy();
+    expect(within(section).getByText("1.0")).toBeTruthy();
+    expect(within(section).getByRole("link", { name: "Alpha" }).getAttribute("href")).toBe("/redundancy?project=alpha");
+    expect(within(section).getByRole("link", { name: "Beta" }).getAttribute("href")).toBe("/redundancy?project=beta");
+    expect(within(section).getByText("Showing 1 of 7 packages with version drift.")).toBeTruthy();
+    expect(screen.queryByRole("link", { name: NO_DECISION })).toBeNull();
+  });
+
+  test("admin sees version projects without inaccessible report links", async () => {
+    renderRoute(Dashboard, { path: "/dashboard", role: "admin", fetch: { "/api/dashboard": { body: statsBody() } } });
+    expect(await screen.findByText("example/logger")).toBeTruthy();
+    const section = screen.getByRole("heading", { name: "Version drift" }).parentElement!;
+    expect(within(section).getByText("Alpha")).toBeTruthy();
+    expect(within(section).queryByRole("link")).toBeNull();
   });
 });

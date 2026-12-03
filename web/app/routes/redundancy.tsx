@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import type { BatchProgress } from "../lib/catalog";
@@ -25,6 +26,7 @@ import { Badge } from "../components/badge";
 import { LibraryStatusBadge } from "../components/library-status-badge";
 
 function RedundancyContent() {
+  const [searchParams] = useSearchParams();
   const { me } = useAuth();
   const isArchitect = me?.role === "architect";
 
@@ -41,7 +43,7 @@ function RedundancyContent() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [projectsError, setProjectsError] = useState<string | null>(null);
 
-  const [selectedProjectId, setSelectedProjectId] = useState("");
+  const [selectedProjectId, setSelectedProjectId] = useState(searchParams.get("project") ?? "");
   const [report, setReport] = useState<ProjectReportLibrary[]>([]);
   const [reportError, setReportError] = useState<string | null>(null);
   const [reportLoading, setReportLoading] = useState(false);
@@ -94,6 +96,8 @@ function RedundancyContent() {
 
   useEffect(() => {
     refreshProjects();
+    const requested = searchParams.get("project");
+    if (requested) refreshReport(requested);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -273,6 +277,12 @@ function RedundancyContent() {
 
       <section className="mt-6 rounded-lg border border-rule bg-bg-soft p-4">
         <h2 className="text-lg font-semibold font-serif">Report</h2>
+        <p className="mt-1 text-sm text-ink-faint">
+          Different versions of a strategic package are tracked as version drift, without a retirement flag for that difference alone.
+        </p>
+        <p className="mt-1 text-sm text-ink-faint">
+          Scope is reported by the inventory and does not prove deployment usage. Check use before replacing optional or excluded dependencies.
+        </p>
 
         <div className="mt-3 space-y-1">
           <label htmlFor="project-picker" className="block text-sm font-medium">
@@ -288,7 +298,7 @@ function RedundancyContent() {
             <option value="">Select a project…</option>
             {projects.map((project) => (
               <option key={project.id} value={project.id}>
-                {project.name}
+                {project.name}{project.source ? ` · ${project.source.version || "No version"} (DT)` : ""}
               </option>
             ))}
           </select>
@@ -296,7 +306,7 @@ function RedundancyContent() {
 
         {projectsError && <p className="mt-2 text-destructive text-sm">{projectsError}</p>}
         {reportError && <p className="mt-2 text-destructive text-sm">{reportError}</p>}
-        {isArchitect && selectedProjectId && (
+        {isArchitect && selectedProjectId && projects.find((p) => p.id === selectedProjectId)?.origin !== "dependency_track" && (
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <Button
               type="button"
@@ -325,18 +335,29 @@ function RedundancyContent() {
             )}
           </div>
         )}
+        {(() => {
+          const source = projects.find((p) => p.id === selectedProjectId)?.source;
+          return source ? <div className="mt-3 space-y-1 text-sm">
+            <p>Source: Dependency-Track · {source.version || "No version"} · {source.status} · {source.enabled ? "Synchronization enabled" : "Synchronization stopped"}</p>
+            <p>Last successful import: {source.last_success_at ? new Date(source.last_success_at).toLocaleString() : "Never"}. {source.skipped_count} components skipped; {source.unknown_count} dependency roles unknown.</p>
+            {["failed", "interrupted"].includes(source.status) && <p className="text-destructive">The latest synchronization failed or stopped. This report shows the last successful inventory.</p>}
+            {source.url && <a className="text-accent underline" href={source.url} target="_blank" rel="noreferrer">Open source project</a>}
+          </div> : null;
+        })()}
+        {report.some((library) => library.role_source === "legacy") && <p className="mt-3 text-sm text-ink-faint">Dependency roles in this report come from a legacy import and may have been assumed. Import the SBOM again to verify the graph.</p>}
         {deleteError && <p className="mt-2 text-destructive text-sm">{deleteError}</p>}
 
         {selectedProjectId && (
           <div className="mt-4 overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="w-full min-w-[48rem] table-fixed text-left text-sm">
               <thead>
                 <tr className="border-b border-rule">
-                  <th className="py-2 pr-4">Purl</th>
-                  <th className="py-2 pr-4">Direct</th>
-                  <th className="py-2 pr-4">GitHub repo</th>
-                  <th className="py-2 pr-4">Categories</th>
-                  <th className="py-2 pr-4">Retire?</th>
+                  <th className="w-[36%] py-2 pr-4">Purl</th>
+                  <th className="w-[8%] py-2 pr-4">Direct</th>
+                  <th className="w-[16%] py-2 pr-4">Scope (reported)</th>
+                  <th className="w-[10%] py-2 pr-4">GitHub repo</th>
+                  <th className="w-[20%] py-2 pr-4">Categories</th>
+                  <th className="w-[10%] py-2 pr-4">Retire?</th>
                 </tr>
               </thead>
               <tbody>
@@ -345,12 +366,23 @@ function RedundancyContent() {
                   const retireCandidate = categories.some(
                     (category) => category.retire_candidate,
                   );
+                  const scope = library.dependency_scope ?? "unknown";
+                  const conditional = scope === "optional" || scope === "excluded";
+                  const scopeNote = library.scope_evidence === "ambiguous" ? "Component entries disagree or omit scope."
+                    : library.scope_evidence === "unrecognized" ? "Unrecognized scope value."
+                    : library.scope_evidence === "missing" ? "Scope not reported."
+                    : "Scope not recorded.";
 
                   return (
                     <tr key={library.id} className="border-b border-rule/50">
-                      <td className="py-2 pr-4 font-mono">{library.purl}</td>
-                      <td className="py-2 pr-4">{library.is_direct ? "Yes" : "No"}</td>
-                      <td className="py-2 pr-4">{library.github_repo ?? "—"}</td>
+                      <td className="break-all py-2 pr-4 font-mono">{library.purl}{library.catalog_release_id && <span className="mt-1 block text-xs text-ink-faint">Public catalog: {library.catalog_release_id}</span>}{library.classification_origin === "local" && <span className="mt-1 block text-xs text-ink-faint">Local classification</span>}</td>
+                      <td className="py-2 pr-4">{library.is_direct == null ? "Unknown" : library.is_direct ? "Yes" : "No"}</td>
+                      <td className="py-2 pr-4">
+                        <Badge tone="neutral">{scope === "optional" ? "Optional" : scope === "excluded" ? "Excluded" : scope === "required" ? "Required" : "Scope unknown"}</Badge>
+                        {conditional && <span className="mt-1 block text-xs text-ink-dim">Check use</span>}
+                        {scope === "unknown" && <span className="mt-1 block text-xs text-ink-faint">{scopeNote}</span>}
+                      </td>
+                      <td className="break-all py-2 pr-4">{library.github_repo ?? "—"}</td>
                       <td className="py-2 pr-4">
                         {categories.length === 0 ? (
                           <LibraryStatusBadge status={library.status} />
@@ -364,7 +396,7 @@ function RedundancyContent() {
                                 <span>{category.category_name}</span>
                                 {category.strategic && <Badge tone="accent">Strategic</Badge>}
                                 {category.retire_candidate && (
-                                  <Badge tone="destructive">Retire candidate</Badge>
+                                  <Badge tone={conditional ? "neutral" : "destructive"}>{conditional ? "Conditional candidate" : "Retire candidate"}</Badge>
                                 )}
                               </li>
                             ))}
@@ -372,7 +404,9 @@ function RedundancyContent() {
                         )}
                       </td>
                       <td className="py-2 pr-4">
-                        {retireCandidate ? (
+                        {retireCandidate && conditional ? (
+                          <span className="text-ink-dim">Check use first</span>
+                        ) : retireCandidate ? (
                           <span className="text-destructive">Retire?</span>
                         ) : (
                           "—"
@@ -383,14 +417,14 @@ function RedundancyContent() {
                 })}
                 {reportLoading && report.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="py-4 text-center text-ink-faint">
+                    <td colSpan={6} className="py-4 text-center text-ink-faint">
                       Loading…
                     </td>
                   </tr>
                 )}
                 {!reportLoading && !reportError && report.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="py-4 text-center text-ink-faint">
+                    <td colSpan={6} className="py-4 text-center text-ink-faint">
                       No libraries recorded for this project.
                     </td>
                   </tr>

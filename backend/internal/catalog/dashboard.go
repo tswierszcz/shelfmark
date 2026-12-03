@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"net/http"
 
+	"github.com/jackc/pgx/v5"
+
 	"github.com/tswierszcz/shelfmark/backend/internal/obs"
 )
 
@@ -37,31 +39,39 @@ type DashboardCategories struct {
 	InUse int `json:"in_use"`
 }
 
-// Hotspot is a category with at least two distinct libraries that are a
-// direct dependency of at least one project. Reviewed follows
-// strategicIndex.isReviewed.
+// Hotspot counts distinct canonical packages used directly by projects.
+// LibraryCount retains the versioned record count for existing clients.
 type Hotspot struct {
 	CategoryID   string `json:"category_id"`
 	CategoryName string `json:"category_name"`
 	LibraryCount int    `json:"library_count"`
+	PackageCount int    `json:"package_count"`
 	Reviewed     bool   `json:"reviewed"`
 }
 
 // DashboardStats is the aggregate view served by GET /api/dashboard. Its
 // slices and map are never nil, so it never marshals a JSON null.
 type DashboardStats struct {
-	Libraries          DashboardLibraries  `json:"libraries"`
-	Categories         DashboardCategories `json:"categories"`
-	Projects           int                 `json:"projects"`
-	StrategicMarks     int                 `json:"strategic_marks"`
-	Hotspots           []Hotspot           `json:"hotspots"`
-	UnreviewedHotspots int                 `json:"unreviewed_hotspots"`
+	Libraries            DashboardLibraries  `json:"libraries"`
+	Categories           DashboardCategories `json:"categories"`
+	Projects             int                 `json:"projects"`
+	StrategicMarks       int                 `json:"strategic_marks"`
+	Hotspots             []Hotspot           `json:"hotspots"`
+	UnreviewedHotspots   int                 `json:"unreviewed_hotspots"`
+	VersionDrift         []VersionDrift      `json:"version_drift"`
+	VersionDriftPackages int                 `json:"version_drift_packages"`
 }
 
 // DashboardStats computes the dashboard aggregates. Hotspots are ordered by
-// library count descending, then category name, and truncated to
+// package count descending, then category name, and truncated to
 // maxDashboardHotspots; UnreviewedHotspots counts every hotspot category.
 func (s *Store) DashboardStats(ctx context.Context) (DashboardStats, error) {
+	tx, err := s.pool.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.RepeatableRead, AccessMode: pgx.ReadOnly})
+	if err != nil {
+		return DashboardStats{}, err
+	}
+	defer tx.Rollback(ctx)
+
 	stats := DashboardStats{
 		Libraries: DashboardLibraries{
 			ByStatus:    make(map[string]int, len(libraryStatuses)),
@@ -73,7 +83,7 @@ func (s *Store) DashboardStats(ctx context.Context) (DashboardStats, error) {
 		stats.Libraries.ByStatus[status] = 0
 	}
 
-	statusRows, err := s.pool.Query(ctx, `SELECT status, count(*) FROM libraries GROUP BY status`)
+	statusRows, err := tx.Query(ctx, `SELECT status, count(*) FROM libraries GROUP BY status`)
 	if err != nil {
 		return DashboardStats{}, fmt.Errorf("catalog: failed to count libraries by status: %w", err)
 	}
@@ -94,7 +104,7 @@ func (s *Store) DashboardStats(ctx context.Context) (DashboardStats, error) {
 		return DashboardStats{}, fmt.Errorf("catalog: failed to count libraries by status: %w", err)
 	}
 
-	ecosystemRows, err := s.pool.Query(ctx,
+	ecosystemRows, err := tx.Query(ctx,
 		`SELECT ecosystem, count(*) FROM libraries GROUP BY ecosystem ORDER BY count(*) DESC, ecosystem`,
 	)
 	if err != nil {
@@ -113,34 +123,30 @@ func (s *Store) DashboardStats(ctx context.Context) (DashboardStats, error) {
 		return DashboardStats{}, fmt.Errorf("catalog: failed to count libraries by ecosystem: %w", err)
 	}
 
-	if err := s.pool.QueryRow(ctx,
+	if err := tx.QueryRow(ctx,
 		`SELECT (SELECT count(*) FROM categories),
 		        (SELECT count(DISTINCT category_id) FROM library_categories),
 		        (SELECT count(*) FROM projects),
-		        (SELECT count(*) FROM strategic_marks WHERE active)`,
+		        (SELECT count(*) FROM strategic_marks WHERE active AND NOT requires_review)`,
 	).Scan(&stats.Categories.Total, &stats.Categories.InUse, &stats.Projects, &stats.StrategicMarks); err != nil {
 		return DashboardStats{}, fmt.Errorf("catalog: failed to count dashboard totals: %w", err)
-	}
-
-	idx, err := s.loadStrategicIndex(ctx)
-	if err != nil {
-		return DashboardStats{}, err
 	}
 
 	// A library counts toward a category only when it is a direct
 	// dependency of at least one project; catalog-only and transitive-only
 	// libraries are not redundancy the organization ships.
-	hotspotRows, err := s.pool.Query(ctx,
-		`SELECT c.id, c.name, count(DISTINCT lc.library_id) AS library_count
+	hotspotRows, err := tx.Query(ctx,
+		`SELECT c.id, c.name, count(DISTINCT lc.library_id), count(DISTINCT l.package_id) AS package_count, EXISTS(SELECT 1 FROM strategic_marks sm WHERE sm.category_id=c.id AND sm.active AND NOT sm.requires_review)
 		 FROM library_categories lc
+		 JOIN libraries l ON l.id=lc.library_id
 		 JOIN categories c ON c.id = lc.category_id
 		 WHERE EXISTS (
 		     SELECT 1 FROM project_libraries pl
-		     WHERE pl.library_id = lc.library_id AND pl.is_direct
+		     WHERE pl.library_id = lc.library_id AND pl.is_direct AND pl.role_source = 'graph'
 		 )
 		 GROUP BY c.id, c.name
-		 HAVING count(DISTINCT lc.library_id) >= 2
-		 ORDER BY library_count DESC, c.name`,
+		 HAVING count(DISTINCT l.package_id) >= 2
+		 ORDER BY package_count DESC, c.name`,
 	)
 	if err != nil {
 		return DashboardStats{}, fmt.Errorf("catalog: failed to list hotspots: %w", err)
@@ -149,10 +155,9 @@ func (s *Store) DashboardStats(ctx context.Context) (DashboardStats, error) {
 
 	for hotspotRows.Next() {
 		var h Hotspot
-		if err := hotspotRows.Scan(&h.CategoryID, &h.CategoryName, &h.LibraryCount); err != nil {
+		if err := hotspotRows.Scan(&h.CategoryID, &h.CategoryName, &h.LibraryCount, &h.PackageCount, &h.Reviewed); err != nil {
 			return DashboardStats{}, fmt.Errorf("catalog: failed to scan hotspot: %w", err)
 		}
-		h.Reviewed = idx.isReviewed(h.CategoryID)
 		if !h.Reviewed {
 			stats.UnreviewedHotspots++
 		}
@@ -164,12 +169,17 @@ func (s *Store) DashboardStats(ctx context.Context) (DashboardStats, error) {
 		return DashboardStats{}, fmt.Errorf("catalog: failed to list hotspots: %w", err)
 	}
 
-	return stats, nil
+	hotspotRows.Close()
+	stats.VersionDrift, stats.VersionDriftPackages, err = dashboardVersionDrift(ctx, tx)
+	if err != nil {
+		return DashboardStats{}, err
+	}
+	return stats, tx.Commit(ctx)
 }
 
 // DashboardHandler returns a handler for GET /api/dashboard: it reports the
 // aggregate catalog, project and redundancy statistics for any signed-in
-// role. It carries counts and category names only, no admin-only fields.
+// role. Version drift includes project names and IDs to locate each version.
 func DashboardHandler(store *Store) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		stats, err := store.DashboardStats(r.Context())

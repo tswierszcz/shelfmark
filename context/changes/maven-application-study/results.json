@@ -1,0 +1,3481 @@
+{
+  "result": "pass",
+  "public_source_data": true,
+  "synthetic_membership": false,
+  "dt_version": "5.2.2",
+  "catalog_review": {
+    "date": "2026-12-01",
+    "by": "shelfmark-application-source-review",
+    "purpose": "Isolated application research. Principal capability assignments; not substitution approval, deployed-usage proof or held-out classifier accuracy."
+  },
+  "events": [
+    {
+      "scenario": "immutable-bom-dt-api-roundtrip-petclinic",
+      "result": "pass",
+      "components": 107,
+      "direct": 16
+    },
+    {
+      "scenario": "immutable-bom-dt-api-roundtrip-jhipster",
+      "result": "pass",
+      "components": 134,
+      "direct": 32
+    },
+    {
+      "scenario": "immutable-bom-dt-api-roundtrip-checkstyle",
+      "result": "pass",
+      "components": 19,
+      "direct": 9
+    },
+    {
+      "scenario": "signed-partial-catalog-with-full-direct-coverage",
+      "result": "pass",
+      "reviewed_packages": 63,
+      "memberships": 260
+    },
+    {
+      "scenario": "repeat-import-offline-restart-preserves-measurements-and-policy",
+      "result": "pass"
+    }
+  ],
+  "scope_roundtrip": {
+    "petclinic": {
+      "original": {
+        "required": 106,
+        "optional": 1
+      },
+      "dt_export": {
+        "required": 106,
+        "optional": 1
+      },
+      "api": {
+        "required": 106,
+        "optional": 1
+      },
+      "source_direct": 16
+    },
+    "jhipster": {
+      "original": {
+        "required": 134
+      },
+      "dt_export": {
+        "required": 134
+      },
+      "api": {
+        "required": 134
+      },
+      "source_direct": 32
+    },
+    "checkstyle": {
+      "original": {
+        "required": 19
+      },
+      "dt_export": {
+        "required": 19
+      },
+      "api": {
+        "required": 19
+      },
+      "source_direct": 9
+    }
+  },
+  "initial_sync_seconds": {
+    "petclinic": 1.523,
+    "jhipster": 1.521,
+    "checkstyle": 0.511
+  },
+  "stages": {
+    "before_catalog": {
+      "projects": {
+        "petclinic": {
+          "libraries": 107,
+          "classified": 0,
+          "roles": {
+            "transitive": 91,
+            "direct": 16
+          },
+          "scopes": {
+            "required": 106,
+            "optional": 1
+          }
+        },
+        "jhipster": {
+          "libraries": 134,
+          "classified": 0,
+          "roles": {
+            "transitive": 102,
+            "direct": 32
+          },
+          "scopes": {
+            "required": 134
+          }
+        },
+        "checkstyle": {
+          "libraries": 19,
+          "classified": 0,
+          "roles": {
+            "transitive": 10,
+            "direct": 9
+          },
+          "scopes": {
+            "required": 19
+          }
+        }
+      },
+      "dashboard": {
+        "libraries": {
+          "total": 250,
+          "by_status": {
+            "categorized": 0,
+            "failed": 0,
+            "needs_manual": 250,
+            "pending": 0,
+            "processing": 0
+          },
+          "by_ecosystem": [
+            {
+              "ecosystem": "maven",
+              "count": 250
+            }
+          ]
+        },
+        "categories": {
+          "total": 14,
+          "in_use": 0
+        },
+        "projects": 3,
+        "strategic_marks": 0,
+        "hotspots": [],
+        "unreviewed_hotspots": 0,
+        "version_drift": [
+          {
+            "package_id": "27d1774a-6399-4d66-8f4a-6b4f26825d0f",
+            "package_key": "maven:org.postgresql:postgresql",
+            "name": "org.postgresql/postgresql",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "42.7.14",
+                "projects": [
+                  {
+                    "id": "47eb5642-7e30-4feb-a431-b06e25bdea8e",
+                    "name": "Public application study / petclinic"
+                  }
+                ]
+              },
+              {
+                "version": "42.7.5",
+                "projects": [
+                  {
+                    "id": "c8bc732b-aaac-44a3-b8be-51034a3141ed",
+                    "name": "Public application study / jhipster"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "009e16a1-7584-4019-a932-7d0eee8d5f7e",
+            "package_key": "maven:org.springframework.boot:spring-boot-starter-actuator",
+            "name": "org.springframework.boot/spring-boot-starter-actuator",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "3.4.5",
+                "projects": [
+                  {
+                    "id": "c8bc732b-aaac-44a3-b8be-51034a3141ed",
+                    "name": "Public application study / jhipster"
+                  }
+                ]
+              },
+              {
+                "version": "4.2.0",
+                "projects": [
+                  {
+                    "id": "47eb5642-7e30-4feb-a431-b06e25bdea8e",
+                    "name": "Public application study / petclinic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "9c659a66-6b2f-41f0-a584-d845eff79f86",
+            "package_key": "maven:org.springframework.boot:spring-boot-starter-cache",
+            "name": "org.springframework.boot/spring-boot-starter-cache",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "3.4.5",
+                "projects": [
+                  {
+                    "id": "c8bc732b-aaac-44a3-b8be-51034a3141ed",
+                    "name": "Public application study / jhipster"
+                  }
+                ]
+              },
+              {
+                "version": "4.2.0",
+                "projects": [
+                  {
+                    "id": "47eb5642-7e30-4feb-a431-b06e25bdea8e",
+                    "name": "Public application study / petclinic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "96704c5d-37a7-42fb-9541-8f6d2aa0aa06",
+            "package_key": "maven:org.springframework.boot:spring-boot-starter-data-jpa",
+            "name": "org.springframework.boot/spring-boot-starter-data-jpa",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "3.4.5",
+                "projects": [
+                  {
+                    "id": "c8bc732b-aaac-44a3-b8be-51034a3141ed",
+                    "name": "Public application study / jhipster"
+                  }
+                ]
+              },
+              {
+                "version": "4.2.0",
+                "projects": [
+                  {
+                    "id": "47eb5642-7e30-4feb-a431-b06e25bdea8e",
+                    "name": "Public application study / petclinic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "afc8062d-6740-46a5-9d62-65adef62b446",
+            "package_key": "maven:org.springframework.boot:spring-boot-starter-thymeleaf",
+            "name": "org.springframework.boot/spring-boot-starter-thymeleaf",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "3.4.5",
+                "projects": [
+                  {
+                    "id": "c8bc732b-aaac-44a3-b8be-51034a3141ed",
+                    "name": "Public application study / jhipster"
+                  }
+                ]
+              },
+              {
+                "version": "4.2.0",
+                "projects": [
+                  {
+                    "id": "47eb5642-7e30-4feb-a431-b06e25bdea8e",
+                    "name": "Public application study / petclinic"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "version_drift_packages": 6
+      },
+      "memberships": 260,
+      "classified_memberships": 0,
+      "unique_packages": 187,
+      "classified_packages": 0,
+      "candidates": []
+    },
+    "classified": {
+      "projects": {
+        "petclinic": {
+          "libraries": 107,
+          "classified": 30,
+          "roles": {
+            "transitive": 91,
+            "direct": 16
+          },
+          "scopes": {
+            "required": 106,
+            "optional": 1
+          }
+        },
+        "jhipster": {
+          "libraries": 134,
+          "classified": 47,
+          "roles": {
+            "transitive": 102,
+            "direct": 32
+          },
+          "scopes": {
+            "required": 134
+          }
+        },
+        "checkstyle": {
+          "libraries": 19,
+          "classified": 10,
+          "roles": {
+            "transitive": 10,
+            "direct": 9
+          },
+          "scopes": {
+            "required": 19
+          }
+        }
+      },
+      "dashboard": {
+        "libraries": {
+          "total": 250,
+          "by_status": {
+            "categorized": 82,
+            "failed": 0,
+            "needs_manual": 168,
+            "pending": 0,
+            "processing": 0
+          },
+          "by_ecosystem": [
+            {
+              "ecosystem": "maven",
+              "count": 250
+            }
+          ]
+        },
+        "categories": {
+          "total": 69,
+          "in_use": 55
+        },
+        "projects": 3,
+        "strategic_marks": 0,
+        "hotspots": [
+          {
+            "category_id": "cc0f2058-eeec-499a-be8f-955fdaffbe44",
+            "category_name": "Applications / JDBC database driver",
+            "library_count": 4,
+            "package_count": 3,
+            "reviewed": false
+          },
+          {
+            "category_id": "b81bfaa0-9455-43af-aef9-10768cee3dde",
+            "category_name": "Applications / Java language utilities",
+            "library_count": 2,
+            "package_count": 2,
+            "reviewed": false
+          },
+          {
+            "category_id": "d29e6a04-236a-4e76-860c-6ceb435fb228",
+            "category_name": "Applications / Local cache engine",
+            "library_count": 2,
+            "package_count": 2,
+            "reviewed": false
+          },
+          {
+            "category_id": "d3a59481-212d-4b67-bca4-13a734324fe6",
+            "category_name": "Applications / Logging API and facade",
+            "library_count": 2,
+            "package_count": 2,
+            "reviewed": false
+          },
+          {
+            "category_id": "c8792337-67f6-4d7c-9215-329b995f38fc",
+            "category_name": "Applications / Spring MVC bootstrap",
+            "library_count": 2,
+            "package_count": 2,
+            "reviewed": false
+          }
+        ],
+        "unreviewed_hotspots": 5,
+        "version_drift": [
+          {
+            "package_id": "27d1774a-6399-4d66-8f4a-6b4f26825d0f",
+            "package_key": "maven:org.postgresql:postgresql",
+            "name": "org.postgresql/postgresql",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "42.7.14",
+                "projects": [
+                  {
+                    "id": "47eb5642-7e30-4feb-a431-b06e25bdea8e",
+                    "name": "Public application study / petclinic"
+                  }
+                ]
+              },
+              {
+                "version": "42.7.5",
+                "projects": [
+                  {
+                    "id": "c8bc732b-aaac-44a3-b8be-51034a3141ed",
+                    "name": "Public application study / jhipster"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "009e16a1-7584-4019-a932-7d0eee8d5f7e",
+            "package_key": "maven:org.springframework.boot:spring-boot-starter-actuator",
+            "name": "org.springframework.boot/spring-boot-starter-actuator",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "3.4.5",
+                "projects": [
+                  {
+                    "id": "c8bc732b-aaac-44a3-b8be-51034a3141ed",
+                    "name": "Public application study / jhipster"
+                  }
+                ]
+              },
+              {
+                "version": "4.2.0",
+                "projects": [
+                  {
+                    "id": "47eb5642-7e30-4feb-a431-b06e25bdea8e",
+                    "name": "Public application study / petclinic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "9c659a66-6b2f-41f0-a584-d845eff79f86",
+            "package_key": "maven:org.springframework.boot:spring-boot-starter-cache",
+            "name": "org.springframework.boot/spring-boot-starter-cache",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "3.4.5",
+                "projects": [
+                  {
+                    "id": "c8bc732b-aaac-44a3-b8be-51034a3141ed",
+                    "name": "Public application study / jhipster"
+                  }
+                ]
+              },
+              {
+                "version": "4.2.0",
+                "projects": [
+                  {
+                    "id": "47eb5642-7e30-4feb-a431-b06e25bdea8e",
+                    "name": "Public application study / petclinic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "96704c5d-37a7-42fb-9541-8f6d2aa0aa06",
+            "package_key": "maven:org.springframework.boot:spring-boot-starter-data-jpa",
+            "name": "org.springframework.boot/spring-boot-starter-data-jpa",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "3.4.5",
+                "projects": [
+                  {
+                    "id": "c8bc732b-aaac-44a3-b8be-51034a3141ed",
+                    "name": "Public application study / jhipster"
+                  }
+                ]
+              },
+              {
+                "version": "4.2.0",
+                "projects": [
+                  {
+                    "id": "47eb5642-7e30-4feb-a431-b06e25bdea8e",
+                    "name": "Public application study / petclinic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "afc8062d-6740-46a5-9d62-65adef62b446",
+            "package_key": "maven:org.springframework.boot:spring-boot-starter-thymeleaf",
+            "name": "org.springframework.boot/spring-boot-starter-thymeleaf",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "3.4.5",
+                "projects": [
+                  {
+                    "id": "c8bc732b-aaac-44a3-b8be-51034a3141ed",
+                    "name": "Public application study / jhipster"
+                  }
+                ]
+              },
+              {
+                "version": "4.2.0",
+                "projects": [
+                  {
+                    "id": "47eb5642-7e30-4feb-a431-b06e25bdea8e",
+                    "name": "Public application study / petclinic"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "version_drift_packages": 6
+      },
+      "memberships": 260,
+      "classified_memberships": 87,
+      "unique_packages": 187,
+      "classified_packages": 63,
+      "candidates": []
+    },
+    "counterfactual_policy": {
+      "projects": {
+        "petclinic": {
+          "libraries": 107,
+          "classified": 30,
+          "roles": {
+            "transitive": 91,
+            "direct": 16
+          },
+          "scopes": {
+            "required": 106,
+            "optional": 1
+          }
+        },
+        "jhipster": {
+          "libraries": 134,
+          "classified": 47,
+          "roles": {
+            "transitive": 102,
+            "direct": 32
+          },
+          "scopes": {
+            "required": 134
+          }
+        },
+        "checkstyle": {
+          "libraries": 19,
+          "classified": 10,
+          "roles": {
+            "transitive": 10,
+            "direct": 9
+          },
+          "scopes": {
+            "required": 19
+          }
+        }
+      },
+      "dashboard": {
+        "libraries": {
+          "total": 250,
+          "by_status": {
+            "categorized": 82,
+            "failed": 0,
+            "needs_manual": 168,
+            "pending": 0,
+            "processing": 0
+          },
+          "by_ecosystem": [
+            {
+              "ecosystem": "maven",
+              "count": 250
+            }
+          ]
+        },
+        "categories": {
+          "total": 69,
+          "in_use": 55
+        },
+        "projects": 3,
+        "strategic_marks": 2,
+        "hotspots": [
+          {
+            "category_id": "cc0f2058-eeec-499a-be8f-955fdaffbe44",
+            "category_name": "Applications / JDBC database driver",
+            "library_count": 4,
+            "package_count": 3,
+            "reviewed": true
+          },
+          {
+            "category_id": "b81bfaa0-9455-43af-aef9-10768cee3dde",
+            "category_name": "Applications / Java language utilities",
+            "library_count": 2,
+            "package_count": 2,
+            "reviewed": false
+          },
+          {
+            "category_id": "d29e6a04-236a-4e76-860c-6ceb435fb228",
+            "category_name": "Applications / Local cache engine",
+            "library_count": 2,
+            "package_count": 2,
+            "reviewed": true
+          },
+          {
+            "category_id": "d3a59481-212d-4b67-bca4-13a734324fe6",
+            "category_name": "Applications / Logging API and facade",
+            "library_count": 2,
+            "package_count": 2,
+            "reviewed": false
+          },
+          {
+            "category_id": "c8792337-67f6-4d7c-9215-329b995f38fc",
+            "category_name": "Applications / Spring MVC bootstrap",
+            "library_count": 2,
+            "package_count": 2,
+            "reviewed": false
+          }
+        ],
+        "unreviewed_hotspots": 3,
+        "version_drift": [
+          {
+            "package_id": "27d1774a-6399-4d66-8f4a-6b4f26825d0f",
+            "package_key": "maven:org.postgresql:postgresql",
+            "name": "org.postgresql/postgresql",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "42.7.14",
+                "projects": [
+                  {
+                    "id": "47eb5642-7e30-4feb-a431-b06e25bdea8e",
+                    "name": "Public application study / petclinic"
+                  }
+                ]
+              },
+              {
+                "version": "42.7.5",
+                "projects": [
+                  {
+                    "id": "c8bc732b-aaac-44a3-b8be-51034a3141ed",
+                    "name": "Public application study / jhipster"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "009e16a1-7584-4019-a932-7d0eee8d5f7e",
+            "package_key": "maven:org.springframework.boot:spring-boot-starter-actuator",
+            "name": "org.springframework.boot/spring-boot-starter-actuator",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "3.4.5",
+                "projects": [
+                  {
+                    "id": "c8bc732b-aaac-44a3-b8be-51034a3141ed",
+                    "name": "Public application study / jhipster"
+                  }
+                ]
+              },
+              {
+                "version": "4.2.0",
+                "projects": [
+                  {
+                    "id": "47eb5642-7e30-4feb-a431-b06e25bdea8e",
+                    "name": "Public application study / petclinic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "9c659a66-6b2f-41f0-a584-d845eff79f86",
+            "package_key": "maven:org.springframework.boot:spring-boot-starter-cache",
+            "name": "org.springframework.boot/spring-boot-starter-cache",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "3.4.5",
+                "projects": [
+                  {
+                    "id": "c8bc732b-aaac-44a3-b8be-51034a3141ed",
+                    "name": "Public application study / jhipster"
+                  }
+                ]
+              },
+              {
+                "version": "4.2.0",
+                "projects": [
+                  {
+                    "id": "47eb5642-7e30-4feb-a431-b06e25bdea8e",
+                    "name": "Public application study / petclinic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "96704c5d-37a7-42fb-9541-8f6d2aa0aa06",
+            "package_key": "maven:org.springframework.boot:spring-boot-starter-data-jpa",
+            "name": "org.springframework.boot/spring-boot-starter-data-jpa",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "3.4.5",
+                "projects": [
+                  {
+                    "id": "c8bc732b-aaac-44a3-b8be-51034a3141ed",
+                    "name": "Public application study / jhipster"
+                  }
+                ]
+              },
+              {
+                "version": "4.2.0",
+                "projects": [
+                  {
+                    "id": "47eb5642-7e30-4feb-a431-b06e25bdea8e",
+                    "name": "Public application study / petclinic"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "afc8062d-6740-46a5-9d62-65adef62b446",
+            "package_key": "maven:org.springframework.boot:spring-boot-starter-thymeleaf",
+            "name": "org.springframework.boot/spring-boot-starter-thymeleaf",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "3.4.5",
+                "projects": [
+                  {
+                    "id": "c8bc732b-aaac-44a3-b8be-51034a3141ed",
+                    "name": "Public application study / jhipster"
+                  }
+                ]
+              },
+              {
+                "version": "4.2.0",
+                "projects": [
+                  {
+                    "id": "47eb5642-7e30-4feb-a431-b06e25bdea8e",
+                    "name": "Public application study / petclinic"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "version_drift_packages": 6
+      },
+      "memberships": 260,
+      "classified_memberships": 87,
+      "unique_packages": 187,
+      "classified_packages": 63,
+      "candidates": [
+        {
+          "project": "petclinic",
+          "purl": "pkg:maven/com.github.ben-manes.caffeine/caffeine@3.3.1?type=jar",
+          "package": "com.github.ben-manes.caffeine:caffeine",
+          "category": "Applications / Local cache engine",
+          "source_scope": "required",
+          "dependency_scope": "required",
+          "scope_evidence": "explicit",
+          "accepted_migration": false
+        },
+        {
+          "project": "petclinic",
+          "purl": "pkg:maven/com.h2database/h2@2.5.252?type=jar",
+          "package": "com.h2database:h2",
+          "category": "Applications / JDBC database driver",
+          "source_scope": "required",
+          "dependency_scope": "required",
+          "scope_evidence": "explicit",
+          "accepted_migration": false
+        },
+        {
+          "project": "petclinic",
+          "purl": "pkg:maven/com.mysql/mysql-connector-j@26.10.0?type=jar",
+          "package": "com.mysql:mysql-connector-j",
+          "category": "Applications / JDBC database driver",
+          "source_scope": "required",
+          "dependency_scope": "required",
+          "scope_evidence": "explicit",
+          "accepted_migration": false
+        }
+      ]
+    }
+  },
+  "direct_multi_package_categories": {
+    "Applications / Local cache engine": {
+      "com.github.ben-manes.caffeine:caffeine": [
+        {
+          "project": "petclinic",
+          "purl": "pkg:maven/com.github.ben-manes.caffeine/caffeine@3.3.1?type=jar",
+          "scope": "required"
+        }
+      ],
+      "org.ehcache:ehcache": [
+        {
+          "project": "jhipster",
+          "purl": "pkg:maven/org.ehcache/ehcache@3.10.8?classifier=jakarta&type=jar",
+          "scope": "required"
+        }
+      ]
+    },
+    "Applications / JDBC database driver": {
+      "com.h2database:h2": [
+        {
+          "project": "petclinic",
+          "purl": "pkg:maven/com.h2database/h2@2.5.252?type=jar",
+          "scope": "required"
+        }
+      ],
+      "com.mysql:mysql-connector-j": [
+        {
+          "project": "petclinic",
+          "purl": "pkg:maven/com.mysql/mysql-connector-j@26.10.0?type=jar",
+          "scope": "required"
+        }
+      ],
+      "org.postgresql:postgresql": [
+        {
+          "project": "petclinic",
+          "purl": "pkg:maven/org.postgresql/postgresql@42.7.14?type=jar",
+          "scope": "required"
+        },
+        {
+          "project": "jhipster",
+          "purl": "pkg:maven/org.postgresql/postgresql@42.7.5?type=jar",
+          "scope": "required"
+        }
+      ]
+    },
+    "Applications / Spring MVC bootstrap": {
+      "org.springframework.boot:spring-boot-starter-webmvc": [
+        {
+          "project": "petclinic",
+          "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.2.0?type=jar",
+          "scope": "required"
+        }
+      ],
+      "org.springframework.boot:spring-boot-starter-web": [
+        {
+          "project": "jhipster",
+          "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-web@3.4.5?type=jar",
+          "scope": "required"
+        }
+      ]
+    },
+    "Applications / Java language utilities": {
+      "org.apache.commons:commons-lang3": [
+        {
+          "project": "jhipster",
+          "purl": "pkg:maven/org.apache.commons/commons-lang3@3.17.0?type=jar",
+          "scope": "required"
+        }
+      ],
+      "com.google.guava:guava": [
+        {
+          "project": "checkstyle",
+          "purl": "pkg:maven/com.google.guava/guava@33.7.2-jre?type=jar",
+          "scope": "required"
+        }
+      ]
+    },
+    "Applications / Logging API and facade": {
+      "commons-logging:commons-logging": [
+        {
+          "project": "checkstyle",
+          "purl": "pkg:maven/commons-logging/commons-logging@1.4.0?type=jar",
+          "scope": "required"
+        }
+      ],
+      "org.slf4j:slf4j-api": [
+        {
+          "project": "checkstyle",
+          "purl": "pkg:maven/org.slf4j/slf4j-api@2.0.20?type=jar",
+          "scope": "required"
+        }
+      ]
+    }
+  },
+  "direct_version_drift": {
+    "org.postgresql:postgresql": {
+      "42.7.14": [
+        "petclinic"
+      ],
+      "42.7.5": [
+        "jhipster"
+      ]
+    },
+    "org.springframework.boot:spring-boot-starter-actuator": {
+      "4.2.0": [
+        "petclinic"
+      ],
+      "3.4.5": [
+        "jhipster"
+      ]
+    },
+    "org.springframework.boot:spring-boot-starter-cache": {
+      "4.2.0": [
+        "petclinic"
+      ],
+      "3.4.5": [
+        "jhipster"
+      ]
+    },
+    "org.springframework.boot:spring-boot-starter-data-jpa": {
+      "4.2.0": [
+        "petclinic"
+      ],
+      "3.4.5": [
+        "jhipster"
+      ]
+    },
+    "org.springframework.boot:spring-boot-starter-thymeleaf": {
+      "4.2.0": [
+        "petclinic"
+      ],
+      "3.4.5": [
+        "jhipster"
+      ]
+    },
+    "org.springframework.boot:spring-boot-starter-validation": {
+      "4.2.0": [
+        "petclinic"
+      ],
+      "3.4.5": [
+        "jhipster"
+      ]
+    }
+  },
+  "observations": [
+    {
+      "project": "petclinic",
+      "package": "ch.qos.logback:logback-classic",
+      "purl": "pkg:maven/ch.qos.logback/logback-classic@1.6.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "ch.qos.logback:logback-core",
+      "purl": "pkg:maven/ch.qos.logback/logback-core@1.6.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "com.fasterxml.jackson.core:jackson-annotations",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.21?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JSON mapping annotations"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "com.fasterxml:classmate",
+      "purl": "pkg:maven/com.fasterxml/classmate@1.8.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "com.github.ben-manes.caffeine:caffeine",
+      "purl": "pkg:maven/com.github.ben-manes.caffeine/caffeine@3.3.1?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Local cache engine"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "com.google.errorprone:error_prone_annotations",
+      "purl": "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "com.h2database:h2",
+      "purl": "pkg:maven/com.h2database/h2@2.5.252?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JDBC database driver"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "com.mysql:mysql-connector-j",
+      "purl": "pkg:maven/com.mysql/mysql-connector-j@26.10.0?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JDBC database driver"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "com.sun.istack:istack-commons-runtime",
+      "purl": "pkg:maven/com.sun.istack/istack-commons-runtime@4.1.2?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "com.zaxxer:HikariCP",
+      "purl": "pkg:maven/com.zaxxer/HikariCP@7.1.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JDBC connection pool"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "commons-logging:commons-logging",
+      "purl": "pkg:maven/commons-logging/commons-logging@1.4.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Logging API and facade"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "io.micrometer:micrometer-commons",
+      "purl": "pkg:maven/io.micrometer/micrometer-commons@1.18.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "io.micrometer:micrometer-core",
+      "purl": "pkg:maven/io.micrometer/micrometer-core@1.18.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "io.micrometer:micrometer-jakarta9",
+      "purl": "pkg:maven/io.micrometer/micrometer-jakarta9@1.18.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "io.micrometer:micrometer-observation",
+      "purl": "pkg:maven/io.micrometer/micrometer-observation@1.18.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "jakarta.activation:jakarta.activation-api",
+      "purl": "pkg:maven/jakarta.activation/jakarta.activation-api@2.1.4?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "jakarta.annotation:jakarta.annotation-api",
+      "purl": "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Common annotation API"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "jakarta.inject:jakarta.inject-api",
+      "purl": "pkg:maven/jakarta.inject/jakarta.inject-api@2.0.1?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "jakarta.persistence:jakarta.persistence-api",
+      "purl": "pkg:maven/jakarta.persistence/jakarta.persistence-api@3.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "jakarta.transaction:jakarta.transaction-api",
+      "purl": "pkg:maven/jakarta.transaction/jakarta.transaction-api@2.0.1?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Distributed transaction API"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "jakarta.validation:jakarta.validation-api",
+      "purl": "pkg:maven/jakarta.validation/jakarta.validation-api@3.1.1?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "jakarta.xml.bind:jakarta.xml.bind-api",
+      "purl": "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@4.0.5?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / XML binding API"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "javax.cache:cache-api",
+      "purl": "pkg:maven/javax.cache/cache-api@1.1.1?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JCache API"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "net.bytebuddy:byte-buddy",
+      "purl": "pkg:maven/net.bytebuddy/byte-buddy@1.18.17?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.antlr:antlr4-runtime",
+      "purl": "pkg:maven/org.antlr/antlr4-runtime@4.13.2?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Generated parser runtime"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.apache.logging.log4j:log4j-api",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-api@2.26.1?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Logging API and facade"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.apache.logging.log4j:log4j-to-slf4j",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-to-slf4j@2.26.1?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.apache.tomcat.embed:tomcat-embed-core",
+      "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.27?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.apache.tomcat.embed:tomcat-embed-el",
+      "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@11.0.27?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.apache.tomcat.embed:tomcat-embed-websocket",
+      "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.27?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.aspectj:aspectjweaver",
+      "purl": "pkg:maven/org.aspectj/aspectjweaver@1.9.27?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.attoparser:attoparser",
+      "purl": "pkg:maven/org.attoparser/attoparser@2.0.10.RELEASE?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.checkerframework:checker-qual",
+      "purl": "pkg:maven/org.checkerframework/checker-qual@3.55.1?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.eclipse.angus:angus-activation",
+      "purl": "pkg:maven/org.eclipse.angus/angus-activation@2.0.3?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.glassfish.jaxb:jaxb-core",
+      "purl": "pkg:maven/org.glassfish.jaxb/jaxb-core@4.0.9?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.glassfish.jaxb:jaxb-runtime",
+      "purl": "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.9?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.glassfish.jaxb:txw2",
+      "purl": "pkg:maven/org.glassfish.jaxb/txw2@4.0.9?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.hdrhistogram:HdrHistogram",
+      "purl": "pkg:maven/org.hdrhistogram/HdrHistogram@2.2.2?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.hibernate.models:hibernate-models",
+      "purl": "pkg:maven/org.hibernate.models/hibernate-models@1.1.2?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.hibernate.orm:hibernate-core",
+      "purl": "pkg:maven/org.hibernate.orm/hibernate-core@7.4.15.Final?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Object relational mapping engine"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.hibernate.validator:hibernate-validator",
+      "purl": "pkg:maven/org.hibernate.validator/hibernate-validator@9.1.6.Final?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Bean validation engine"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.jboss.logging:jboss-logging",
+      "purl": "pkg:maven/org.jboss.logging/jboss-logging@3.6.3.Final?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.jspecify:jspecify",
+      "purl": "pkg:maven/org.jspecify/jspecify@1.0.1?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.postgresql:postgresql",
+      "purl": "pkg:maven/org.postgresql/postgresql@42.7.14?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JDBC database driver"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.slf4j:jul-to-slf4j",
+      "purl": "pkg:maven/org.slf4j/jul-to-slf4j@2.0.20?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.slf4j:slf4j-api",
+      "purl": "pkg:maven/org.slf4j/slf4j-api@2.0.20?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Logging API and facade"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-actuator-autoconfigure",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-actuator",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-actuator@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-autoconfigure",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-cache",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-cache@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-data-commons",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-data-commons@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-data-jpa",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-data-jpa@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-devtools",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-devtools@4.2.0?type=jar",
+      "role": "direct",
+      "scope": "optional",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Development restart tooling"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-health",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-health@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-hibernate",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-hibernate@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-http-converter",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-http-converter@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-jackson",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-jackson@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-jdbc",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-jdbc@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-jpa",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-jpa@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-micrometer-metrics",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-micrometer-metrics@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-micrometer-observation",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-micrometer-observation@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-persistence",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-persistence@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-servlet",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-servlet@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-sql",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-sql@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-starter-actuator",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-actuator@4.2.0?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Actuator bootstrap"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-starter-cache",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-cache@4.2.0?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Spring cache bootstrap"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-starter-data-jpa",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-data-jpa@4.2.0?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Spring Data JPA bootstrap"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-starter-jackson",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-jackson@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-starter-jdbc",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-jdbc@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-starter-logging",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-logging@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Logging bootstrap"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-starter-micrometer-metrics",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-micrometer-metrics@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-starter-thymeleaf",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-thymeleaf@4.2.0?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Thymeleaf bootstrap"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-starter-tomcat-runtime",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat-runtime@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-starter-tomcat",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-starter-validation",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-validation@4.2.0?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Bean validation bootstrap"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-starter-webmvc",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-webmvc@4.2.0?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Spring MVC bootstrap"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-starter",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-thymeleaf",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-thymeleaf@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-tomcat",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-tomcat@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-transaction",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-transaction@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-validation",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-validation@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-web-server",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-web-server@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot-webmvc",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-webmvc@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.boot:spring-boot",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.data:spring-data-commons",
+      "purl": "pkg:maven/org.springframework.data/spring-data-commons@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework.data:spring-data-jpa",
+      "purl": "pkg:maven/org.springframework.data/spring-data-jpa@4.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework:spring-aop",
+      "purl": "pkg:maven/org.springframework/spring-aop@7.1.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework:spring-aspects",
+      "purl": "pkg:maven/org.springframework/spring-aspects@7.1.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework:spring-beans",
+      "purl": "pkg:maven/org.springframework/spring-beans@7.1.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Bean container infrastructure"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework:spring-context-support",
+      "purl": "pkg:maven/org.springframework/spring-context-support@7.1.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework:spring-context",
+      "purl": "pkg:maven/org.springframework/spring-context@7.1.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework:spring-core",
+      "purl": "pkg:maven/org.springframework/spring-core@7.1.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Framework core infrastructure"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework:spring-expression",
+      "purl": "pkg:maven/org.springframework/spring-expression@7.1.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework:spring-jdbc",
+      "purl": "pkg:maven/org.springframework/spring-jdbc@7.1.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework:spring-orm",
+      "purl": "pkg:maven/org.springframework/spring-orm@7.1.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework:spring-tx",
+      "purl": "pkg:maven/org.springframework/spring-tx@7.1.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework:spring-web",
+      "purl": "pkg:maven/org.springframework/spring-web@7.1.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.springframework:spring-webmvc",
+      "purl": "pkg:maven/org.springframework/spring-webmvc@7.1.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.thymeleaf:thymeleaf-spring6",
+      "purl": "pkg:maven/org.thymeleaf/thymeleaf-spring6@3.1.7.RELEASE?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.thymeleaf:thymeleaf",
+      "purl": "pkg:maven/org.thymeleaf/thymeleaf@3.1.7.RELEASE?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.unbescape:unbescape",
+      "purl": "pkg:maven/org.unbescape/unbescape@1.1.8.RELEASE?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "org.webjars.npm:bootstrap",
+      "purl": "pkg:maven/org.webjars.npm/bootstrap@5.3.9?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Browser CSS framework"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.webjars.npm:font-awesome",
+      "purl": "pkg:maven/org.webjars.npm/font-awesome@4.7.0?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Browser icon assets"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.webjars:webjars-locator-lite",
+      "purl": "pkg:maven/org.webjars/webjars-locator-lite@1.1.5?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / WebJar resource location"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "org.yaml:snakeyaml",
+      "purl": "pkg:maven/org.yaml/snakeyaml@2.7?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / YAML processing"
+      ]
+    },
+    {
+      "project": "petclinic",
+      "package": "tools.jackson.core:jackson-core",
+      "purl": "pkg:maven/tools.jackson.core/jackson-core@3.1.8?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "petclinic",
+      "package": "tools.jackson.core:jackson-databind",
+      "purl": "pkg:maven/tools.jackson.core/jackson-databind@3.1.8?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "ch.qos.logback:logback-classic",
+      "purl": "pkg:maven/ch.qos.logback/logback-classic@1.5.18?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "ch.qos.logback:logback-core",
+      "purl": "pkg:maven/ch.qos.logback/logback-core@1.5.18?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "com.carrotsearch:hppc",
+      "purl": "pkg:maven/com.carrotsearch/hppc@0.9.1?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "com.fasterxml.jackson.core:jackson-annotations",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.18.3?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JSON mapping annotations"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "com.fasterxml.jackson.core:jackson-core",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.18.3?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JSON streaming parser and generator"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.3?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JSON object binding"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml",
+      "purl": "pkg:maven/com.fasterxml.jackson.dataformat/jackson-dataformat-yaml@2.18.3?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "com.fasterxml.jackson.datatype:jackson-datatype-hibernate6",
+      "purl": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-hibernate6@2.18.3?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JSON Hibernate type support"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "com.fasterxml.jackson.datatype:jackson-datatype-hppc",
+      "purl": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-hppc@2.18.3?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JSON HPPC type support"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "com.fasterxml.jackson.datatype:jackson-datatype-jdk8",
+      "purl": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jdk8@2.18.3?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
+      "purl": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.18.3?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JSON Java time support"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "com.fasterxml.jackson.module:jackson-module-jaxb-annotations",
+      "purl": "pkg:maven/com.fasterxml.jackson.module/jackson-module-jaxb-annotations@2.18.3?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JSON JAXB annotation interpretation"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "com.fasterxml.jackson.module:jackson-module-parameter-names",
+      "purl": "pkg:maven/com.fasterxml.jackson.module/jackson-module-parameter-names@2.18.3?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "com.fasterxml:classmate",
+      "purl": "pkg:maven/com.fasterxml/classmate@1.7.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "com.github.stephenc.jcip:jcip-annotations",
+      "purl": "pkg:maven/com.github.stephenc.jcip/jcip-annotations@1.0-1?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "com.nimbusds:nimbus-jose-jwt",
+      "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@9.37.3?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "com.opencsv:opencsv",
+      "purl": "pkg:maven/com.opencsv/opencsv@5.9?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "com.sun.istack:istack-commons-runtime",
+      "purl": "pkg:maven/com.sun.istack/istack-commons-runtime@4.1.2?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "com.zaxxer:HikariCP",
+      "purl": "pkg:maven/com.zaxxer/HikariCP@5.1.0?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JDBC connection pool"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "commons-io:commons-io",
+      "purl": "pkg:maven/commons-io/commons-io@2.16.1?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Stream and file utilities"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "io.micrometer:micrometer-commons",
+      "purl": "pkg:maven/io.micrometer/micrometer-commons@1.14.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "io.micrometer:micrometer-core",
+      "purl": "pkg:maven/io.micrometer/micrometer-core@1.14.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "io.micrometer:micrometer-jakarta9",
+      "purl": "pkg:maven/io.micrometer/micrometer-jakarta9@1.14.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "io.micrometer:micrometer-observation",
+      "purl": "pkg:maven/io.micrometer/micrometer-observation@1.14.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "io.micrometer:micrometer-registry-prometheus-simpleclient",
+      "purl": "pkg:maven/io.micrometer/micrometer-registry-prometheus-simpleclient@1.14.6?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Prometheus metric export"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "io.prometheus:simpleclient",
+      "purl": "pkg:maven/io.prometheus/simpleclient@0.16.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "io.prometheus:simpleclient_common",
+      "purl": "pkg:maven/io.prometheus/simpleclient_common@0.16.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "io.prometheus:simpleclient_tracer_common",
+      "purl": "pkg:maven/io.prometheus/simpleclient_tracer_common@0.16.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "io.prometheus:simpleclient_tracer_otel",
+      "purl": "pkg:maven/io.prometheus/simpleclient_tracer_otel@0.16.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "io.prometheus:simpleclient_tracer_otel_agent",
+      "purl": "pkg:maven/io.prometheus/simpleclient_tracer_otel_agent@0.16.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "io.smallrye:jandex",
+      "purl": "pkg:maven/io.smallrye/jandex@3.2.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "io.swagger.core.v3:swagger-annotations-jakarta",
+      "purl": "pkg:maven/io.swagger.core.v3/swagger-annotations-jakarta@2.2.30?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "io.swagger.core.v3:swagger-core-jakarta",
+      "purl": "pkg:maven/io.swagger.core.v3/swagger-core-jakarta@2.2.30?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "io.swagger.core.v3:swagger-models-jakarta",
+      "purl": "pkg:maven/io.swagger.core.v3/swagger-models-jakarta@2.2.30?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "io.undertow:undertow-core",
+      "purl": "pkg:maven/io.undertow/undertow-core@2.3.18.Final?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "io.undertow:undertow-servlet",
+      "purl": "pkg:maven/io.undertow/undertow-servlet@2.3.18.Final?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "io.undertow:undertow-websockets-jsr",
+      "purl": "pkg:maven/io.undertow/undertow-websockets-jsr@2.3.18.Final?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "jakarta.activation:jakarta.activation-api",
+      "purl": "pkg:maven/jakarta.activation/jakarta.activation-api@2.1.3?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "jakarta.annotation:jakarta.annotation-api",
+      "purl": "pkg:maven/jakarta.annotation/jakarta.annotation-api@2.1.1?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Common annotation API"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "jakarta.inject:jakarta.inject-api",
+      "purl": "pkg:maven/jakarta.inject/jakarta.inject-api@2.0.1?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "jakarta.persistence:jakarta.persistence-api",
+      "purl": "pkg:maven/jakarta.persistence/jakarta.persistence-api@3.1.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "jakarta.servlet:jakarta.servlet-api",
+      "purl": "pkg:maven/jakarta.servlet/jakarta.servlet-api@6.0.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "jakarta.transaction:jakarta.transaction-api",
+      "purl": "pkg:maven/jakarta.transaction/jakarta.transaction-api@2.0.1?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Distributed transaction API"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "jakarta.validation:jakarta.validation-api",
+      "purl": "pkg:maven/jakarta.validation/jakarta.validation-api@3.0.2?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "jakarta.websocket:jakarta.websocket-api",
+      "purl": "pkg:maven/jakarta.websocket/jakarta.websocket-api@2.1.1?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "jakarta.websocket:jakarta.websocket-client-api",
+      "purl": "pkg:maven/jakarta.websocket/jakarta.websocket-client-api@2.1.1?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "jakarta.xml.bind:jakarta.xml.bind-api",
+      "purl": "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@4.0.2?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / XML binding API"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "javax.cache:cache-api",
+      "purl": "pkg:maven/javax.cache/cache-api@1.1.1?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JCache API"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "javax.xml.bind:jaxb-api",
+      "purl": "pkg:maven/javax.xml.bind/jaxb-api@2.2.12?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "net.bytebuddy:byte-buddy",
+      "purl": "pkg:maven/net.bytebuddy/byte-buddy@1.15.11?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.antlr:antlr4-runtime",
+      "purl": "pkg:maven/org.antlr/antlr4-runtime@4.13.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Generated parser runtime"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.apache.commons:commons-collections4",
+      "purl": "pkg:maven/org.apache.commons/commons-collections4@4.4?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Collection extensions"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.apache.commons:commons-compress",
+      "purl": "pkg:maven/org.apache.commons/commons-compress@1.25.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Archive and compression formats"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.apache.commons:commons-lang3",
+      "purl": "pkg:maven/org.apache.commons/commons-lang3@3.17.0?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Java language utilities"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.apache.commons:commons-text",
+      "purl": "pkg:maven/org.apache.commons/commons-text@1.12.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Text processing"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.apache.logging.log4j:log4j-api",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-api@2.24.3?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Logging API and facade"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.apache.logging.log4j:log4j-to-slf4j",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-to-slf4j@2.24.3?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.apache.tomcat.embed:tomcat-embed-el",
+      "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@10.1.40?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.aspectj:aspectjweaver",
+      "purl": "pkg:maven/org.aspectj/aspectjweaver@1.9.24?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.attoparser:attoparser",
+      "purl": "pkg:maven/org.attoparser/attoparser@2.0.7.RELEASE?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.checkerframework:checker-qual",
+      "purl": "pkg:maven/org.checkerframework/checker-qual@3.48.3?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.eclipse.angus:angus-activation",
+      "purl": "pkg:maven/org.eclipse.angus/angus-activation@2.0.2?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.eclipse.angus:jakarta.mail",
+      "purl": "pkg:maven/org.eclipse.angus/jakarta.mail@2.0.3?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.ehcache:ehcache",
+      "purl": "pkg:maven/org.ehcache/ehcache@3.10.8?classifier=jakarta&type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Local cache engine"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.glassfish.jaxb:jaxb-core",
+      "purl": "pkg:maven/org.glassfish.jaxb/jaxb-core@4.0.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.glassfish.jaxb:jaxb-runtime",
+      "purl": "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.glassfish.jaxb:txw2",
+      "purl": "pkg:maven/org.glassfish.jaxb/txw2@4.0.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.hdrhistogram:HdrHistogram",
+      "purl": "pkg:maven/org.hdrhistogram/HdrHistogram@2.2.2?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.hibernate.common:hibernate-commons-annotations",
+      "purl": "pkg:maven/org.hibernate.common/hibernate-commons-annotations@7.0.3.Final?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.hibernate.orm:hibernate-core",
+      "purl": "pkg:maven/org.hibernate.orm/hibernate-core@6.6.13.Final?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Object relational mapping engine"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.hibernate.orm:hibernate-jcache",
+      "purl": "pkg:maven/org.hibernate.orm/hibernate-jcache@6.6.13.Final?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / ORM JCache integration"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.hibernate.validator:hibernate-validator",
+      "purl": "pkg:maven/org.hibernate.validator/hibernate-validator@8.0.2.Final?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Bean validation engine"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.jboss.logging:jboss-logging",
+      "purl": "pkg:maven/org.jboss.logging/jboss-logging@3.6.1.Final?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.jboss.threads:jboss-threads",
+      "purl": "pkg:maven/org.jboss.threads/jboss-threads@3.5.0.Final?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.jboss.xnio:xnio-api",
+      "purl": "pkg:maven/org.jboss.xnio/xnio-api@3.8.16.Final?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.jboss.xnio:xnio-nio",
+      "purl": "pkg:maven/org.jboss.xnio/xnio-nio@3.8.16.Final?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.latencyutils:LatencyUtils",
+      "purl": "pkg:maven/org.latencyutils/LatencyUtils@2.0.3?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.liquibase:liquibase-core",
+      "purl": "pkg:maven/org.liquibase/liquibase-core@4.29.2?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Database schema migration"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.mapstruct:mapstruct",
+      "purl": "pkg:maven/org.mapstruct/mapstruct@1.6.3?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Bean mapping annotations"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.postgresql:postgresql",
+      "purl": "pkg:maven/org.postgresql/postgresql@42.7.5?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JDBC database driver"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.slf4j:jul-to-slf4j",
+      "purl": "pkg:maven/org.slf4j/jul-to-slf4j@2.0.17?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.slf4j:slf4j-api",
+      "purl": "pkg:maven/org.slf4j/slf4j-api@2.0.17?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Logging API and facade"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springdoc:springdoc-openapi-starter-common",
+      "purl": "pkg:maven/org.springdoc/springdoc-openapi-starter-common@2.8.8?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springdoc:springdoc-openapi-starter-webmvc-api",
+      "purl": "pkg:maven/org.springdoc/springdoc-openapi-starter-webmvc-api@2.8.8?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / OpenAPI documentation integration"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-actuator-autoconfigure",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-actuator-autoconfigure@3.4.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-actuator",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-actuator@3.4.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-autoconfigure",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-autoconfigure@3.4.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-loader-tools",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-loader-tools@3.4.5?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Executable archive tooling"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-starter-actuator",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-actuator@3.4.5?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Actuator bootstrap"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-starter-aop",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-aop@3.4.5?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Spring AOP bootstrap"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-starter-cache",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-cache@3.4.5?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Spring cache bootstrap"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-starter-data-jpa",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-data-jpa@3.4.5?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Spring Data JPA bootstrap"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-starter-jdbc",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-jdbc@3.4.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-starter-json",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-json@3.4.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-starter-logging",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-logging@3.4.5?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Logging bootstrap"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-starter-mail",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-mail@3.4.5?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Mail bootstrap"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-starter-oauth2-resource-server",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-oauth2-resource-server@3.4.5?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / OAuth resource server bootstrap"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-starter-security",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-security@3.4.5?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Security bootstrap"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-starter-thymeleaf",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-thymeleaf@3.4.5?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Thymeleaf bootstrap"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-starter-undertow",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-undertow@3.4.5?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Undertow server bootstrap"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-starter-validation",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-validation@3.4.5?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Bean validation bootstrap"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-starter-web",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter-web@3.4.5?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Spring MVC bootstrap"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot-starter",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot-starter@3.4.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.boot:spring-boot",
+      "purl": "pkg:maven/org.springframework.boot/spring-boot@3.4.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.data:spring-data-commons",
+      "purl": "pkg:maven/org.springframework.data/spring-data-commons@3.4.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.data:spring-data-jpa",
+      "purl": "pkg:maven/org.springframework.data/spring-data-jpa@3.4.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.security:spring-security-config",
+      "purl": "pkg:maven/org.springframework.security/spring-security-config@6.4.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.security:spring-security-core",
+      "purl": "pkg:maven/org.springframework.security/spring-security-core@6.4.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.security:spring-security-crypto",
+      "purl": "pkg:maven/org.springframework.security/spring-security-crypto@6.4.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.security:spring-security-data",
+      "purl": "pkg:maven/org.springframework.security/spring-security-data@6.4.5?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Repository security integration"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.security:spring-security-oauth2-core",
+      "purl": "pkg:maven/org.springframework.security/spring-security-oauth2-core@6.4.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.security:spring-security-oauth2-jose",
+      "purl": "pkg:maven/org.springframework.security/spring-security-oauth2-jose@6.4.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.security:spring-security-oauth2-resource-server",
+      "purl": "pkg:maven/org.springframework.security/spring-security-oauth2-resource-server@6.4.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework.security:spring-security-web",
+      "purl": "pkg:maven/org.springframework.security/spring-security-web@6.4.5?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework:spring-aop",
+      "purl": "pkg:maven/org.springframework/spring-aop@6.2.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework:spring-aspects",
+      "purl": "pkg:maven/org.springframework/spring-aspects@6.2.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework:spring-beans",
+      "purl": "pkg:maven/org.springframework/spring-beans@6.2.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Bean container infrastructure"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework:spring-context-support",
+      "purl": "pkg:maven/org.springframework/spring-context-support@6.2.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework:spring-context",
+      "purl": "pkg:maven/org.springframework/spring-context@6.2.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework:spring-core",
+      "purl": "pkg:maven/org.springframework/spring-core@6.2.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Framework core infrastructure"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework:spring-expression",
+      "purl": "pkg:maven/org.springframework/spring-expression@6.2.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework:spring-jcl",
+      "purl": "pkg:maven/org.springframework/spring-jcl@6.2.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework:spring-jdbc",
+      "purl": "pkg:maven/org.springframework/spring-jdbc@6.2.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework:spring-orm",
+      "purl": "pkg:maven/org.springframework/spring-orm@6.2.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework:spring-tx",
+      "purl": "pkg:maven/org.springframework/spring-tx@6.2.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework:spring-web",
+      "purl": "pkg:maven/org.springframework/spring-web@6.2.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.springframework:spring-webmvc",
+      "purl": "pkg:maven/org.springframework/spring-webmvc@6.2.6?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.thymeleaf:thymeleaf-spring6",
+      "purl": "pkg:maven/org.thymeleaf/thymeleaf-spring6@3.1.3.RELEASE?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.thymeleaf:thymeleaf",
+      "purl": "pkg:maven/org.thymeleaf/thymeleaf@3.1.3.RELEASE?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.unbescape:unbescape",
+      "purl": "pkg:maven/org.unbescape/unbescape@1.1.6.RELEASE?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.wildfly.client:wildfly-client-config",
+      "purl": "pkg:maven/org.wildfly.client/wildfly-client-config@1.0.1.Final?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.wildfly.common:wildfly-common",
+      "purl": "pkg:maven/org.wildfly.common/wildfly-common@1.5.4.Final?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "jhipster",
+      "package": "org.yaml:snakeyaml",
+      "purl": "pkg:maven/org.yaml/snakeyaml@2.3?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / YAML processing"
+      ]
+    },
+    {
+      "project": "jhipster",
+      "package": "tech.jhipster:jhipster-framework",
+      "purl": "pkg:maven/tech.jhipster/jhipster-framework@8.11.0?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JHipster application support"
+      ]
+    },
+    {
+      "project": "checkstyle",
+      "package": "com.google.code.findbugs:jsr305",
+      "purl": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "checkstyle",
+      "package": "com.google.errorprone:error_prone_annotations",
+      "purl": "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "checkstyle",
+      "package": "com.google.guava:failureaccess",
+      "purl": "pkg:maven/com.google.guava/failureaccess@1.0.3?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "checkstyle",
+      "package": "com.google.guava:guava",
+      "purl": "pkg:maven/com.google.guava/guava@33.7.2-jre?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Java language utilities"
+      ]
+    },
+    {
+      "project": "checkstyle",
+      "package": "com.google.guava:listenablefuture",
+      "purl": "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "checkstyle",
+      "package": "com.google.j2objc:j2objc-annotations",
+      "purl": "pkg:maven/com.google.j2objc/j2objc-annotations@3.1?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "checkstyle",
+      "package": "commons-beanutils:commons-beanutils",
+      "purl": "pkg:maven/commons-beanutils/commons-beanutils@1.11.0?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / JavaBean property access"
+      ]
+    },
+    {
+      "project": "checkstyle",
+      "package": "commons-collections:commons-collections",
+      "purl": "pkg:maven/commons-collections/commons-collections@3.2.2?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Collection extensions"
+      ]
+    },
+    {
+      "project": "checkstyle",
+      "package": "commons-logging:commons-logging",
+      "purl": "pkg:maven/commons-logging/commons-logging@1.4.0?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Logging API and facade"
+      ]
+    },
+    {
+      "project": "checkstyle",
+      "package": "info.picocli:picocli",
+      "purl": "pkg:maven/info.picocli/picocli@4.7.7?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Command line parsing"
+      ]
+    },
+    {
+      "project": "checkstyle",
+      "package": "net.sf.saxon:Saxon-HE",
+      "purl": "pkg:maven/net.sf.saxon/Saxon-HE@13.1?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / XPath and XSLT engine"
+      ]
+    },
+    {
+      "project": "checkstyle",
+      "package": "org.antlr:antlr4-runtime",
+      "purl": "pkg:maven/org.antlr/antlr4-runtime@4.13.2?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Generated parser runtime"
+      ]
+    },
+    {
+      "project": "checkstyle",
+      "package": "org.javassist:javassist",
+      "purl": "pkg:maven/org.javassist/javassist@3.28.0-GA?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "checkstyle",
+      "package": "org.jspecify:jspecify",
+      "purl": "pkg:maven/org.jspecify/jspecify@1.0.1?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "checkstyle",
+      "package": "org.reflections:reflections",
+      "purl": "pkg:maven/org.reflections/reflections@0.10.2?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Classpath discovery"
+      ]
+    },
+    {
+      "project": "checkstyle",
+      "package": "org.slf4j:slf4j-api",
+      "purl": "pkg:maven/org.slf4j/slf4j-api@2.0.20?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Logging API and facade"
+      ]
+    },
+    {
+      "project": "checkstyle",
+      "package": "org.slf4j:slf4j-simple",
+      "purl": "pkg:maven/org.slf4j/slf4j-simple@2.0.20?type=jar",
+      "role": "direct",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": [
+        "Applications / Logging implementation"
+      ]
+    },
+    {
+      "project": "checkstyle",
+      "package": "org.xmlresolver:xmlresolver",
+      "purl": "pkg:maven/org.xmlresolver/xmlresolver@6.1.0?classifier=data&type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    },
+    {
+      "project": "checkstyle",
+      "package": "org.xmlresolver:xmlresolver",
+      "purl": "pkg:maven/org.xmlresolver/xmlresolver@6.1.0?type=jar",
+      "role": "transitive",
+      "scope": "required",
+      "scope_evidence": "explicit",
+      "categories": []
+    }
+  ],
+  "accepted_migrations": 0,
+  "limitations": [
+    "Prepared partial catalog, not held-out classifier accuracy.",
+    "Declared scope and source references do not establish deployed usage.",
+    "Counterfactual policies are not organizational standards or approved migrations.",
+    "Three public applications, including two Spring samples, are not a representative enterprise portfolio.",
+    "Dashboard hotspot and drift lists are capped; full direct multi-package groups are derived from reports."
+  ]
+}

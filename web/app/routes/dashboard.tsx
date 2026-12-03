@@ -51,6 +51,7 @@ function Statistics({ role, stats }: { role: Me["role"]; stats: DashboardStats }
   const byStatus = stats.libraries.by_status ?? {};
   const ecosystems = stats.libraries.by_ecosystem ?? [];
   const hotspots = stats.hotspots ?? [];
+  const versionDrift = stats.version_drift ?? [];
   const statuses = [
     { label: "Categorized", count: byStatus.categorized ?? 0 },
     { label: "Needs review", count: byStatus.needs_manual ?? 0 },
@@ -88,7 +89,7 @@ function Statistics({ role, stats }: { role: Me["role"]; stats: DashboardStats }
       <section>
         <h2 className="font-serif text-lg font-semibold">Redundancy hotspots</h2>
         <p className="mt-1 text-sm text-ink-faint">
-          Categories with two or more libraries used directly by projects.
+          Categories with two or more distinct packages used directly by projects.
         </p>
         {hotspots.length === 0 ? (
           <p className="mt-2 text-sm text-ink-dim">No redundancy found yet.</p>
@@ -98,7 +99,7 @@ function Statistics({ role, stats }: { role: Me["role"]; stats: DashboardStats }
               <li key={hotspot.category_id} className="flex items-center justify-between gap-4 py-2">
                 <span>{hotspot.category_name}</span>
                 <span className="flex items-center gap-3">
-                  <span className="text-ink-dim">{hotspot.library_count} libraries</span>
+                  <span className="text-ink-dim">{hotspot.package_count} packages</span>
                   {hotspot.reviewed ? (
                     <Badge tone="accent">Reviewed</Badge>
                   ) : (
@@ -108,6 +109,48 @@ function Statistics({ role, stats }: { role: Me["role"]; stats: DashboardStats }
               </li>
             ))}
           </ul>
+        )}
+      </section>
+
+      <section>
+        <h2 className="font-serif text-lg font-semibold">Version drift</h2>
+        <p className="mt-1 text-sm text-ink-faint">
+          Different versions of the same package used directly by projects.
+        </p>
+        {versionDrift.length === 0 ? (
+          <p className="mt-2 text-sm text-ink-dim">No version drift found in direct dependencies.</p>
+        ) : (
+          <ul className="mt-2 divide-y divide-rule border-y border-rule text-sm">
+            {versionDrift.map((entry) => (
+              <li key={entry.package_id} className="space-y-2 py-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="break-all font-mono">{entry.name}</span>
+                  <span className="text-ink-dim">
+                    {(entry.versions ?? []).length} versions · {entry.project_count} {entry.project_count === 1 ? "project" : "projects"}
+                  </span>
+                </div>
+                <ul className="space-y-1">
+                  {(entry.versions ?? []).map((usage) => (
+                    <li key={usage.version} className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <code className="text-ink-dim">{usage.version}</code>
+                      <span className="flex flex-wrap gap-x-3 gap-y-1">
+                        {(usage.projects ?? []).map((project) => role === "admin" ? (
+                          <span key={project.id}>{project.name}</span>
+                        ) : (
+                          <Link key={project.id} to={`/redundancy?project=${encodeURIComponent(project.id)}`} className={LINK_CLASSES}>
+                            {project.name}
+                          </Link>
+                        ))}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        )}
+        {stats.version_drift_packages > versionDrift.length && (
+          <p className="mt-2 text-xs text-ink-faint">Showing {versionDrift.length} of {stats.version_drift_packages} packages with version drift.</p>
         )}
       </section>
 

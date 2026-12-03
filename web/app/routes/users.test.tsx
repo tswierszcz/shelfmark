@@ -11,7 +11,7 @@ import Users from "./users";
 const EMPTY_ROW = "No users yet.";
 
 function renderUsers(response: Parameters<typeof renderRoute>[1]["fetch"]) {
-  renderRoute(Users, { path: "/users", role: "admin", fetch: response });
+  renderRoute(Users, { path: "/users", role: "admin", fetch: { "GET /api/access-requests": { body: [] }, ...response } });
 }
 
 describe("/users list states", () => {

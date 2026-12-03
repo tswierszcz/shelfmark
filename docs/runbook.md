@@ -25,7 +25,7 @@ Set with `fly secrets set` (stored encrypted, injected as env vars at boot, not 
 |---|---|---|
 | `DATABASE_URL` | yes | Set by `fly mpg attach`. Do not set by hand. |
 | `SESSION_SECRET` | yes | Random, at least 32 bytes, e.g. `openssl rand -base64 48`. Rotating it logs everyone out. |
-| `OPENROUTER_API_KEY` | yes | Must be a **new** key; the old one returns 401 and every library fails categorization. |
+| `OPENROUTER_API_KEY` | legacy only | Must be a **new** key; the old one returns 401 and every library fails categorization. |
 | `OPENROUTER_MODEL` | no | Overrides the default model. |
 | `GITHUB_TOKEN` | no | Raises GitHub API rate limits for the catalog queue. |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` | yes | Seed account (admin). |
@@ -46,6 +46,38 @@ cd backend && go run ./cmd/hashpw
 fly secrets set ADMIN_PASSWORD_HASH='$2a$10$...'   # correct
 fly secrets set ADMIN_PASSWORD_HASH="$2a$10$..."   # WRONG: hash is mangled
 ```
+
+## Google login and manual account approval
+
+Google login is optional. Leave `GOOGLE_OIDC_CLIENT_ID`, `GOOGLE_OIDC_CLIENT_SECRET` and `GOOGLE_OIDC_REDIRECT_URL` empty to disable it. Set all three together; partial or invalid configuration fails startup. Discovery is lazy, so a Google outage does not prevent startup or password login. The issuer is fixed to Google in production; there is no configurable alternate provider.
+
+Prepare a Google OAuth web client and consent screen using the [Google OpenID Connect setup guide](https://developers.google.com/identity/openid-connect/openid-connect#settingup). Register the exact callback `https://<demo-host>/api/auth/google/callback` and put that same value in `GOOGLE_OIDC_REDIRECT_URL`. The application requests only `openid email`. Store the client ID, client secret and redirect URL in deployment secrets; never in SPA settings or committed files. Apply secret changes through the operator's deployment procedure. Keep `GOOGLE_OIDC_ALLOW_LOCAL_HTTP=false` in production; `true` permits only loopback HTTP callbacks for local development. Client secret rotation requires restarting the app with the new value.
+
+Before opening a demo, inspect its database and retain only public sample data. All approved users see the same portfolio: viewer is read-only, architect can change shared data. Approval does not create a tenant. Keep a working local admin account and verify password login before enabling Google. Existing local accounts are not automatically linked by email; a collision blocks approval and requires a separate identity verification process, which this feature does not implement.
+
+First Google login creates a pending request and no app session. Admin opens Users → Google access requests, refreshes and approves viewer (default) or architect, or denies access. The user signs in with Google again after approval. Revoke invalidates existing Google sessions on their next protected request. Reapproval does not revive old sessions. Denied/revoked requests stay closed on subsequent login until an admin explicitly approves them. Decisions are recorded in `access_request_reviews`; local password accounts are unaffected by Google revocation. Google-only users have no password and cannot use password login.
+
+Migration 0013 adds external identities, review history and short-lived, single-use login flows, and allows null password hashes for Google-only accounts. It preserves existing password hashes. Its downgrade refuses while any Google-only account exists; provision credentials through a separately reviewed process before downgrade. Do not remove user records to force a production rollback. Rolling back only the binary leaves the new schema in place and disables Google login if that binary predates the feature.
+
+Local verification uses disposable Postgres containers and a signing OIDC fixture, never Google credentials:
+
+```sh
+cd web && npm run typecheck && npm test && npm run build
+cd ../backend && go vet ./... && go test ./...
+GOOGLE_APPROVAL_BROWSER=1 go test ./internal/auth -run TestGoogle -v -count=1
+```
+
+Install the Playwright Chromium browser first if it is absent (`cd web && npx playwright install chromium`). `TestGoogleBrowser` provisions the local provider, API and database and invokes `web/playwright.google.config.ts` against the built SPA; dashboard data alone is stubbed. Running that Playwright config directly without the harness skips the test. Real deployment acceptance remains separate: verify HTTPS cookies, pending → approval → fresh Google login → viewer restrictions → revoke, including an already open session. Confirm public demo contents before inviting users. This change does not set OAuth secrets or publish a demo.
+
+## Classification modes and migration 0008
+
+`CLASSIFICATION_MODE=legacy` is the default and preserves the current external classification pipeline. `organization` uses only the local resolver and does not construct metadata or LLM clients; `OPENROUTER_API_KEY` is unused and optional. Unknown imported libraries settle to `needs_manual` while project import can succeed. Existing legacy classifications remain local version overrides, with original sources, until an admin explicitly restores inheritance. A package override does not supersede a version override.
+
+Migration 0008 adds package identity and revision history, preserving library/project/category IDs, effective attachments and strategic marks. Classification changes that remove a strategic category suspend the affected mark for explicit architect review; returning the category does not reactivate it. The admin catalog editor distinguishes an intentionally empty override from restoring inheritance.
+
+Before production rollout: back up the database, run the migration on an isolated copy, compare effective categories, project reports and strategic marks, then run a smoke upload in organization mode with outbound metadata access disabled. Fixture tests are not evidence of migration on a production copy. Do not set organization mode on the current deployment without this check. No mode switch is made by this change itself.
+
+Downgrading 0008 destroys revision/restoration history, empty overrides, public cache and suspension flags. It retains the current effective categories, converting public provenance to manual for the old schema. Restore from backup if history is needed. Rolling back only the binary does not undo the schema, as described under Deploy.
 
 ## First-time setup
 
@@ -146,3 +178,34 @@ Last drill: 2026-10-27, full backup `20261027-124033F` restored into `shelfmark-
 - App and DB must both stay in `fra`: cross-region private traffic is billed.
 - Fly health checks don't follow redirects; `/healthz` must keep answering 200 directly.
 - `fly mcp server` is experimental; use plain `flyctl` commands in scripts.
+
+## Dependency-Track: synchronization
+
+The optional integration requires `CLASSIFICATION_MODE=organization` and the three settings `DEPENDENCY_TRACK_API_URL`, `DEPENDENCY_TRACK_API_KEY`, `DEPENDENCY_TRACK_INSTANCE_ID`. Incomplete configuration fails startup with a safe configuration error; remote DT availability is never checked during boot. Leave all three empty to keep the integration disabled. Set `DEPENDENCY_TRACK_UI_URL` only for browser links. URLs must use HTTPS; `DEPENDENCY_TRACK_ALLOW_HTTP=true` is an explicit local/internal exception, with no TLS verification bypass.
+
+Use a read-only API key whose visibility is limited to the intended projects. Store/rotate the key only in backend deployment secrets. Rotation takes effect after restart; never paste keys into logs, URLs, or frontend settings. For a private CA, provide a trusted system CA bundle rather than disabling verification. Keep the stable instance ID when the same DT installation changes address; use a new ID for another installation/organization.
+
+Admin can check read access under Dependency-Track. Architect selects each source UUID, then synchronizes it. Same-name projects and different versions remain separate. Managed project reports can be retained by stopping synchronization; manual deletion/replacement of their memberships is rejected. Manual uploads remain separate projects and do not attach to DT projects by name.
+
+The API worker claims durable Postgres jobs without holding a transaction during network requests. A run has a two-minute execution budget and a three-minute lease. An expired lease is marked interrupted and requeued on restart/poll, with at most two recoveries (three total executions) per request; an old token cannot finalize over a newer run. Stopping a project invalidates queued/running work. Failure retains the previous inventory and last-success time. Empty exports require an explicit, project-bound digest confirmation and a matching re-fetch; a nonempty export containing only unsupported components cannot clear the report.
+
+Only Maven components are imported. Missing/incomplete graphs produce unknown roles, excluded from confirmed direct-library counts and automatic retirement candidates. Existing role data is labelled legacy; re-upload/re-sync to verify it. Library classification is resolved locally and does not determine whether inventory synchronization succeeded.
+
+Initial limits: 10 MiB exports, 50,000 components, 20 s per HTTP request, up to 3 bounded retries for transient errors; 401/403/404 are not retried. Safe error codes replace upstream bodies/URLs. API history returns the latest 50 runs. Automatic scheduling is disabled by default. After manual pilot validation, set `DEPENDENCY_TRACK_SYNC_INTERVAL=24h` and restart. Accepted values are whole-second Go durations from `1m` to `720h`; empty or `0` disables scheduling. All selected, enabled projects participate. Stop an individual project in the UI to exclude it. Changing the interval resets deadlines to one full interval from startup. An unchanged interval preserves deadlines across restarts; newly selected/re-enabled projects receive a deadline on the next maintenance pass. Status exposes the configured interval and next deadline.
+
+Maintenance runs at startup and every minute, independently of the single sync worker per process. Postgres serializes schedulers and prevents concurrent active jobs for a project; each pass handles at most 100 due projects. Missed intervals collapse into one job, and an already queued/running manual or recovered job consumes the due slot. No network request occurs in scheduling or startup. Disabling the global schedule clears deadlines and stops creating scheduled jobs; existing queued/running jobs still complete. Use Stop synchronization to invalidate those jobs for an individual project. During a rolling interval change, use identical configuration on all processes; the last startup writes the source's schedule interval.
+
+HTTP transport retries are limited to three attempts per endpoint within the two-minute execution budget; the three-minute lease needs no renewal under that budget. Shutdown leaves interrupted work recoverable after lease expiry. After three lease expirations the terminal code is `recovery_exhausted`; fix the cause and trigger a new manual sync. Scheduled jobs never accept empty exports, even when an earlier manual run requested empty confirmation. A subsequent scheduled run follows the next normal deadline, without retry storms.
+
+Structured sync logs contain source, project-source and run IDs, reason, recovery count, duration, counters, and safe error codes. They omit API keys and upstream bodies. Inspect `unauthorized`/`forbidden` for key rotation or visibility, `unavailable` for connectivity/CA, and `recovery_exhausted` for repeated process interruption. Last-success metadata and the previous report survive errors. Maintenance retries local pending classification resolution independently of DT availability. Terminal run history expires after 90 days in batches of at most 1,000 per minute; the latest terminal result per project and all active runs are retained. This preserves status for stopped projects while bounding cleanup work.
+
+Migration 0010 adds schedule deadlines, the source interval and bounded recovery counters; its downgrade removes those fields while preserving inventories and run history. Disable the schedule before rollback.
+
+Migration 0009 replaces the global name index with uniqueness for manual projects and introduces nullable dependency roles. Downgrade loses sync history/provenance and maps unknown to false. It refuses duplicate project names, requiring an operator decision rather than removing data automatically. Test the migration on an isolated copy before production. The adapter has been verified against a real local Dependency-Track 5.2.2 server with generated CycloneDX inputs and its actual inventory exports. Repeat the reference check using [tools/dependency-track](../tools/dependency-track/README.md). Organizational networking, CA, project visibility and representative sizes still need deployment-specific verification before a production pilot.
+
+Local E2E: `cd web && CI=1 E2E_PORT=8187 npx playwright test --config playwright.dt.config.ts tests/e2e/dependency-track-sync.spec.ts`. Separately run the legacy upload/report regression with the default config and DT settings absent. Both use the local E2E database and the repo's mock, never an organizational DT.
+
+
+## Independent public catalog
+
+Catalog distribution is a separate application and PostgreSQL database. It is built from `backend/cmd/catalog-server` and administered with `backend/cmd/catalogctl`; the existing organization image/deploy target is unchanged. Both migration runners reject databases belonging to the other application. Public proposal import does not approve or publish knowledge. Operational setup, immutable snapshots, out-of-band signing keys, installation token delivery/rotation, TLS, backup and local smoke tests: [Catalog Server runbook](catalog-server.md). Organization-local stage C is available under Knowledge when PUBLIC_CATALOG_* and trust/token files are configured in organization mode. Downloads stage only; admin previews and explicitly activates/rolls back. No production setting or release is activated by this code change. See the organization section of the catalog runbook.

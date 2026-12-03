@@ -1,0 +1,76 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:747a4c0d-7a2b-4a8e-a1cf-0c2a8021e316",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-30T12:40:19Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "supplier": {
+            "name": "OWASP"
+          },
+          "name": "Dependency-Track",
+          "version": "5.2.2"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "27851432-dd0d-4d24-b6d2-2c2b66605c69",
+      "name": "Shelfmark synthetic a2b197fd",
+      "version": "incomplete-graph"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "54042b4e-a356-41f9-aeaa-b9fbd150bf9f",
+      "group": "org.apache.commons",
+      "name": "commons-lang3",
+      "version": "3.17.0",
+      "purl": "pkg:maven/org.apache.commons/commons-lang3@3.17.0"
+    },
+    {
+      "type": "library",
+      "bom-ref": "91d60ac3-6fec-4ed5-8f65-cf3b99a205ce",
+      "group": "com.google.guava",
+      "name": "failureaccess",
+      "version": "1.0.2",
+      "purl": "pkg:maven/com.google.guava/failureaccess@1.0.2"
+    },
+    {
+      "type": "library",
+      "bom-ref": "d0f681a7-785b-4c50-a2f6-bb2a210637c7",
+      "group": "com.google.guava",
+      "name": "guava",
+      "version": "33.3.1-jre",
+      "purl": "pkg:maven/com.google.guava/guava@33.3.1-jre"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "27851432-dd0d-4d24-b6d2-2c2b66605c69",
+      "dependsOn": [
+        "d0f681a7-785b-4c50-a2f6-bb2a210637c7",
+        "54042b4e-a356-41f9-aeaa-b9fbd150bf9f"
+      ]
+    },
+    {
+      "ref": "54042b4e-a356-41f9-aeaa-b9fbd150bf9f",
+      "dependsOn": []
+    },
+    {
+      "ref": "91d60ac3-6fec-4ed5-8f65-cf3b99a205ce",
+      "dependsOn": []
+    },
+    {
+      "ref": "d0f681a7-785b-4c50-a2f6-bb2a210637c7",
+      "dependsOn": [
+        "91d60ac3-6fec-4ed5-8f65-cf3b99a205ce"
+      ]
+    }
+  ]
+}

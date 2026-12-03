@@ -14,7 +14,10 @@ import (
 
 	"github.com/tswierszcz/shelfmark/backend/internal/auth"
 	"github.com/tswierszcz/shelfmark/backend/internal/catalog"
+	"github.com/tswierszcz/shelfmark/backend/internal/catalogsync"
 	"github.com/tswierszcz/shelfmark/backend/internal/db"
+	"github.com/tswierszcz/shelfmark/backend/internal/dependencytrack"
+	"github.com/tswierszcz/shelfmark/backend/internal/integrations"
 	"github.com/tswierszcz/shelfmark/backend/internal/obs"
 )
 
@@ -33,7 +36,34 @@ func main() {
 		fatal("db: failed to migrate", err)
 	}
 
+	dtConfig, err := dependencytrack.ConfigFromEnv()
+	if err != nil {
+		fatal("DT configuration invalid", err)
+	}
+	if dtConfig.APIURL != "" && envOr("CLASSIFICATION_MODE", "legacy") != "organization" {
+		fatal("DT requires local organization classification mode", errors.New("set CLASSIFICATION_MODE=organization"))
+	}
+	dt, err := integrations.NewDependencyTrack(context.Background(), catalog.NewStore(pool), dtConfig)
+	if err != nil {
+		fatal("DT initialization failed", err)
+	}
+	catalogConfig, err := catalogsync.ConfigFromEnv()
+	if err != nil {
+		fatal("public catalog configuration invalid", err)
+	}
+	if catalogConfig.URL != "" && envOr("CLASSIFICATION_MODE", "legacy") != "organization" {
+		fatal("public catalog requires organization mode", errors.New("set CLASSIFICATION_MODE=organization"))
+	}
+	publicCatalog, err := integrations.NewPublicCatalog(context.Background(), catalog.NewStore(pool), catalogConfig)
+	if err != nil {
+		fatal("public catalog initialization failed", err)
+	}
 	usersStore := auth.NewUsersStore(pool)
+	googleConfig, err := auth.GoogleConfigFromEnv()
+	if err != nil {
+		fatal("Google login configuration invalid", err)
+	}
+	googleAuth := auth.NewGoogleAuth(googleConfig, usersStore)
 	if err := usersStore.SeedFromEnvIfEmpty(context.Background()); err != nil {
 		pool.Close()
 		fatal("auth: failed to seed accounts", err)
@@ -41,12 +71,10 @@ func main() {
 
 	catalogStore := catalog.NewStore(pool)
 
-	openRouterClient, err := catalog.NewOpenRouterClient()
+	catalogQueue, err := newCatalogQueue(catalogStore, envOr("CLASSIFICATION_MODE", "legacy"))
 	if err != nil {
-		fatal("catalog: failed to construct openrouter client", err)
+		fatal("catalog: invalid classification configuration", err)
 	}
-	finders := []catalog.RepoFinder{catalog.NewDepsDevClient(), openRouterClient}
-	catalogQueue := catalog.NewQueue(catalogStore, finders, catalog.NewGitHubClient(), openRouterClient, 5)
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -55,22 +83,30 @@ func main() {
 	// background so a large backlog (Enqueue blocks on a full channel) can't
 	// delay serving or the health check.
 	go catalogQueue.Sweep(ctx, catalog.StuckLibraryAge)
+	publicCatalogDone := make(chan struct{})
+	go func() { defer close(publicCatalogDone); publicCatalog.Run(ctx) }()
+	dtDone := make(chan struct{})
+	go func() { defer close(dtDone); dt.Run(ctx) }()
 
 	mux := newMux(deps{
-		Pool:      pool,
-		Users:     usersStore,
-		Catalog:   catalogStore,
-		Queue:     catalogQueue,
-		StaticDir: staticDir,
+		Pool:            pool,
+		Users:           usersStore,
+		Google:          googleAuth,
+		Catalog:         catalogStore,
+		Queue:           catalogQueue,
+		DependencyTrack: dt,
+		PublicCatalog:   publicCatalog,
+		StaticDir:       staticDir,
 	})
 
 	srv := &http.Server{
 		Addr:              addr,
 		Handler:           obs.Middleware(mux),
 		ReadHeaderTimeout: 10 * time.Second,
-		// Read/Write timeouts are sized for 10MB catalog/project uploads.
+		// Reads cover 10MB uploads; writes also cover bounded public-catalog
+		// download and activation requests (two-minute handler budget).
 		ReadTimeout:  60 * time.Second,
-		WriteTimeout: 60 * time.Second,
+		WriteTimeout: 3 * time.Minute,
 		IdleTimeout:  120 * time.Second,
 	}
 
@@ -113,6 +149,14 @@ func main() {
 		}
 	}()
 	wg.Wait()
+	select {
+	case <-dtDone:
+	case <-shutdownCtx.Done():
+	}
+	select {
+	case <-publicCatalogDone:
+	case <-shutdownCtx.Done():
+	}
 	pool.Close()
 	slog.Info("shutdown complete")
 }

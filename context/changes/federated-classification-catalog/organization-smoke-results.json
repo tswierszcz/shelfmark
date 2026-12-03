@@ -1,0 +1,33 @@
+{
+  "result": "pass",
+  "synthetic_only": true,
+  "organizations": 2,
+  "events": [
+    {
+      "scenario": "browser-download-preview-activate-and-report-provenance",
+      "result": "pass"
+    },
+    {
+      "scenario": "second-organization-staging-is-not-activation",
+      "result": "pass"
+    },
+    {
+      "scenario": "independent-local-override-and-public-withdrawal",
+      "result": "pass"
+    },
+    {
+      "scenario": "explicit-rollback-retains-standard-review",
+      "result": "pass"
+    },
+    {
+      "scenario": "central-outage-retains-both-reports-and-inventories",
+      "result": "pass"
+    },
+    {
+      "scenario": "organization-restarts-offline-with-retained-cache",
+      "result": "pass"
+    }
+  ],
+  "date": "2026-11-30",
+  "scope": "Synthetic reference catalog and two organization databases/processes; no production deployment"
+}

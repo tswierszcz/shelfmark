@@ -79,10 +79,13 @@ const projectFixtureSBOMSingleDirect = `{
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
   "version": 1,
+  "metadata":{"component":{"type":"application","bom-ref":"root","name":"fixture"}},
+  "dependencies":[{"ref":"root","dependsOn":["guava"]},{"ref":"guava","dependsOn":[]}],
   "components": [
     {
       "type": "library",
       "name": "guava",
+      "bom-ref":"guava",
       "purl": "pkg:maven/com.google.guava/guava@32.0.0"
     }
   ]
@@ -540,7 +543,7 @@ func TestProjectReportHandler_ReturnsReportRowsWithRetireCandidateFlags(t *testi
 	if c, ok := categoryByID[reviewedCategory]; !ok || c.RetireCandidate {
 		t.Fatalf("expected transitive's reviewed-category entry to never be a retire candidate, got %+v", categoryByID[reviewedCategory])
 	}
-	if tr.IsDirect {
+	if tr.IsDirect == nil || *tr.IsDirect {
 		t.Fatalf("expected transitive library to be recorded as not direct, got IsDirect=true")
 	}
 }

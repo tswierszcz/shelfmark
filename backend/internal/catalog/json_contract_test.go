@@ -169,6 +169,7 @@ func TestDashboardHandler_EmptyDatabase_NoNullArrays(t *testing.T) {
 	body := rec.Body.Bytes()
 	assertNoNullArrays(t, body)
 	assertEmptyArrayField(t, body, "hotspots")
+	assertEmptyArrayField(t, body, "version_drift")
 }
 
 func TestBatchProgressHandler_UnknownBatch_ReturnsEmptyObject(t *testing.T) {

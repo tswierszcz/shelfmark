@@ -1,0 +1,146 @@
+{
+  "result": "pass",
+  "synthetic_only": true,
+  "dt_version": "5.2.2",
+  "classification_mode": "organization",
+  "events": [
+    {
+      "scenario": "dt-import-and-staging-without-classification",
+      "result": "pass",
+      "libraries": 3,
+      "classified": 0
+    },
+    {
+      "scenario": "catalog-activation-independent-of-dt-import",
+      "result": "pass",
+      "libraries": 3,
+      "classified": 2,
+      "coverage": 0.6666666666666666,
+      "seconds": 0.263
+    },
+    {
+      "scenario": "local-correction-survives-public-withdrawal",
+      "result": "pass",
+      "classified": 1,
+      "libraries": 3
+    },
+    {
+      "scenario": "offline-catalog-restart-retains-report-and-local-decision",
+      "result": "pass"
+    },
+    {
+      "scenario": "dt-update-offline-inherits-cache-and-retains-internal-unknown",
+      "result": "pass",
+      "libraries": 3,
+      "classified": 2,
+      "central_requests_during_import": 0,
+      "seconds": 1.024
+    },
+    {
+      "scenario": "recorded-central-traffic-contains-only-release-paths",
+      "result": "pass",
+      "requests": 9
+    }
+  ],
+  "central_requests": [
+    {
+      "method": "GET",
+      "path": "/catalog/v1/channels/maven-reviewed/latest",
+      "body_bytes": 0,
+      "headers": {
+        "host": "127.0.0.1:36355",
+        "user-agent": "Go-http-client/1.1",
+        "accept": "application/json",
+        "accept-encoding": "gzip"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/v1/releases/pilot-1/manifest",
+      "body_bytes": 0,
+      "headers": {
+        "host": "127.0.0.1:36355",
+        "user-agent": "Go-http-client/1.1",
+        "accept": "application/json",
+        "accept-encoding": "gzip"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/v1/releases/pilot-1/files/taxonomy.json",
+      "body_bytes": 0,
+      "headers": {
+        "host": "127.0.0.1:36355",
+        "user-agent": "Go-http-client/1.1",
+        "accept": "application/json",
+        "accept-encoding": "gzip"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/v1/releases/pilot-1/files/classifications.json",
+      "body_bytes": 0,
+      "headers": {
+        "host": "127.0.0.1:36355",
+        "user-agent": "Go-http-client/1.1",
+        "accept": "application/json",
+        "accept-encoding": "gzip"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/v1/channels/maven-reviewed/latest",
+      "body_bytes": 0,
+      "headers": {
+        "host": "127.0.0.1:36355",
+        "user-agent": "Go-http-client/1.1",
+        "accept": "application/json",
+        "accept-encoding": "gzip"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/v1/releases/pilot-2/manifest",
+      "body_bytes": 0,
+      "headers": {
+        "host": "127.0.0.1:36355",
+        "user-agent": "Go-http-client/1.1",
+        "accept": "application/json",
+        "accept-encoding": "gzip"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/v1/releases/pilot-2/files/taxonomy.json",
+      "body_bytes": 0,
+      "headers": {
+        "host": "127.0.0.1:36355",
+        "user-agent": "Go-http-client/1.1",
+        "accept": "application/json",
+        "accept-encoding": "gzip"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/v1/releases/pilot-2/files/classifications.json",
+      "body_bytes": 0,
+      "headers": {
+        "host": "127.0.0.1:36355",
+        "user-agent": "Go-http-client/1.1",
+        "accept": "application/json",
+        "accept-encoding": "gzip"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/v1/channels/maven-reviewed/latest",
+      "body_bytes": 0,
+      "headers": {
+        "host": "127.0.0.1:36355",
+        "user-agent": "Go-http-client/1.1",
+        "accept": "application/json",
+        "accept-encoding": "gzip"
+      }
+    }
+  ]
+}

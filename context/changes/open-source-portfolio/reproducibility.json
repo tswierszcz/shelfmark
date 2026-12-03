@@ -1,0 +1,26 @@
+{
+  "result": "pass",
+  "collections": 2,
+  "comparison": "Identical manifest, source archives and BOM bytes in the tested environment",
+  "maven": "3.9.16",
+  "java": "OpenJDK 25.0.5",
+  "python": "3.14",
+  "manifest_sha256": "c83cd517d10eb1f7673963cda14541dc98e875b288454191e934bdbaccb4b012",
+  "projects": [
+    {
+      "name": "commons-configuration",
+      "source_sha256": "24bd759a9b9b693b1bae9adb46388a9c974f0052187a9d974eb19e385df18191",
+      "bom_sha256": "f096087c074c5c32414ccb7ee2f6597affca41a6be79499578972c02cbcd39a3"
+    },
+    {
+      "name": "commons-vfs",
+      "source_sha256": "e943830f07a2bf0d6cac56194c63b24b65042178c9ab19fc3c36ad5388f8c180",
+      "bom_sha256": "223df24cfc10be0f6818fdd07dac76f9ba7d2f3a3c8d4093a427e5b15e09ea4f"
+    },
+    {
+      "name": "commons-dbcp",
+      "source_sha256": "74206e41efa7febc52e0bb391365578bcbecf61c20056e4952e73df674957531",
+      "bom_sha256": "180d0379df8ed7293c83ff0919d0d9ec42d0b785ad588a650f71ccf43a9f656b"
+    }
+  ]
+}

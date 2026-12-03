@@ -3,13 +3,13 @@ project: "Shelfmark"
 version: 1
 status: draft
 created: 2026-10-15
-updated: 2026-10-21
+updated: 2026-12-01
 prd_version: 1
 main_goal: speed
 top_blocker: time
-milestone_id: first-usable-redundancy-report
-milestone_seq: 1
-milestone_status: done
+milestone_id: local-knowledge-and-dependency-track
+milestone_seq: 2
+milestone_status: in-progress
 ---
 
 # Roadmap: Shelfmark
@@ -26,6 +26,34 @@ milestone_status: done
 - **Source materials:** `context/foundation/prd.md` (v1)
 - **Done when:** every F-NN and S-NN below is `done`.
 - **Scope anchors:** FR-001–FR-008, US-01, Access Control section.
+
+## Current milestone
+
+**M-2: Lokalna wiedza i synchronizacja Dependency-Track** — in progress (2026-11-29).
+
+Wspólne klasyfikacje publicznych pakietów, odseparowane dane organizacji i raport po synchronizacji DT bez ręcznego uploadu SBOM. M-1 pozostaje ukończony; nie otwieramy ponownie jego zakresu.
+
+| Etap | Wynik | Zależności | Status |
+| --- | --- | --- | --- |
+| A | Lokalny model pakietu, rewizje, nadpisania i organization mode | M-1 | implemented locally; migration of a real database copy pending |
+| B | Osobny Catalog Server i podpisane snapshoty | A | implemented; local signed releases verified, real seed proposals await review |
+| C | Lokalny import, podgląd i aktywacja katalogu | B | implemented; two-organization/browser validation passed |
+| DT 1–3 | Ręczna synchronizacja projektów i raport | A | verified on DT 5.2.2 |
+| DT 4 | Synchronizacja okresowa i eksploatacja | DT 1–3; domyślnie wyłączona do pilotażu | verified on DT 5.2.2 |
+| DT 5 technical | Odbiór techniczny: aktualizacja, awaria, restart, harmonogram | DT 1–4; rzeczywisty DT 5.2.2 i własne BOM-y | verified; 13 scenarios pass |
+| D / DT 5 product | Pilotaż organizacji i ocena raportów | C, DT 1–4, środowisko organizacji | planned |
+| D simulated | Fikcyjna organizacja: 4 zespoły, 6 usług i decyzje architekta | C, DT 1–4 | verified; 6 scenarios pass |
+| D public-source study | Rzeczywiste SBOM-y 3 projektów Maven, 34 klasyfikacje i ocena wskazań | C, DT 1–4 | verified; no confirmed migrations without deployment context |
+| Package signals | Redundancja różnych pakietów i osobny dryft wersji | Badanie open source | implemented; 1 package hotspot and 3 drift groups verified on real BOMs |
+| Project scope | Zakres komponentu per projekt i warunkowe wskazania optional/excluded | Badanie open source | implemented; 40/40 source scopes verified through DT and API |
+| D application study | 3 aplikacje Maven, ocena wskazań w kodzie i konfiguracji | Package signals, Project scope | verified; 260 memberships, 5 package groups, 6 drift groups; 0 approved migrations |
+| Cache runtime | Aktywne silniki cache, TTL/pojemność i Hibernate w 2 aplikacjach | D application study | verified; 4 runtime scenarios pass; contracts differ; 0 approved migrations |
+| Cache migration experiment | Petclinic Caffeine vs Ehcache przy wspólnej polityce | Cache runtime | verified; 7 scenarios pass; technical candidate, 107→106 runtime JARs; 0 approved migrations |
+| E | Firmowe OIDC, jeśli wymagane do pilotażu | Uzgodniony IdP | planned |
+
+[Badanie aplikacji Maven](../changes/maven-application-study/report.md) obejmuje trzy rzeczywiste BOM-y i przegląd pięciu wskazań w kodzie/config. Katalog pokrywa wszystkie pakiety bezpośrednie i 33,5% wpisów ogółem; wynik nie jest niezależnym pomiarem trafności klasyfikatora. [Badanie runtime cache](../changes/cache-runtime-study/report.md) potwierdziło Caffeine bez skonfigurowanego TTL/limitu w Petclinic oraz Ehcache/JCache z TTL 1h, limitem 1000 i Hibernate L2 w JHipsterze. Cztery scenariusze przeszły; cztery artefakty provided z BOM-u JHipstera nie występują w runtime classpath. [Eksperyment migracji Petclinic](../changes/petclinic-cache-migration/report.md) przeszedł siedem scenariuszy przy badawczym kontrakcie TTL 1h / limit 1000, z wariantem kontrolnym pozostawiającym Caffeine. Kandydat Ehcache zachowuje sprawdzone funkcje i daje 107→106 JAR-ów; pojedynczy lokalny smoke nie dowodzi przewagi wydajnościowej ani ROI. Następny etap przed decyzją produkcyjną wymaga uzgodnionej polityki, pełnej regresji i reprezentatywnego obciążenia/pamięci. [Pakiety i wersje](../changes/package-redundancy-version-drift/report.md) oraz [kontekst zakresu komponentu](../changes/project-dependency-scope/report.md) są zaimplementowane i zweryfikowane. Techniczny odbiór i symulacje nie zamykają odbioru rzeczywistej organizacji.
+Pełne zależności i kryteria: [katalog](../changes/federated-classification-catalog/plan.md), [DT](../changes/dependency-track-integration/plan.md).
+Kamień milowy kończy się działającym pilotażem na uzgodnionych projektach, z zachowaniem lokalnych korekt i bez wysyłania inwentarza organizacji do centrali. Delty, Artifactory i masowe odkrywanie bibliotek są osobnymi późniejszymi rozszerzeniami.
 
 ## Vision recap
 
@@ -156,7 +184,7 @@ This table is the clean handoff to Jira/Linear or any MCP-backed backlog.
 - **Python ecosystem support** — Why parked: PRD NFR marks it nice-to-have; Java/Maven is the must-have ecosystem for this milestone.
 - **SBOM generation and CVE scanning** — Why parked: PRD Non-Goal; Shelfmark consumes SBOMs from existing tools and answers "what is redundant," not "what is vulnerable."
 - **Automatic standard enforcement (CI/PR blocking)** — Why parked: PRD Non-Goal; Shelfmark recommends, it does not block.
-- **Central knowledge base shared across organizations** — Why parked: PRD Non-Goal; this milestone is a single-organization instance.
+- **Central knowledge base shared across organizations** — deferred in M-1; introduced explicitly in M-2, with separate organization databases.
 
 ## Milestone History
 

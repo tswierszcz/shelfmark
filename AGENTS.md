@@ -6,7 +6,7 @@ Shelfmark classifies libraries by capability and reports redundancy per project 
 
 - Every Go handler returning a list must marshal `[]`, never `null` (`make([]T, 0)`); web callers still fall back with `?? []`. See @context/foundation/lessons.md.
 - Route files use the `@theme` tokens in `web/app/app.css` (`bg-accent`, `text-ink-faint`, `border-rule`), never `gray-*`/`red-*` palette classes or hex values. Reuse `web/app/components/` before adding a component.
-- Never commit `.env`; add new settings to @.env.example. `DATABASE_URL`, `SESSION_SECRET` and `OPENROUTER_API_KEY` are required.
+- Never commit `.env`; add new settings to @.env.example. `DATABASE_URL` and `SESSION_SECRET` are required; `OPENROUTER_API_KEY` is required only in default `legacy` classification mode. `CLASSIFICATION_MODE=organization` uses local knowledge without external classification calls.
 - A merge to `main` deploys to production. Only run the agent-safe `fly` commands listed in @docs/runbook.md ("Who runs what").
 - Add schema changes as a new numbered pair `backend/internal/db/migrations/NNNN_name.{up,down}.sql`; never edit an applied migration.
 

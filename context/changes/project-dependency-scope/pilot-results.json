@@ -1,0 +1,1126 @@
+{
+  "result": "pass",
+  "public_source_data": true,
+  "synthetic_membership": false,
+  "dt_version": "5.2.2",
+  "catalog_review": {
+    "date": "2026-12-01",
+    "by": "shelfmark-source-review",
+    "purpose": "Isolated research only. Capability assignments were reviewed against the linked upstream documentation; no substitution or production approval is implied."
+  },
+  "events": [
+    {
+      "scenario": "immutable-source-boms-and-reviewed-package-set",
+      "result": "pass",
+      "projects": 3,
+      "reviewed_packages": 34
+    },
+    {
+      "scenario": "dt-and-api-preserve-40-explicit-scopes",
+      "result": "pass",
+      "optional": 28,
+      "required": 12
+    },
+    {
+      "scenario": "manual-upload-scope-controls-remain-project-local",
+      "result": "pass",
+      "deliberately_modified_test_declaration": true
+    },
+    {
+      "scenario": "real-dt-imports-without-invented-membership",
+      "result": "pass",
+      "memberships": 40
+    },
+    {
+      "scenario": "source-reviewed-signed-catalog-classifies-observed-packages",
+      "result": "pass",
+      "packages": 34,
+      "memberships": 40
+    },
+    {
+      "scenario": "package-hotspot-and-three-version-drift-groups",
+      "result": "pass",
+      "hotspots": 1,
+      "drift_packages": 3
+    },
+    {
+      "scenario": "counterfactual-policy-flags-recorded-for-manual-review",
+      "result": "pass",
+      "flags": 2
+    },
+    {
+      "scenario": "browser-package-hotspot-version-project-links-and-admin-access",
+      "result": "pass"
+    },
+    {
+      "scenario": "repeat-imports-preserve-counts-and-policy",
+      "result": "pass"
+    },
+    {
+      "scenario": "public-portfolio-restarts-and-reimports-with-catalog-offline",
+      "result": "pass"
+    }
+  ],
+  "initial_sync_seconds": {
+    "commons-configuration": 1.015,
+    "commons-vfs": 1.016,
+    "commons-dbcp": 0.512
+  },
+  "source_scopes": {
+    "optional": 28,
+    "required": 12
+  },
+  "stages": {
+    "before_catalog": {
+      "projects": {
+        "commons-configuration": {
+          "libraries": 22,
+          "classified": 0,
+          "roles": {
+            "transitive": 5,
+            "direct": 17
+          },
+          "scopes": {
+            "optional": 18,
+            "required": 4
+          }
+        },
+        "commons-vfs": {
+          "libraries": 15,
+          "classified": 0,
+          "roles": {
+            "direct": 11,
+            "transitive": 4
+          },
+          "scopes": {
+            "optional": 10,
+            "required": 5
+          }
+        },
+        "commons-dbcp": {
+          "libraries": 3,
+          "classified": 0,
+          "roles": {
+            "direct": 3
+          },
+          "scopes": {
+            "required": 3
+          }
+        }
+      },
+      "dashboard": {
+        "libraries": {
+          "total": 39,
+          "by_status": {
+            "categorized": 0,
+            "failed": 0,
+            "needs_manual": 39,
+            "pending": 0,
+            "processing": 0
+          },
+          "by_ecosystem": [
+            {
+              "ecosystem": "maven",
+              "count": 39
+            }
+          ]
+        },
+        "categories": {
+          "total": 14,
+          "in_use": 0
+        },
+        "projects": 3,
+        "strategic_marks": 0,
+        "hotspots": [],
+        "unreviewed_hotspots": 0,
+        "version_drift": [
+          {
+            "package_id": "544d38b7-5446-489a-8cb0-29f31fbdd91b",
+            "package_key": "maven:commons-logging:commons-logging",
+            "name": "commons-logging/commons-logging",
+            "ecosystem": "maven",
+            "project_count": 3,
+            "versions": [
+              {
+                "version": "1.3.4",
+                "projects": [
+                  {
+                    "id": "9124d373-9cd4-4c8a-9695-0df16d9cdeda",
+                    "name": "Public source study / commons-vfs"
+                  }
+                ]
+              },
+              {
+                "version": "1.3.5",
+                "projects": [
+                  {
+                    "id": "00fe3c4b-243e-4805-984b-dfe70b5339cc",
+                    "name": "Public source study / commons-dbcp"
+                  }
+                ]
+              },
+              {
+                "version": "1.3.6",
+                "projects": [
+                  {
+                    "id": "8b0a556f-20de-49d8-999c-82817f8aa381",
+                    "name": "Public source study / commons-configuration"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "8de4722a-c465-44f5-8387-6df804f697d2",
+            "package_key": "maven:commons-io:commons-io",
+            "name": "commons-io/commons-io",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "2.18.0",
+                "projects": [
+                  {
+                    "id": "9124d373-9cd4-4c8a-9695-0df16d9cdeda",
+                    "name": "Public source study / commons-vfs"
+                  }
+                ]
+              },
+              {
+                "version": "2.22.0",
+                "projects": [
+                  {
+                    "id": "8b0a556f-20de-49d8-999c-82817f8aa381",
+                    "name": "Public source study / commons-configuration"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "23ab36dd-c46d-4e0f-9d73-c653e603e71e",
+            "package_key": "maven:org.apache.commons:commons-lang3",
+            "name": "org.apache.commons/commons-lang3",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "3.17.0",
+                "projects": [
+                  {
+                    "id": "9124d373-9cd4-4c8a-9695-0df16d9cdeda",
+                    "name": "Public source study / commons-vfs"
+                  }
+                ]
+              },
+              {
+                "version": "3.20.0",
+                "projects": [
+                  {
+                    "id": "8b0a556f-20de-49d8-999c-82817f8aa381",
+                    "name": "Public source study / commons-configuration"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "version_drift_packages": 3
+      },
+      "memberships": 40,
+      "classified_memberships": 0,
+      "unique_packages": 34,
+      "classified_packages": 0,
+      "candidates": []
+    },
+    "classified": {
+      "projects": {
+        "commons-configuration": {
+          "libraries": 22,
+          "classified": 22,
+          "roles": {
+            "transitive": 5,
+            "direct": 17
+          },
+          "scopes": {
+            "optional": 18,
+            "required": 4
+          }
+        },
+        "commons-vfs": {
+          "libraries": 15,
+          "classified": 15,
+          "roles": {
+            "direct": 11,
+            "transitive": 4
+          },
+          "scopes": {
+            "optional": 10,
+            "required": 5
+          }
+        },
+        "commons-dbcp": {
+          "libraries": 3,
+          "classified": 3,
+          "roles": {
+            "direct": 3
+          },
+          "scopes": {
+            "required": 3
+          }
+        }
+      },
+      "dashboard": {
+        "libraries": {
+          "total": 39,
+          "by_status": {
+            "categorized": 39,
+            "failed": 0,
+            "needs_manual": 0,
+            "pending": 0,
+            "processing": 0
+          },
+          "by_ecosystem": [
+            {
+              "ecosystem": "maven",
+              "count": 39
+            }
+          ]
+        },
+        "categories": {
+          "total": 42,
+          "in_use": 28
+        },
+        "projects": 3,
+        "strategic_marks": 0,
+        "hotspots": [
+          {
+            "category_id": "e8e4283e-4bb7-42b6-871f-eac9add2c1f9",
+            "category_name": "Study / HTTP client",
+            "library_count": 3,
+            "package_count": 3,
+            "reviewed": false
+          }
+        ],
+        "unreviewed_hotspots": 1,
+        "version_drift": [
+          {
+            "package_id": "544d38b7-5446-489a-8cb0-29f31fbdd91b",
+            "package_key": "maven:commons-logging:commons-logging",
+            "name": "commons-logging/commons-logging",
+            "ecosystem": "maven",
+            "project_count": 3,
+            "versions": [
+              {
+                "version": "1.3.4",
+                "projects": [
+                  {
+                    "id": "9124d373-9cd4-4c8a-9695-0df16d9cdeda",
+                    "name": "Public source study / commons-vfs"
+                  }
+                ]
+              },
+              {
+                "version": "1.3.5",
+                "projects": [
+                  {
+                    "id": "00fe3c4b-243e-4805-984b-dfe70b5339cc",
+                    "name": "Public source study / commons-dbcp"
+                  }
+                ]
+              },
+              {
+                "version": "1.3.6",
+                "projects": [
+                  {
+                    "id": "8b0a556f-20de-49d8-999c-82817f8aa381",
+                    "name": "Public source study / commons-configuration"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "8de4722a-c465-44f5-8387-6df804f697d2",
+            "package_key": "maven:commons-io:commons-io",
+            "name": "commons-io/commons-io",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "2.18.0",
+                "projects": [
+                  {
+                    "id": "9124d373-9cd4-4c8a-9695-0df16d9cdeda",
+                    "name": "Public source study / commons-vfs"
+                  }
+                ]
+              },
+              {
+                "version": "2.22.0",
+                "projects": [
+                  {
+                    "id": "8b0a556f-20de-49d8-999c-82817f8aa381",
+                    "name": "Public source study / commons-configuration"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "23ab36dd-c46d-4e0f-9d73-c653e603e71e",
+            "package_key": "maven:org.apache.commons:commons-lang3",
+            "name": "org.apache.commons/commons-lang3",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "3.17.0",
+                "projects": [
+                  {
+                    "id": "9124d373-9cd4-4c8a-9695-0df16d9cdeda",
+                    "name": "Public source study / commons-vfs"
+                  }
+                ]
+              },
+              {
+                "version": "3.20.0",
+                "projects": [
+                  {
+                    "id": "8b0a556f-20de-49d8-999c-82817f8aa381",
+                    "name": "Public source study / commons-configuration"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "version_drift_packages": 3
+      },
+      "memberships": 40,
+      "classified_memberships": 40,
+      "unique_packages": 34,
+      "classified_packages": 34,
+      "candidates": []
+    },
+    "counterfactual_policy": {
+      "projects": {
+        "commons-configuration": {
+          "libraries": 22,
+          "classified": 22,
+          "roles": {
+            "transitive": 5,
+            "direct": 17
+          },
+          "scopes": {
+            "optional": 18,
+            "required": 4
+          }
+        },
+        "commons-vfs": {
+          "libraries": 15,
+          "classified": 15,
+          "roles": {
+            "direct": 11,
+            "transitive": 4
+          },
+          "scopes": {
+            "optional": 10,
+            "required": 5
+          }
+        },
+        "commons-dbcp": {
+          "libraries": 3,
+          "classified": 3,
+          "roles": {
+            "direct": 3
+          },
+          "scopes": {
+            "required": 3
+          }
+        }
+      },
+      "dashboard": {
+        "libraries": {
+          "total": 39,
+          "by_status": {
+            "categorized": 39,
+            "failed": 0,
+            "needs_manual": 0,
+            "pending": 0,
+            "processing": 0
+          },
+          "by_ecosystem": [
+            {
+              "ecosystem": "maven",
+              "count": 39
+            }
+          ]
+        },
+        "categories": {
+          "total": 42,
+          "in_use": 28
+        },
+        "projects": 3,
+        "strategic_marks": 1,
+        "hotspots": [
+          {
+            "category_id": "e8e4283e-4bb7-42b6-871f-eac9add2c1f9",
+            "category_name": "Study / HTTP client",
+            "library_count": 3,
+            "package_count": 3,
+            "reviewed": true
+          }
+        ],
+        "unreviewed_hotspots": 0,
+        "version_drift": [
+          {
+            "package_id": "544d38b7-5446-489a-8cb0-29f31fbdd91b",
+            "package_key": "maven:commons-logging:commons-logging",
+            "name": "commons-logging/commons-logging",
+            "ecosystem": "maven",
+            "project_count": 3,
+            "versions": [
+              {
+                "version": "1.3.4",
+                "projects": [
+                  {
+                    "id": "9124d373-9cd4-4c8a-9695-0df16d9cdeda",
+                    "name": "Public source study / commons-vfs"
+                  }
+                ]
+              },
+              {
+                "version": "1.3.5",
+                "projects": [
+                  {
+                    "id": "00fe3c4b-243e-4805-984b-dfe70b5339cc",
+                    "name": "Public source study / commons-dbcp"
+                  }
+                ]
+              },
+              {
+                "version": "1.3.6",
+                "projects": [
+                  {
+                    "id": "8b0a556f-20de-49d8-999c-82817f8aa381",
+                    "name": "Public source study / commons-configuration"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "8de4722a-c465-44f5-8387-6df804f697d2",
+            "package_key": "maven:commons-io:commons-io",
+            "name": "commons-io/commons-io",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "2.18.0",
+                "projects": [
+                  {
+                    "id": "9124d373-9cd4-4c8a-9695-0df16d9cdeda",
+                    "name": "Public source study / commons-vfs"
+                  }
+                ]
+              },
+              {
+                "version": "2.22.0",
+                "projects": [
+                  {
+                    "id": "8b0a556f-20de-49d8-999c-82817f8aa381",
+                    "name": "Public source study / commons-configuration"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "package_id": "23ab36dd-c46d-4e0f-9d73-c653e603e71e",
+            "package_key": "maven:org.apache.commons:commons-lang3",
+            "name": "org.apache.commons/commons-lang3",
+            "ecosystem": "maven",
+            "project_count": 2,
+            "versions": [
+              {
+                "version": "3.17.0",
+                "projects": [
+                  {
+                    "id": "9124d373-9cd4-4c8a-9695-0df16d9cdeda",
+                    "name": "Public source study / commons-vfs"
+                  }
+                ]
+              },
+              {
+                "version": "3.20.0",
+                "projects": [
+                  {
+                    "id": "8b0a556f-20de-49d8-999c-82817f8aa381",
+                    "name": "Public source study / commons-configuration"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "version_drift_packages": 3
+      },
+      "memberships": 40,
+      "classified_memberships": 40,
+      "unique_packages": 34,
+      "classified_packages": 34,
+      "candidates": [
+        {
+          "project": "commons-vfs",
+          "purl": "pkg:maven/commons-httpclient/commons-httpclient@3.1?type=jar",
+          "package": "commons-httpclient:commons-httpclient",
+          "category": "Study / HTTP client",
+          "source_scope": "optional",
+          "dependency_scope": "optional",
+          "scope_evidence": "explicit",
+          "accepted_migration": false
+        },
+        {
+          "project": "commons-vfs",
+          "purl": "pkg:maven/org.apache.httpcomponents/httpclient@4.5.14?type=jar",
+          "package": "org.apache.httpcomponents:httpclient",
+          "category": "Study / HTTP client",
+          "source_scope": "optional",
+          "dependency_scope": "optional",
+          "scope_evidence": "explicit",
+          "accepted_migration": false
+        }
+      ]
+    }
+  },
+  "excluded_standards": [
+    {
+      "package": "org.slf4j:slf4j-api",
+      "reason": "No direct dependency in the observed portfolio; not selected as a study standard"
+    }
+  ],
+  "direct_category_package_versions": {
+    "Study / Stream and file utilities": {
+      "commons-io:commons-io": [
+        "pkg:maven/commons-io/commons-io@2.18.0",
+        "pkg:maven/commons-io/commons-io@2.22.0"
+      ]
+    },
+    "Study / Logging API and facade": {
+      "commons-logging:commons-logging": [
+        "pkg:maven/commons-logging/commons-logging@1.3.4",
+        "pkg:maven/commons-logging/commons-logging@1.3.5",
+        "pkg:maven/commons-logging/commons-logging@1.3.6"
+      ]
+    },
+    "Study / Java language utilities": {
+      "org.apache.commons:commons-lang3": [
+        "pkg:maven/org.apache.commons/commons-lang3@3.17.0",
+        "pkg:maven/org.apache.commons/commons-lang3@3.20.0"
+      ]
+    },
+    "Study / HTTP client": {
+      "commons-httpclient:commons-httpclient": [
+        "pkg:maven/commons-httpclient/commons-httpclient@3.1"
+      ],
+      "org.apache.httpcomponents.client5:httpclient5": [
+        "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.4.1"
+      ],
+      "org.apache.httpcomponents:httpclient": [
+        "pkg:maven/org.apache.httpcomponents/httpclient@4.5.14"
+      ]
+    }
+  },
+  "observations": [
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.21?type=jar",
+      "package": "com.fasterxml.jackson.core:jackson-annotations",
+      "role": "transitive",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.21.3?type=jar",
+      "package": "com.fasterxml.jackson.core:jackson-core",
+      "role": "transitive",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.21.3?type=jar",
+      "package": "com.fasterxml.jackson.core:jackson-databind",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/commons-beanutils/commons-beanutils@1.11.0?type=jar",
+      "package": "commons-beanutils:commons-beanutils",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/commons-codec/commons-codec@1.22.0?type=jar",
+      "package": "commons-codec:commons-codec",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/commons-collections/commons-collections@3.2.2?type=jar",
+      "package": "commons-collections:commons-collections",
+      "role": "transitive",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/commons-io/commons-io@2.22.0?type=jar",
+      "package": "commons-io:commons-io",
+      "role": "direct",
+      "source_scope": "required",
+      "dependency_scope": "required",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/commons-jxpath/commons-jxpath@1.4.0?type=jar",
+      "package": "commons-jxpath:commons-jxpath",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/commons-logging/commons-logging@1.3.6?type=jar",
+      "package": "commons-logging:commons-logging",
+      "role": "direct",
+      "source_scope": "required",
+      "dependency_scope": "required",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/org.apache.commons/commons-jexl@2.1.1?type=jar",
+      "package": "org.apache.commons:commons-jexl",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/org.apache.commons/commons-lang3@3.20.0?type=jar",
+      "package": "org.apache.commons:commons-lang3",
+      "role": "direct",
+      "source_scope": "required",
+      "dependency_scope": "required",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/org.apache.commons/commons-text@1.15.0?type=jar",
+      "package": "org.apache.commons:commons-text",
+      "role": "direct",
+      "source_scope": "required",
+      "dependency_scope": "required",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/org.apache.commons/commons-vfs2@2.10.0?type=jar",
+      "package": "org.apache.commons:commons-vfs2",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/org.apache.httpcomponents/httpcore-nio@4.4.16?type=jar",
+      "package": "org.apache.httpcomponents:httpcore-nio",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/org.apache.httpcomponents/httpcore@4.4.16?type=jar",
+      "package": "org.apache.httpcomponents:httpcore",
+      "role": "transitive",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-1.2-api@2.26.0?type=jar",
+      "package": "org.apache.logging.log4j:log4j-1.2-api",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-api@2.26.0?type=jar",
+      "package": "org.apache.logging.log4j:log4j-api",
+      "role": "transitive",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.26.0?type=jar",
+      "package": "org.apache.logging.log4j:log4j-core",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/org.springframework/spring-beans@5.3.39?type=jar",
+      "package": "org.springframework:spring-beans",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/org.springframework/spring-core@5.3.39?type=jar",
+      "package": "org.springframework:spring-core",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/org.yaml/snakeyaml@2.6?type=jar",
+      "package": "org.yaml:snakeyaml",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-configuration",
+      "purl": "pkg:maven/xml-resolver/xml-resolver@1.2?type=jar",
+      "package": "xml-resolver:xml-resolver",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-vfs",
+      "purl": "pkg:maven/com.jcraft/jsch@0.1.55?type=jar",
+      "package": "com.jcraft:jsch",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-vfs",
+      "purl": "pkg:maven/commons-codec/commons-codec@1.18.0?type=jar",
+      "package": "commons-codec:commons-codec",
+      "role": "transitive",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-vfs",
+      "purl": "pkg:maven/commons-httpclient/commons-httpclient@3.1?type=jar",
+      "package": "commons-httpclient:commons-httpclient",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-vfs",
+      "purl": "pkg:maven/commons-io/commons-io@2.18.0?type=jar",
+      "package": "commons-io:commons-io",
+      "role": "direct",
+      "source_scope": "required",
+      "dependency_scope": "required",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-vfs",
+      "purl": "pkg:maven/commons-logging/commons-logging@1.3.4?type=jar",
+      "package": "commons-logging:commons-logging",
+      "role": "direct",
+      "source_scope": "required",
+      "dependency_scope": "required",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-vfs",
+      "purl": "pkg:maven/commons-net/commons-net@3.11.1?type=jar",
+      "package": "commons-net:commons-net",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-vfs",
+      "purl": "pkg:maven/org.apache.commons/commons-collections4@4.5.0-M3?type=jar",
+      "package": "org.apache.commons:commons-collections4",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-vfs",
+      "purl": "pkg:maven/org.apache.commons/commons-compress@1.27.1?type=jar",
+      "package": "org.apache.commons:commons-compress",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-vfs",
+      "purl": "pkg:maven/org.apache.commons/commons-lang3@3.17.0?type=jar",
+      "package": "org.apache.commons:commons-lang3",
+      "role": "direct",
+      "source_scope": "required",
+      "dependency_scope": "required",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-vfs",
+      "purl": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.4.1?type=jar",
+      "package": "org.apache.httpcomponents.client5:httpclient5",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-vfs",
+      "purl": "pkg:maven/org.apache.httpcomponents.core5/httpcore5-h2@5.3.1?type=jar",
+      "package": "org.apache.httpcomponents.core5:httpcore5-h2",
+      "role": "transitive",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-vfs",
+      "purl": "pkg:maven/org.apache.httpcomponents.core5/httpcore5@5.3.3?type=jar",
+      "package": "org.apache.httpcomponents.core5:httpcore5",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-vfs",
+      "purl": "pkg:maven/org.apache.httpcomponents/httpclient@4.5.14?type=jar",
+      "package": "org.apache.httpcomponents:httpclient",
+      "role": "direct",
+      "source_scope": "optional",
+      "dependency_scope": "optional",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-vfs",
+      "purl": "pkg:maven/org.apache.httpcomponents/httpcore@4.4.16?type=jar",
+      "package": "org.apache.httpcomponents:httpcore",
+      "role": "transitive",
+      "source_scope": "required",
+      "dependency_scope": "required",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-vfs",
+      "purl": "pkg:maven/org.slf4j/slf4j-api@2.0.16?type=jar",
+      "package": "org.slf4j:slf4j-api",
+      "role": "transitive",
+      "source_scope": "required",
+      "dependency_scope": "required",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-dbcp",
+      "purl": "pkg:maven/commons-logging/commons-logging@1.3.5?type=jar",
+      "package": "commons-logging:commons-logging",
+      "role": "direct",
+      "source_scope": "required",
+      "dependency_scope": "required",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-dbcp",
+      "purl": "pkg:maven/jakarta.transaction/jakarta.transaction-api@1.3.3?type=jar",
+      "package": "jakarta.transaction:jakarta.transaction-api",
+      "role": "direct",
+      "source_scope": "required",
+      "dependency_scope": "required",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    },
+    {
+      "project": "commons-dbcp",
+      "purl": "pkg:maven/org.apache.commons/commons-pool2@2.13.0?type=jar",
+      "package": "org.apache.commons:commons-pool2",
+      "role": "direct",
+      "source_scope": "required",
+      "dependency_scope": "required",
+      "scope_evidence": "explicit",
+      "origin": "public",
+      "release": "pilot-1"
+    }
+  ],
+  "accepted_migrations": 0,
+  "limitations": [
+    "Source-declared optional dependencies are not proof of deployed usage.",
+    "Coverage was measured on the same packages selected for manual classification; not held-out classifier accuracy.",
+    "Category overlap and counterfactual standards do not establish substitutability or savings.",
+    "Library projects from one upstream family are not a representative enterprise portfolio."
+  ],
+  "scope_roundtrip": {
+    "commons-configuration": {
+      "input": {
+        "required": 4,
+        "optional": 18
+      },
+      "dt_export": {
+        "optional": 18,
+        "required": 4
+      },
+      "api": {
+        "optional": 18,
+        "required": 4
+      }
+    },
+    "commons-vfs": {
+      "input": {
+        "required": 5,
+        "optional": 10
+      },
+      "dt_export": {
+        "optional": 10,
+        "required": 5
+      },
+      "api": {
+        "optional": 10,
+        "required": 5
+      }
+    },
+    "commons-dbcp": {
+      "input": {
+        "required": 3
+      },
+      "dt_export": {
+        "required": 3
+      },
+      "api": {
+        "required": 3
+      }
+    }
+  }
+}

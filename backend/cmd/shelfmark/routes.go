@@ -8,17 +8,21 @@ import (
 	"github.com/tswierszcz/shelfmark/backend/internal/auth"
 	"github.com/tswierszcz/shelfmark/backend/internal/catalog"
 	"github.com/tswierszcz/shelfmark/backend/internal/db"
+	"github.com/tswierszcz/shelfmark/backend/internal/integrations"
 )
 
 // deps holds everything the HTTP handlers capture at construction time.
 // Handler constructors only store these, so a denial-path request (rejected
 // by auth.RequireRole before the handler runs) works with nil dependencies.
 type deps struct {
-	Pool      *pgxpool.Pool
-	Users     *auth.UsersStore
-	Catalog   *catalog.Store
-	Queue     catalog.Enqueuer
-	StaticDir string
+	DependencyTrack *integrations.DependencyTrack
+	PublicCatalog   *integrations.PublicCatalog
+	Pool            *pgxpool.Pool
+	Users           *auth.UsersStore
+	Google          *auth.GoogleAuth
+	Catalog         *catalog.Store
+	Queue           catalog.Enqueuer
+	StaticDir       string
 }
 
 // route is one registered endpoint. A nil Roles means the route is public;
@@ -44,6 +48,11 @@ func routes(d deps) []route {
 		{"GET", "/healthz", nil, db.HealthCheck(d.Pool)},
 		{"POST", "/api/login", nil, auth.LoginHandler(d.Users)},
 		{"POST", "/api/logout", nil, auth.LogoutHandler()},
+		{"GET", "/api/auth/providers", nil, http.HandlerFunc(d.Google.Providers)},
+		{"GET", "/api/auth/google", nil, http.HandlerFunc(d.Google.Begin)},
+		{"GET", "/api/auth/google/callback", nil, http.HandlerFunc(d.Google.Callback)},
+		{"GET", "/api/access-requests", admin, auth.ListAccessRequestsHandler(d.Users)},
+		{"POST", "/api/access-requests/{identityID}/review", admin, auth.ReviewAccessHandler(d.Users)},
 		{"GET", "/api/me", everyone, auth.MeHandler()},
 		{"POST", "/api/users", admin, auth.CreateUserHandler(d.Users)},
 		{"GET", "/api/users", admin, auth.ListUsersHandler(d.Users)},
@@ -53,11 +62,25 @@ func routes(d deps) []route {
 		{"GET", "/api/catalog/categories", everyone, catalog.ListTaxonomyHandler(d.Catalog)},
 		{"GET", "/api/dashboard", everyone, catalog.DashboardHandler(d.Catalog)},
 		{"POST", "/api/catalog/libraries/{libraryID}/categories", admin, catalog.AttachCategoryHandler(d.Catalog)},
+		{"GET", "/api/catalog/libraries/{libraryID}/classification", admin, catalog.ClassificationHandler(d.Catalog)},
+		{"PUT", "/api/catalog/libraries/{libraryID}/classification", admin, catalog.OverrideClassificationHandler(d.Catalog, false)},
+		{"DELETE", "/api/catalog/libraries/{libraryID}/classification", admin, catalog.OverrideClassificationHandler(d.Catalog, true)},
 		{"GET", "/api/organization/libraries", architectViewer, catalog.ListOrganizationLibrariesHandler(d.Catalog)},
 		{"POST", "/api/organization/libraries/{libraryID}/categories/{categoryID}/strategic", architect, catalog.MarkStrategicHandler(d.Catalog)},
 		{"DELETE", "/api/organization/libraries/{libraryID}/categories/{categoryID}/strategic", architect, catalog.UnmarkStrategicHandler(d.Catalog)},
+		{"GET", "/api/public-catalog", everyone, http.HandlerFunc(d.PublicCatalog.Status)},
+		{"POST", "/api/public-catalog/fetch", admin, d.PublicCatalog.Handler("fetch")},
+		{"GET", "/api/public-catalog/releases/{id}/preview", adminArchitect, d.PublicCatalog.Handler("preview")},
+		{"POST", "/api/public-catalog/activate", admin, d.PublicCatalog.Handler("activate")},
+		{"GET", "/api/integrations/dependency-track", adminArchitect, http.HandlerFunc(d.DependencyTrack.Status)},
+		{"POST", "/api/integrations/dependency-track/check", admin, d.DependencyTrack.Handler("check")},
+		{"GET", "/api/integrations/dependency-track/projects", architect, d.DependencyTrack.Handler("list")},
+		{"POST", "/api/integrations/dependency-track/projects", architect, d.DependencyTrack.Handler("select")},
+		{"POST", "/api/integrations/dependency-track/projects/{uuid}/sync", architect, d.DependencyTrack.Handler("sync")},
+		{"PATCH", "/api/integrations/dependency-track/projects/{uuid}", architect, d.DependencyTrack.Handler("enabled")},
+		{"GET", "/api/projects/{projectID}/sync-runs", architectViewer, integrations.SyncRunsHandler(d.Catalog)},
 		{"POST", "/api/projects/upload", architect, catalog.ProjectUploadHandler(d.Catalog, d.Queue)},
-		{"GET", "/api/projects", architectViewer, catalog.ListProjectsHandler(d.Catalog)},
+		{"GET", "/api/projects", architectViewer, catalog.ListProjectsHandler(d.Catalog, d.DependencyTrack.ProjectURL)},
 		{"DELETE", "/api/projects/{projectID}", architect, catalog.DeleteProjectHandler(d.Catalog)},
 		{"GET", "/api/projects/{projectID}/report", architectViewer, catalog.ProjectReportHandler(d.Catalog)},
 		{"GET", "/", nil, spaHandler(d.StaticDir)},
@@ -71,7 +94,7 @@ func newMux(d deps) *http.ServeMux {
 	for _, rt := range routes(d) {
 		h := rt.Handler
 		if rt.Roles != nil {
-			h = auth.RequireRole(rt.Roles...)(h.ServeHTTP)
+			h = auth.RequireRoleWithStore(d.Users, rt.Roles...)(h.ServeHTTP)
 		}
 		mux.Handle(rt.Method+" "+rt.Pattern, h)
 	}

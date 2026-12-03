@@ -1,0 +1,444 @@
+{
+  "review": {
+    "date": "2026-12-01",
+    "by": "shelfmark-application-source-review",
+    "purpose": "Isolated application research. Principal capability assignments; not substitution approval, deployed-usage proof or held-out classifier accuracy."
+  },
+  "categories": {
+    "java-utilities": "Java language utilities",
+    "text-processing": "Text processing",
+    "logging-facade": "Logging API and facade",
+    "bean-properties": "JavaBean property access",
+    "collections": "Collection extensions",
+    "io-utilities": "Stream and file utilities",
+    "framework-core": "Framework core infrastructure",
+    "bean-container": "Bean container infrastructure",
+    "yaml": "YAML processing",
+    "json-binding": "JSON object binding",
+    "json-annotations": "JSON mapping annotations",
+    "json-streaming": "JSON streaming parser and generator",
+    "logging-engine": "Logging implementation",
+    "compression": "Archive and compression formats",
+    "transaction-api": "Distributed transaction API",
+    "actuator-bootstrap": "Actuator bootstrap",
+    "cache-bootstrap": "Spring cache bootstrap",
+    "jpa-bootstrap": "Spring Data JPA bootstrap",
+    "thymeleaf-bootstrap": "Thymeleaf bootstrap",
+    "validation-bootstrap": "Bean validation bootstrap",
+    "mvc-bootstrap": "Spring MVC bootstrap",
+    "cache-api": "JCache API",
+    "xml-bind-api": "XML binding API",
+    "jdbc-driver": "JDBC database driver",
+    "local-cache": "Local cache engine",
+    "webjars": "WebJar resource location",
+    "css-framework": "Browser CSS framework",
+    "icons": "Browser icon assets",
+    "devtools": "Development restart tooling",
+    "jhipster": "JHipster application support",
+    "boot-packaging": "Executable archive tooling",
+    "aop-bootstrap": "Spring AOP bootstrap",
+    "logging-bootstrap": "Logging bootstrap",
+    "mail-bootstrap": "Mail bootstrap",
+    "oauth-bootstrap": "OAuth resource server bootstrap",
+    "security-bootstrap": "Security bootstrap",
+    "undertow-bootstrap": "Undertow server bootstrap",
+    "repository-security": "Repository security integration",
+    "openapi": "OpenAPI documentation integration",
+    "json-hibernate": "JSON Hibernate type support",
+    "json-hppc": "JSON HPPC type support",
+    "json-time": "JSON Java time support",
+    "json-jaxb": "JSON JAXB annotation interpretation",
+    "jdbc-pool": "JDBC connection pool",
+    "prometheus": "Prometheus metric export",
+    "annotation-api": "Common annotation API",
+    "orm": "Object relational mapping engine",
+    "orm-cache": "ORM JCache integration",
+    "validation-engine": "Bean validation engine",
+    "db-migration": "Database schema migration",
+    "mapping-api": "Bean mapping annotations",
+    "cli": "Command line parsing",
+    "parser-runtime": "Generated parser runtime",
+    "classpath": "Classpath discovery",
+    "xpath-engine": "XPath and XSLT engine"
+  },
+  "packages": [
+    {
+      "key": "com.fasterxml.jackson.core:jackson-annotations",
+      "category": "json-annotations",
+      "url": "https://github.com/FasterXML/jackson-annotations",
+      "summary": "Annotations expressing Jackson mapping metadata; not a JSON parser or binding implementation."
+    },
+    {
+      "key": "com.fasterxml.jackson.core:jackson-core",
+      "category": "json-streaming",
+      "url": "https://github.com/FasterXML/jackson-core",
+      "summary": "Streaming JSON parser/generator APIs and implementation, providing the foundation for databinding."
+    },
+    {
+      "key": "com.fasterxml.jackson.core:jackson-databind",
+      "category": "json-binding",
+      "url": "https://github.com/FasterXML/jackson-databind",
+      "summary": "Maps JSON to and from Java objects using Jackson streaming and annotations; these components cooperate."
+    },
+    {
+      "key": "com.fasterxml.jackson.datatype:jackson-datatype-hibernate6",
+      "category": "json-hibernate",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Hibernate proxy and persistent collection serialization. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "com.fasterxml.jackson.datatype:jackson-datatype-hppc",
+      "category": "json-hppc",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Serialization support for HPPC collection types. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
+      "category": "json-time",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Java time type serialization; complementary to Hibernate support. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "com.fasterxml.jackson.module:jackson-module-jaxb-annotations",
+      "category": "json-jaxb",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Interprets JAXB annotations for Jackson mapping. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "com.github.ben-manes.caffeine:caffeine",
+      "category": "local-cache",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/pom.xml",
+      "summary": "Caffeine core cache. This artifact alone is not the separate JCache provider. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "com.google.guava:guava",
+      "category": "java-utilities",
+      "url": "https://github.com/checkstyle/checkstyle/blob/7d9e9489b58531edd4447503f694a5bd4f475209/pom.xml",
+      "summary": "General Java utilities including collections; no blanket substitution for Commons Lang. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "com.h2database:h2",
+      "category": "jdbc-driver",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/pom.xml",
+      "summary": "H2 embedded database and JDBC driver; backend selection matters. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "com.mysql:mysql-connector-j",
+      "category": "jdbc-driver",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/pom.xml",
+      "summary": "MySQL JDBC connectivity; not a PostgreSQL-compatible replacement. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "com.zaxxer:HikariCP",
+      "category": "jdbc-pool",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Pools JDBC connections; requires a database driver. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "commons-beanutils:commons-beanutils",
+      "category": "bean-properties",
+      "url": "https://commons.apache.org/proper/commons-beanutils/",
+      "summary": "Reflection and introspection helpers for JavaBean properties; distinct from configuring an IoC container."
+    },
+    {
+      "key": "commons-collections:commons-collections",
+      "category": "collections",
+      "url": "https://commons.apache.org/proper/commons-collections/",
+      "summary": "Additional collection types and utilities, legacy generation. Shared capability with Collections 4 does not prove API compatibility."
+    },
+    {
+      "key": "commons-io:commons-io",
+      "category": "io-utilities",
+      "url": "https://commons.apache.org/proper/commons-io/",
+      "summary": "Utilities for streams, readers, writers and filesystem operations; distinct from virtual protocol provider selection."
+    },
+    {
+      "key": "commons-logging:commons-logging",
+      "category": "logging-facade",
+      "url": "https://commons.apache.org/proper/commons-logging/",
+      "summary": "Logging facade selecting an underlying logging implementation; not itself equivalent to a logging engine."
+    },
+    {
+      "key": "info.picocli:picocli",
+      "category": "cli",
+      "url": "https://github.com/checkstyle/checkstyle/blob/7d9e9489b58531edd4447503f694a5bd4f475209/pom.xml",
+      "summary": "Command and option interpretation; actual Checkstyle Main uses it. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "io.micrometer:micrometer-registry-prometheus-simpleclient",
+      "category": "prometheus",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Micrometer Prometheus registry integration; enabled use depends on config. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "jakarta.annotation:jakarta.annotation-api",
+      "category": "annotation-api",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Lifecycle and common annotation contracts. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "jakarta.transaction:jakarta.transaction-api",
+      "category": "transaction-api",
+      "url": "https://jakarta.ee/specifications/transactions/1.3/",
+      "summary": "APIs for transaction demarcation and coordination; an interface contract, not a JDBC pool or transaction manager implementation."
+    },
+    {
+      "key": "jakarta.xml.bind:jakarta.xml.bind-api",
+      "category": "xml-bind-api",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/pom.xml",
+      "summary": "XML binding contracts, not a JSON engine. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "javax.cache:cache-api",
+      "category": "cache-api",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Cache contracts; no storage engine. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "net.sf.saxon:Saxon-HE",
+      "category": "xpath-engine",
+      "url": "https://github.com/checkstyle/checkstyle/blob/7d9e9489b58531edd4447503f694a5bd4f475209/pom.xml",
+      "summary": "XPath evaluation over Checkstyle AST adapters; not the ANTLR grammar parser. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.antlr:antlr4-runtime",
+      "category": "parser-runtime",
+      "url": "https://github.com/checkstyle/checkstyle/blob/7d9e9489b58531edd4447503f694a5bd4f475209/pom.xml",
+      "summary": "Runtime for generated Java/Javadoc grammar parsers. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.apache.commons:commons-collections4",
+      "category": "collections",
+      "url": "https://commons.apache.org/proper/commons-collections/",
+      "summary": "Modern generics-based collection extensions. Legacy Collections and Collections 4 have different package/API generations."
+    },
+    {
+      "key": "org.apache.commons:commons-compress",
+      "category": "compression",
+      "url": "https://commons.apache.org/proper/commons-compress/",
+      "summary": "Reads and writes archive and compression formats, separate from generic binary/text encoding."
+    },
+    {
+      "key": "org.apache.commons:commons-lang3",
+      "category": "java-utilities",
+      "url": "https://commons.apache.org/proper/commons-lang/",
+      "summary": "Helpers around Java core types. Broad utility coverage does not establish substitution for specialized text or I/O packages."
+    },
+    {
+      "key": "org.apache.commons:commons-text",
+      "category": "text-processing",
+      "url": "https://commons.apache.org/proper/commons-text/",
+      "summary": "Algorithms for strings, escaping, substitution and similarity. Classified separately from general language utilities."
+    },
+    {
+      "key": "org.apache.logging.log4j:log4j-api",
+      "category": "logging-facade",
+      "url": "https://logging.apache.org/log4j/2.x/components.html",
+      "summary": "Logging API separated from its implementation. Shared facade capability is not proof of safe removal from dependencies."
+    },
+    {
+      "key": "org.ehcache:ehcache",
+      "category": "local-cache",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Ehcache engine with JCache integration; provider-specific configuration must be reviewed. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.hibernate.orm:hibernate-core",
+      "category": "orm",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Hibernate ORM runtime; integration wrappers are separate. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.hibernate.orm:hibernate-jcache",
+      "category": "orm-cache",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Bridges Hibernate second-level caching to JCache provider. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.hibernate.validator:hibernate-validator",
+      "category": "validation-engine",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Implementation of Bean Validation contracts. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.liquibase:liquibase-core",
+      "category": "db-migration",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Versioned database schema changes. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.mapstruct:mapstruct",
+      "category": "mapping-api",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Mapping contracts; annotation processor/build output is separate. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.postgresql:postgresql",
+      "category": "jdbc-driver",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "PostgreSQL JDBC connectivity; requires corresponding server and SQL compatibility. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.reflections:reflections",
+      "category": "classpath",
+      "url": "https://github.com/checkstyle/checkstyle/blob/7d9e9489b58531edd4447503f694a5bd4f475209/pom.xml",
+      "summary": "Metadata and classpath resource discovery. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.slf4j:slf4j-api",
+      "category": "logging-facade",
+      "url": "https://www.slf4j.org/manual.html",
+      "summary": "Facade allowing a logging provider to be selected at deployment. Does not itself replace a backend implementation."
+    },
+    {
+      "key": "org.slf4j:slf4j-simple",
+      "category": "logging-engine",
+      "url": "https://github.com/checkstyle/checkstyle/blob/7d9e9489b58531edd4447503f694a5bd4f475209/pom.xml",
+      "summary": "Simple SLF4J logging provider, complementary to facade. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springdoc:springdoc-openapi-starter-webmvc-api",
+      "category": "openapi",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "OpenAPI generation for Spring MVC endpoints. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springframework.boot:spring-boot-devtools",
+      "category": "devtools",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/pom.xml",
+      "summary": "Development convenience, source optional; packaged/deployed presence not established. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springframework.boot:spring-boot-loader-tools",
+      "category": "boot-packaging",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Spring Boot executable archive construction support. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springframework.boot:spring-boot-starter-actuator",
+      "category": "actuator-bootstrap",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Dependency bootstrap for Actuator bootstrap. Separate from underlying runtime engine; shared family does not prove duplicate deployment. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springframework.boot:spring-boot-starter-aop",
+      "category": "aop-bootstrap",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Dependency bootstrap for Spring AOP bootstrap. Separate from underlying runtime engine; shared family does not prove duplicate deployment. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springframework.boot:spring-boot-starter-cache",
+      "category": "cache-bootstrap",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Dependency bootstrap for Spring cache bootstrap. Separate from underlying runtime engine; shared family does not prove duplicate deployment. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springframework.boot:spring-boot-starter-data-jpa",
+      "category": "jpa-bootstrap",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Dependency bootstrap for Spring Data JPA bootstrap. Separate from underlying runtime engine; shared family does not prove duplicate deployment. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springframework.boot:spring-boot-starter-logging",
+      "category": "logging-bootstrap",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Dependency bootstrap for Logging bootstrap. Separate from underlying runtime engine; shared family does not prove duplicate deployment. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springframework.boot:spring-boot-starter-mail",
+      "category": "mail-bootstrap",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Dependency bootstrap for Mail bootstrap. Separate from underlying runtime engine; shared family does not prove duplicate deployment. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springframework.boot:spring-boot-starter-oauth2-resource-server",
+      "category": "oauth-bootstrap",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Dependency bootstrap for OAuth resource server bootstrap. Separate from underlying runtime engine; shared family does not prove duplicate deployment. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springframework.boot:spring-boot-starter-security",
+      "category": "security-bootstrap",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Dependency bootstrap for Security bootstrap. Separate from underlying runtime engine; shared family does not prove duplicate deployment. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springframework.boot:spring-boot-starter-thymeleaf",
+      "category": "thymeleaf-bootstrap",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Dependency bootstrap for Thymeleaf bootstrap. Separate from underlying runtime engine; shared family does not prove duplicate deployment. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springframework.boot:spring-boot-starter-undertow",
+      "category": "undertow-bootstrap",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Dependency bootstrap for Undertow server bootstrap. Separate from underlying runtime engine; shared family does not prove duplicate deployment. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springframework.boot:spring-boot-starter-validation",
+      "category": "validation-bootstrap",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Dependency bootstrap for Bean validation bootstrap. Separate from underlying runtime engine; shared family does not prove duplicate deployment. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springframework.boot:spring-boot-starter-web",
+      "category": "mvc-bootstrap",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Dependency bootstrap for Spring MVC bootstrap. Separate from underlying runtime engine; shared family does not prove duplicate deployment. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springframework.boot:spring-boot-starter-webmvc",
+      "category": "mvc-bootstrap",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/pom.xml",
+      "summary": "Dependency bootstrap for Spring MVC bootstrap. Separate from underlying runtime engine; shared family does not prove duplicate deployment. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springframework.security:spring-security-data",
+      "category": "repository-security",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "Security expressions integrated with Spring Data. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.springframework:spring-beans",
+      "category": "bean-container",
+      "url": "https://docs.spring.io/spring-framework/reference/core/beans/introduction.html",
+      "summary": "BeanFactory and bean configuration infrastructure for Spring IoC, complementary to Spring Core."
+    },
+    {
+      "key": "org.springframework:spring-core",
+      "category": "framework-core",
+      "url": "https://docs.spring.io/spring-framework/docs/5.3.39/javadoc-api/org/springframework/core/package-summary.html",
+      "summary": "Core reflection, metadata, ordering and other Spring infrastructure helpers, used by higher-level modules."
+    },
+    {
+      "key": "org.webjars.npm:bootstrap",
+      "category": "css-framework",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/pom.xml",
+      "summary": "Browser layout and UI styling assets. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.webjars.npm:font-awesome",
+      "category": "icons",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/pom.xml",
+      "summary": "Icon assets complementary to CSS layout. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.webjars:webjars-locator-lite",
+      "category": "webjars",
+      "url": "https://github.com/spring-projects/spring-petclinic/blob/6b2ad3e46f086bcafdb102314a605e837f582e1e/pom.xml",
+      "summary": "Locates packaged browser assets; not the assets themselves. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    },
+    {
+      "key": "org.yaml:snakeyaml",
+      "category": "yaml",
+      "url": "https://github.com/snakeyaml/snakeyaml",
+      "summary": "Java YAML processor; format-specific capability distinct from JSON binding."
+    },
+    {
+      "key": "tech.jhipster:jhipster-framework",
+      "category": "jhipster",
+      "url": "https://github.com/jhipster/jhipster-sample-app/blob/6f961d00ba3591f02cdf6d2b523c7aec86470171/pom.xml",
+      "summary": "JHipster application support and configuration conventions. Declaration reviewed in pinned upstream POM; runtime use is only established in the separately linked case review."
+    }
+  ]
+}
