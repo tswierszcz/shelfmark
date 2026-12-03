@@ -18,7 +18,7 @@ Administrator może połączyć własne konto z Google w Users. Ponowne podanie 
 - [x] Endpointy i UI w Users.
 - [x] Testy bezpieczeństwa, integracyjne i UI; backend/web gates.
 - [x] Runbook.
-- [ ] PR do `shape/shelfmark`.
+- [x] PR do `shape/shelfmark`: [#39](https://github.com/tswierszcz/shelfmark/pull/39).
 
 ## Weryfikacja (2026-12-03)
 
