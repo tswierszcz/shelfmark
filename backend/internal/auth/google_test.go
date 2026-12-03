@@ -162,6 +162,8 @@ func newGoogleHarnessUI(t *testing.T, serveUI bool) *googleHarness {
 	mux.Handle("GET /api/auth/google/link", RequireRoleWithStore(store, RoleAdmin)(g.LinkStatus))
 	mux.Handle("POST /api/auth/google/link", RequireRoleWithStore(store, RoleAdmin)(g.LinkBegin))
 	mux.Handle("POST /api/auth/google/unlink", RequireRoleWithStore(store, RoleAdmin)(g.Unlink))
+	mux.Handle("DELETE /api/users/{userID}", RequireRoleWithStore(store, RoleAdmin)(DeleteUserHandler(store)))
+	mux.Handle("POST /api/users", RequireRoleWithStore(store, RoleAdmin)(CreateUserHandler(store)))
 	mux.Handle("GET /api/users", RequireRoleWithStore(store, RoleAdmin)(ListUsersHandler(store)))
 	mux.Handle("GET /api/me", RequireRoleWithStore(store, RoleViewer, RoleArchitect, RoleAdmin)(MeHandler()))
 	mux.Handle("GET /api/access-requests", RequireRoleWithStore(store, RoleAdmin)(ListAccessRequestsHandler(store)))
@@ -394,6 +396,10 @@ func TestGoogleAdminLinkBrowser(t *testing.T) {
 	runGoogleBrowser(t, "administrator connects")
 }
 
+func TestUserDeleteBrowser(t *testing.T) {
+	runGoogleBrowser(t, "administrator deletes")
+}
+
 func runGoogleBrowser(t *testing.T, pattern string) {
 	if os.Getenv("GOOGLE_APPROVAL_BROWSER") != "1" {
 		t.Skip("set GOOGLE_APPROVAL_BROWSER=1 after building web")
@@ -431,7 +437,14 @@ func TestGoogleStoreAndReviewControls(t *testing.T) {
 	h.login(t, testBrowser())
 	rows, _ = h.store.ListAccessRequests(ctx)
 	a := rows[0]
-	adminCookie := issueAndExtractCookie(t, "operator@example.test", RoleAdmin)
+	admin := localAdminBrowser(t, h, "operator@example.test")
+	appURL, _ := url.Parse(h.server.URL)
+	var adminCookie *http.Cookie
+	for _, cookie := range admin.Jar.Cookies(appURL) {
+		if cookie.Name == SessionCookieName {
+			adminCookie = cookie
+		}
+	}
 	for _, tc := range []struct {
 		name, origin, content, body string
 		status                      int
