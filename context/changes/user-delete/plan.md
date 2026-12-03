@@ -16,11 +16,13 @@ Administrator usuwa inne konta w Users po potwierdzeniu konkretnego użytkownika
 
 - [x] Backend, sesje i migracja.
 - [x] UI i testy.
-- [ ] Gates i browser.
+- [x] Gates i browser.
 - [x] Runbook.
-- [ ] PR do shape/shelfmark.
+- [x] PR do `shape/shelfmark`: [#41](https://github.com/tswierszcz/shelfmark/pull/41).
 
 ## Weryfikacja (2026-12-03)
+
+- `go vet ./...`, `go test ./...`: wszystkie pakiety backendu OK.
 
 - `npm run typecheck`, `npm test`: OK, 13 plików / 119 testów. Build SPA: OK.
 - `TestDeleteUser*`: rzeczywisty Postgres, lokalne i Google-only/połączone konta, niepoprawne potwierdzenie/Origin/Content-Type/uprawnienia, zakaz self-delete także z Google, brak reaktywacji starych sesji po ponownym utworzeniu konta, stale UUID, odrzucenie cookies bez UUID, transakcyjny rollback przy błędzie końcowego DELETE, zachowanie projektu i audytu oraz równoczesne usuwanie administratorów.
