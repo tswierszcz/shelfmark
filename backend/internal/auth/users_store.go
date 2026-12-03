@@ -18,6 +18,7 @@ var ErrEmailTaken = errors.New("auth: email already in use")
 // UserSummary is a users row with the password omitted, for listing accounts
 // without ever selecting the hash.
 type UserSummary struct {
+	ID    string `json:"id"`
 	Email string `json:"email"`
 	Role  Role   `json:"role"`
 }
@@ -39,8 +40,8 @@ func NewUsersStore(pool *pgxpool.Pool) *UsersStore {
 // that as an error condition.
 func (s *UsersStore) GetByEmail(ctx context.Context, email string) (Account, bool, error) {
 	var account Account
-	row := s.pool.QueryRow(ctx, `SELECT COALESCE(password_hash,''), role FROM users WHERE email = $1`, email)
-	if err := row.Scan(&account.PasswordHash, &account.Role); err != nil {
+	row := s.pool.QueryRow(ctx, `SELECT id::text, COALESCE(password_hash,''), role FROM users WHERE email = $1`, email)
+	if err := row.Scan(&account.ID, &account.PasswordHash, &account.Role); err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			return Account{}, false, nil
 		}
@@ -72,7 +73,7 @@ func (s *UsersStore) Create(ctx context.Context, email, passwordHash string, rol
 // List returns every account's email and role, ordered by email. The
 // password hash is never selected.
 func (s *UsersStore) List(ctx context.Context) ([]UserSummary, error) {
-	rows, err := s.pool.Query(ctx, `SELECT email, role FROM users ORDER BY email`)
+	rows, err := s.pool.Query(ctx, `SELECT id::text, email, role FROM users ORDER BY email`)
 	if err != nil {
 		return nil, fmt.Errorf("auth: failed to list users: %w", err)
 	}
@@ -81,7 +82,7 @@ func (s *UsersStore) List(ctx context.Context) ([]UserSummary, error) {
 	users := []UserSummary{}
 	for rows.Next() {
 		var u UserSummary
-		if err := rows.Scan(&u.Email, &u.Role); err != nil {
+		if err := rows.Scan(&u.ID, &u.Email, &u.Role); err != nil {
 			return nil, fmt.Errorf("auth: failed to scan user: %w", err)
 		}
 		users = append(users, u)
@@ -91,6 +92,12 @@ func (s *UsersStore) List(ctx context.Context) ([]UserSummary, error) {
 	}
 
 	return users, nil
+}
+
+func (s *UsersStore) UserByID(ctx context.Context, id string) (UserSummary, error) {
+	var user UserSummary
+	err := s.pool.QueryRow(ctx, `SELECT id::text,email,role FROM users WHERE id=$1`, id).Scan(&user.ID, &user.Email, &user.Role)
+	return user, err
 }
 
 // Count returns the number of rows in users.

@@ -81,3 +81,55 @@ test("administrator connects Google to the existing account and disconnects acti
     expect((await local.request.get(`${base}/api/me`)).status()).toBe(200);
   } finally { await local.close(); await google.close(); }
 });
+
+test("administrator deletes local and Google users after confirmation", async ({ browser }) => {
+  const admin = await browser.newContext();
+  const guest = await browser.newContext();
+  const localUser = await browser.newContext();
+  const adminPage = await admin.newPage();
+  const guestPage = await guest.newPage();
+  const base = process.env.GOOGLE_APPROVAL_URL!;
+  const dashboard = { libraries: { total: 0, by_status: {}, by_ecosystem: [] }, categories: { total: 0, in_use: 0 }, projects: 0, strategic_marks: 0, hotspots: [], unreviewed_hotspots: 0, version_drift: [], version_drift_packages: 0 };
+  for (const page of [adminPage, guestPage]) await page.route("**/api/dashboard", route => route.fulfill({ json: dashboard }));
+  try {
+    await guestPage.goto("/login");
+    await guestPage.getByRole("link", { name: "Continue with Google" }).click();
+    await expect(guestPage.getByRole("heading", { name: "Access requested" })).toBeVisible();
+    await adminPage.goto("/login");
+    await adminPage.getByLabel("Email", { exact: true }).fill("admin@example.test");
+    await adminPage.getByLabel("Password", { exact: true }).fill(process.env.GOOGLE_APPROVAL_PASSWORD!);
+    await adminPage.getByRole("button", { name: "Log in", exact: true }).click();
+    await expect(adminPage).toHaveURL(/\/dashboard$/);
+    await adminPage.goto("/users");
+    const table = adminPage.getByRole("table");
+    await expect(table.getByText("You", { exact: true })).toBeVisible();
+    await expect(adminPage.getByRole("button", { name: "Delete user admin@example.test", exact: true })).toHaveCount(0);
+    await adminPage.getByRole("button", { name: "Approve access", exact: true }).click();
+    await expect(adminPage.getByRole("button", { name: "Revoke access", exact: true })).toBeVisible();
+    await guestPage.goto("/login");
+    await guestPage.getByRole("link", { name: "Continue with Google" }).click();
+    await expect(guestPage).toHaveURL(/\/dashboard$/);
+    await adminPage.getByRole("button", { name: "Delete user new@example.test", exact: true }).click();
+    await adminPage.getByRole("button", { name: "Cancel", exact: true }).click();
+    expect((await guest.request.get(`${base}/api/me`)).status()).toBe(200);
+    await adminPage.getByRole("button", { name: "Delete user new@example.test", exact: true }).click();
+    await adminPage.getByRole("button", { name: "Confirm delete new@example.test", exact: true }).click();
+    await expect(adminPage.getByRole("button", { name: "Delete user new@example.test", exact: true })).toHaveCount(0);
+    await expect(adminPage.getByText("No access requests yet.")).toBeVisible();
+    expect((await guest.request.get(`${base}/api/me`)).status()).toBe(401);
+
+    await adminPage.getByLabel("Email", { exact: true }).fill("local@example.test");
+    await adminPage.getByLabel("Password", { exact: true }).fill("local-user-test-password");
+    await adminPage.getByRole("button", { name: "Add user", exact: true }).click();
+    await expect(adminPage.getByRole("button", { name: "Delete user local@example.test", exact: true })).toBeVisible();
+    expect((await localUser.request.post(`${base}/api/login`, { data: { email: "local@example.test", password: "local-user-test-password" } })).status()).toBe(200);
+    expect((await localUser.request.get(`${base}/api/me`)).status()).toBe(200);
+    await adminPage.getByRole("button", { name: "Delete user local@example.test", exact: true }).click();
+    await adminPage.getByRole("button", { name: "Confirm delete local@example.test", exact: true }).click();
+    await expect(adminPage.getByRole("button", { name: "Delete user local@example.test", exact: true })).toHaveCount(0);
+    expect((await localUser.request.get(`${base}/api/me`)).status()).toBe(401);
+    await adminPage.reload();
+    await expect(table.getByRole("row")).toHaveCount(2);
+    expect((await admin.request.get(`${base}/api/me`)).status()).toBe(200);
+  } finally { await admin.close(); await guest.close(); await localUser.close(); }
+});

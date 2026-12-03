@@ -22,6 +22,7 @@ const sessionTTL = 24 * time.Hour
 
 // Session is the decoded, verified content of a session cookie.
 type Session struct {
+	UserID                  string
 	Email                   string
 	Role                    Role
 	ExternalIdentityID      string
@@ -88,18 +89,27 @@ func requestIsHTTPS(r *http.Request) bool {
 // IssueSession sets a signed, stateless session cookie encoding email, role,
 // and expiry. The Secure attribute is set when the request arrived over HTTPS
 // (directly or behind a TLS-terminating proxy).
+// This legacy format is retained for store-free callers; the application rejects
+// it with a UsersStore and LoginHandler issues UUID-bound local sessions instead.
 func IssueSession(w http.ResponseWriter, r *http.Request, email string, role Role) error {
-	return issueSession(w, r, email, role, "", 0)
+	return issueSession(w, r, email, role, "", 0, "")
+}
+
+func issueLocalSession(w http.ResponseWriter, r *http.Request, email string, role Role, userID string) error {
+	if !identityIDPattern.MatchString(userID) {
+		return ErrInvalidSession
+	}
+	return issueSession(w, r, email, role, "", 0, userID)
 }
 
 func issueExternalSession(w http.ResponseWriter, r *http.Request, email string, role Role, id string, revision int64) error {
 	if !identityIDPattern.MatchString(id) || revision < 1 {
 		return ErrInvalidSession
 	}
-	return issueSession(w, r, email, role, id, revision)
+	return issueSession(w, r, email, role, id, revision, "")
 }
 
-func issueSession(w http.ResponseWriter, r *http.Request, email string, role Role, externalID string, revision int64) error {
+func issueSession(w http.ResponseWriter, r *http.Request, email string, role Role, externalID string, revision int64, userID string) error {
 	if strings.Contains(email, "|") {
 		return ErrInvalidSession
 	}
@@ -112,6 +122,8 @@ func issueSession(w http.ResponseWriter, r *http.Request, email string, role Rol
 	payload := fmt.Sprintf("%s|%s|%d", email, role, expiry)
 	if externalID != "" {
 		payload += "|" + externalID + "|" + strconv.FormatInt(revision, 10)
+	} else if userID != "" {
+		payload += "|" + userID
 	}
 	encodedPayload := base64.RawURLEncoding.EncodeToString([]byte(payload))
 	signature := signPayload(secret, payload)
@@ -160,11 +172,18 @@ func VerifySession(r *http.Request) (Session, error) {
 	}
 
 	fields := strings.Split(payload, "|")
-	if len(fields) != 3 && len(fields) != 5 {
+	if len(fields) != 3 && len(fields) != 4 && len(fields) != 5 {
 		return Session{}, ErrInvalidSession
 	}
 	email, roleStr, expiryStr := fields[0], fields[1], fields[2]
 	externalID := ""
+	userID := ""
+	if len(fields) == 4 {
+		userID = fields[3]
+		if !identityIDPattern.MatchString(userID) {
+			return Session{}, ErrInvalidSession
+		}
+	}
 	var revision int64
 	if len(fields) == 5 {
 		externalID = fields[3]
@@ -183,7 +202,7 @@ func VerifySession(r *http.Request) (Session, error) {
 		return Session{}, ErrSessionExpired
 	}
 
-	return Session{Email: email, Role: Role(roleStr), ExternalIdentityID: externalID, ExternalIdentityVersion: revision}, nil
+	return Session{UserID: userID, Email: email, Role: Role(roleStr), ExternalIdentityID: externalID, ExternalIdentityVersion: revision}, nil
 }
 
 // ClearSession overwrites the session cookie so the browser discards it. The

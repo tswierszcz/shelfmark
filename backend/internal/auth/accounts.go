@@ -16,6 +16,7 @@ const (
 
 // Account holds the role and bcrypt password hash for a single login.
 type Account struct {
+	ID           string
 	Role         Role
 	PasswordHash string
 }
