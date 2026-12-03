@@ -159,13 +159,17 @@ func newGoogleHarnessUI(t *testing.T, serveUI bool) *googleHarness {
 	mux.HandleFunc("GET /api/auth/google", g.Begin)
 	mux.HandleFunc("GET /api/auth/google/callback", g.Callback)
 	mux.HandleFunc("GET /api/auth/providers", g.Providers)
+	mux.Handle("GET /api/auth/google/link", RequireRoleWithStore(store, RoleAdmin)(g.LinkStatus))
+	mux.Handle("POST /api/auth/google/link", RequireRoleWithStore(store, RoleAdmin)(g.LinkBegin))
+	mux.Handle("POST /api/auth/google/unlink", RequireRoleWithStore(store, RoleAdmin)(g.Unlink))
+	mux.Handle("GET /api/users", RequireRoleWithStore(store, RoleAdmin)(ListUsersHandler(store)))
 	mux.Handle("GET /api/me", RequireRoleWithStore(store, RoleViewer, RoleArchitect, RoleAdmin)(MeHandler()))
 	mux.Handle("GET /api/access-requests", RequireRoleWithStore(store, RoleAdmin)(ListAccessRequestsHandler(store)))
 	mux.Handle("POST /api/access-requests/{identityID}/review", RequireRoleWithStore(store, RoleAdmin)(ReviewAccessHandler(store)))
 	mux.Handle("POST /api/login", LoginHandler(store))
 	mux.HandleFunc("POST /api/logout", LogoutHandler())
 	mux.Handle("POST /write", RequireRoleWithStore(store, RoleArchitect)(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(204) }))
-	for _, path := range []string{"/login", "/dashboard", "/access-request"} {
+	for _, path := range []string{"/login", "/dashboard", "/access-request", "/users"} {
 		mux.HandleFunc("GET "+path, func(w http.ResponseWriter, r *http.Request) { fmt.Fprint(w, r.URL.Path) })
 	}
 	return &googleHarness{store, g, provider, server}
@@ -383,6 +387,14 @@ func TestGoogleConfig(t *testing.T) {
 // Opt-in browser test: actual built SPA, actual auth handlers and Postgres,
 // local signing provider. Product dashboard data is stubbed by Playwright.
 func TestGoogleBrowser(t *testing.T) {
+	runGoogleBrowser(t, "Google request")
+}
+
+func TestGoogleAdminLinkBrowser(t *testing.T) {
+	runGoogleBrowser(t, "administrator connects")
+}
+
+func runGoogleBrowser(t *testing.T, pattern string) {
 	if os.Getenv("GOOGLE_APPROVAL_BROWSER") != "1" {
 		t.Skip("set GOOGLE_APPROVAL_BROWSER=1 after building web")
 	}
@@ -399,7 +411,7 @@ func TestGoogleBrowser(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	cmd := exec.Command("npx", "playwright", "test", "--config", "playwright.google.config.ts")
+	cmd := exec.Command("npx", "playwright", "test", "--config", "playwright.google.config.ts", "--grep", pattern)
 	cmd.Dir = webDir
 	cmd.Env = append(os.Environ(), "CI=1", "GOOGLE_APPROVAL_URL="+h.server.URL, "GOOGLE_APPROVAL_PASSWORD="+password, "GOOGLE_APPROVAL_ARTIFACTS="+t.TempDir())
 	if out, err := cmd.CombinedOutput(); err != nil {
@@ -467,7 +479,7 @@ func TestGoogleStoreAndReviewControls(t *testing.T) {
 	if rec.Code != 401 {
 		t.Fatal("Google-only password login accepted", rec.Code)
 	}
-	if _, err = h.store.pool.Exec(ctx, `INSERT INTO oauth_login_flows SELECT md5(i::text),'nonce','verifier',now()+interval '10 minutes' FROM generate_series(1,1000)i`); err != nil {
+	if _, err = h.store.pool.Exec(ctx, `INSERT INTO oauth_login_flows(state_hash,nonce,verifier,expires_at) SELECT md5(i::text),'nonce','verifier',now()+interval '10 minutes' FROM generate_series(1,1000)i`); err != nil {
 		t.Fatal(err)
 	}
 	if err = h.store.CreateLoginFlow(ctx, "state", "nonce", "verifier"); err != ErrFlowUnavailable {
@@ -486,6 +498,13 @@ func TestGoogleMigrationRoundtrip(t *testing.T) {
 	if err := store.Create(ctx, "local@example.test", "preserved-local-hash", RoleAdmin); err != nil {
 		t.Fatal(err)
 	}
+	downLink, err := os.ReadFile("../db/migrations/0014_google_admin_link.down.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = pool.Exec(ctx, string(downLink)); err != nil {
+		t.Fatal(err)
+	}
 	down, err := os.ReadFile("../db/migrations/0013_google_account_approval.down.sql")
 	if err != nil {
 		t.Fatal(err)
@@ -494,17 +513,14 @@ func TestGoogleMigrationRoundtrip(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	a, err := store.ObserveIdentity(ctx, googleIssuer, "sub", "only-google@example.test")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err = store.ReviewAccess(ctx, a.ID, a.Status, "approved", RoleViewer, "operator", a.Revision); err != nil {
+	var identityID string
+	if err = pool.QueryRow(ctx, `WITH u AS (INSERT INTO users(email,role) VALUES('only-google@example.test','viewer') RETURNING id) INSERT INTO external_identities(issuer,subject,email,status,user_id) SELECT $1,'sub','only-google@example.test','approved',id FROM u RETURNING id::text`, googleIssuer).Scan(&identityID); err != nil {
 		t.Fatal(err)
 	}
 	if _, err = pool.Exec(ctx, string(down)); err == nil {
 		t.Fatal("downgrade deleted Google-only access")
 	}
-	if _, err = store.ExternalIdentity(ctx, a.ID); err != nil {
+	if err = pool.QueryRow(ctx, `SELECT id::text FROM external_identities WHERE id=$1`, identityID).Scan(&identityID); err != nil {
 		t.Fatal("failed downgrade changed data", err)
 	}
 	// Remove only disposable test fixtures to exercise the permitted downgrade.

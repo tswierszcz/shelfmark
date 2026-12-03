@@ -5,6 +5,7 @@ import { RequireAuth } from "../lib/require-auth";
 import { Button } from "../components/button";
 import { Nav } from "../components/nav";
 import { AccessRequests } from "../components/access-requests";
+import { GoogleAccountLink } from "../components/google-account-link";
 
 function UsersContent() {
   const [email, setEmail] = useState("");
@@ -59,6 +60,8 @@ function UsersContent() {
     <main className="mx-auto max-w-4xl p-6">
       <Nav />
       <h1 className="font-serif text-xl font-semibold">Users</h1>
+
+      <GoogleAccountLink />
 
       <AccessRequests onReviewed={refreshUsers} />
 

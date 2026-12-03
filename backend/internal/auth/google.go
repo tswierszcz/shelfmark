@@ -89,21 +89,31 @@ func (g *GoogleAuth) Begin(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
+	location, err := g.authorizationURL(w, r, "", "")
+	if err != nil {
+		location = "/login?google=unavailable"
+	}
+	http.Redirect(w, r, location, http.StatusSeeOther)
+}
+
+func (g *GoogleAuth) authorizationURL(w http.ResponseWriter, r *http.Request, userID, sessionHash string) (string, error) {
 	w.Header().Set("Cache-Control", "no-store")
 	w.Header().Set("Referrer-Policy", "no-referrer")
 	p, err := g.oidcProvider()
 	if err != nil {
-		http.Redirect(w, r, "/login?google=unavailable", http.StatusSeeOther)
-		return
+		return "", err
 	}
 	state, nonce, verifier := oauth2.GenerateVerifier(), oauth2.GenerateVerifier(), oauth2.GenerateVerifier()
-	if err = g.store.CreateLoginFlow(r.Context(), state, nonce, verifier); err != nil {
-		http.Redirect(w, r, "/login?google=unavailable", http.StatusSeeOther)
-		return
+	if err = g.store.createOAuthFlow(r.Context(), state, nonce, verifier, userID, sessionHash); err != nil {
+		return "", err
 	}
 	g.cookie(w, state, 600)
 	c := oauth2.Config{ClientID: g.config.ClientID, ClientSecret: g.config.ClientSecret, RedirectURL: g.config.RedirectURL, Endpoint: p.Endpoint(), Scopes: []string{oidc.ScopeOpenID, "email"}}
-	http.Redirect(w, r, c.AuthCodeURL(state, oidc.Nonce(nonce), oauth2.S256ChallengeOption(verifier)), http.StatusSeeOther)
+	options := []oauth2.AuthCodeOption{oidc.Nonce(nonce), oauth2.S256ChallengeOption(verifier)}
+	if userID != "" {
+		options = append(options, oauth2.SetAuthURLParam("prompt", "select_account"))
+	}
+	return c.AuthCodeURL(state, options...), nil
 }
 
 func (g *GoogleAuth) Callback(w http.ResponseWriter, r *http.Request) {
@@ -120,7 +130,10 @@ func (g *GoogleAuth) Callback(w http.ResponseWriter, r *http.Request) {
 		fail()
 		return
 	}
-	nonce, verifier, err := g.store.ConsumeLoginFlow(r.Context(), state)
+	flow, err := g.store.consumeOAuthFlow(r.Context(), state)
+	if flow.UserID != "" {
+		fail = func() { http.Redirect(w, r, "/users?google_link=error", http.StatusSeeOther) }
+	}
 	g.cookie(w, "", -1)
 	if err != nil || r.URL.Query().Get("code") == "" || r.URL.Query().Get("error") != "" {
 		fail()
@@ -135,7 +148,7 @@ func (g *GoogleAuth) Callback(w http.ResponseWriter, r *http.Request) {
 	defer cancel()
 	ctx = context.WithValue(ctx, oauth2.HTTPClient, g.client)
 	c := oauth2.Config{ClientID: g.config.ClientID, ClientSecret: g.config.ClientSecret, RedirectURL: g.config.RedirectURL, Endpoint: p.Endpoint()}
-	token, err := c.Exchange(ctx, r.URL.Query().Get("code"), oauth2.VerifierOption(verifier))
+	token, err := c.Exchange(ctx, r.URL.Query().Get("code"), oauth2.VerifierOption(flow.Verifier))
 	if err != nil {
 		fail()
 		return
@@ -146,7 +159,7 @@ func (g *GoogleAuth) Callback(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	id, err := p.Verifier(&oidc.Config{ClientID: g.config.ClientID, SupportedSigningAlgs: []string{"RS256"}}).Verify(ctx, raw)
-	if err != nil || id.Subject == "" || len(id.Subject) > 255 || id.IssuedAt.IsZero() || id.IssuedAt.After(time.Now().Add(time.Minute)) || subtle.ConstantTimeCompare([]byte(id.Nonce), []byte(nonce)) != 1 {
+	if err != nil || id.Subject == "" || len(id.Subject) > 255 || id.IssuedAt.IsZero() || id.IssuedAt.After(time.Now().Add(time.Minute)) || subtle.ConstantTimeCompare([]byte(id.Nonce), []byte(flow.Nonce)) != 1 {
 		fail()
 		return
 	}
@@ -162,6 +175,21 @@ func (g *GoogleAuth) Callback(w http.ResponseWriter, r *http.Request) {
 	address, err := mail.ParseAddress(email)
 	if err != nil || address.Address != email || len(email) > 254 || strings.ContainsAny(email, "|\r\n") {
 		fail()
+		return
+	}
+	if flow.UserID != "" {
+		session, sessionErr := VerifySession(r)
+		targetID, hash, targetErr := g.store.localAdmin(ctx, session.Email)
+		cookie, cookieErr := r.Cookie(SessionCookieName)
+		if sessionErr != nil || session.ExternalIdentityID != "" || session.Role != RoleAdmin || targetErr != nil || targetID != flow.UserID || cookieErr != nil || subtle.ConstantTimeCompare([]byte(flow.SessionHash), []byte(flowHash(cookie.Value+"|"+hash))) != 1 {
+			fail()
+			return
+		}
+		if g.store.linkGoogle(ctx, targetID, g.issuer, id.Subject, email, hash, flow.LinkVersion) != nil {
+			fail()
+			return
+		}
+		http.Redirect(w, r, "/users?google_link=linked", http.StatusSeeOther)
 		return
 	}
 	identity, err := g.store.ObserveIdentity(ctx, g.issuer, id.Subject, email)

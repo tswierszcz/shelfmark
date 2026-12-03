@@ -18,6 +18,7 @@ var (
 )
 
 type AccessRequest struct {
+	SelfLinked  bool       `json:"self_linked"`
 	Revision    int64      `json:"revision"`
 	ID          string     `json:"id"`
 	Email       string     `json:"email"`
@@ -29,11 +30,11 @@ type AccessRequest struct {
 	UserEmail   string     `json:"-"`
 }
 
-const externalColumns = `e.access_version,e.id::text,e.email,e.status,COALESCE(u.role,''),e.requested_at,e.reviewed_at,COALESCE(e.reviewed_by,''),COALESCE(u.email,'')`
+const externalColumns = `e.access_version,e.id::text,e.email,e.status,COALESCE(u.role,''),e.requested_at,e.reviewed_at,COALESCE(e.reviewed_by,''),COALESCE(u.email,''),e.self_linked`
 
 func scanAccess(row pgx.Row) (AccessRequest, error) {
 	var a AccessRequest
-	err := row.Scan(&a.Revision, &a.ID, &a.Email, &a.Status, &a.Role, &a.RequestedAt, &a.ReviewedAt, &a.ReviewedBy, &a.UserEmail)
+	err := row.Scan(&a.Revision, &a.ID, &a.Email, &a.Status, &a.Role, &a.RequestedAt, &a.ReviewedAt, &a.ReviewedBy, &a.UserEmail, &a.SelfLinked)
 	return a, err
 }
 
@@ -82,14 +83,18 @@ func (s *UsersStore) ReviewAccess(ctx context.Context, id, expected, action stri
 	}
 	defer tx.Rollback(ctx)
 	var status, email string
+	var selfLinked bool
 	var currentRevision int64
 	var userID *string
-	err = tx.QueryRow(ctx, `SELECT status,email,user_id::text,access_version FROM external_identities WHERE id=$1 FOR UPDATE`, id).Scan(&status, &email, &userID, &currentRevision)
+	err = tx.QueryRow(ctx, `SELECT status,email,user_id::text,access_version,self_linked FROM external_identities WHERE id=$1 FOR UPDATE`, id).Scan(&status, &email, &userID, &currentRevision, &selfLinked)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return ErrAccessConflict
 	}
 	if err != nil {
 		return err
+	}
+	if selfLinked {
+		return ErrAccessConflict
 	}
 	if revision != currentRevision || status != expected || (action == "revoked" && status != "approved") || (action == "approved" && status == "approved") {
 		return ErrAccessConflict
@@ -133,6 +138,10 @@ func flowHash(state string) string {
 
 // Flow creation is serialized and bounded; callback consumption is atomic.
 func (s *UsersStore) CreateLoginFlow(ctx context.Context, state, nonce, verifier string) error {
+	return s.createOAuthFlow(ctx, state, nonce, verifier, "", "")
+}
+
+func (s *UsersStore) createOAuthFlow(ctx context.Context, state, nonce, verifier, userID, sessionHash string) error {
 	tx, err := s.pool.Begin(ctx)
 	if err != nil {
 		return err
@@ -151,17 +160,34 @@ func (s *UsersStore) CreateLoginFlow(ctx context.Context, state, nonce, verifier
 	if count >= 1000 {
 		return ErrFlowUnavailable
 	}
-	if _, err = tx.Exec(ctx, `INSERT INTO oauth_login_flows(state_hash,nonce,verifier,expires_at) VALUES($1,$2,$3,now()+interval '10 minutes')`, flowHash(state), nonce, verifier); err != nil {
+	if _, err = tx.Exec(ctx, `INSERT INTO oauth_login_flows(state_hash,nonce,verifier,expires_at,link_user_id,link_session_hash,link_version) VALUES($1,$2,$3,now()+interval '10 minutes',NULLIF($4,'')::uuid,NULLIF($5,''),(SELECT count(*) FROM identity_link_events WHERE user_id=NULLIF($4,'')::uuid))`, flowHash(state), nonce, verifier, userID, sessionHash); err != nil {
 		return err
 	}
 	return tx.Commit(ctx)
 }
 
-func (s *UsersStore) ConsumeLoginFlow(ctx context.Context, state string) (nonce, verifier string, err error) {
+type oauthFlow struct {
+	Nonce, Verifier, UserID, SessionHash string
+	LinkVersion                          int64
+}
+
+func (s *UsersStore) consumeOAuthFlow(ctx context.Context, state string) (oauthFlow, error) {
+	var f oauthFlow
 	var valid bool
-	err = s.pool.QueryRow(ctx, `DELETE FROM oauth_login_flows WHERE state_hash=$1 RETURNING nonce,verifier,expires_at>now()`, flowHash(state)).Scan(&nonce, &verifier, &valid)
-	if errors.Is(err, pgx.ErrNoRows) || (err == nil && !valid) {
+	err := s.pool.QueryRow(ctx, `DELETE FROM oauth_login_flows WHERE state_hash=$1 RETURNING nonce,verifier,COALESCE(link_user_id::text,''),COALESCE(link_session_hash,''),link_version,expires_at>now()`, flowHash(state)).Scan(&f.Nonce, &f.Verifier, &f.UserID, &f.SessionHash, &f.LinkVersion, &valid)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return oauthFlow{}, ErrFlowUnavailable
+	}
+	if err == nil && !valid {
+		return f, ErrFlowUnavailable
+	}
+	return f, err
+}
+
+func (s *UsersStore) ConsumeLoginFlow(ctx context.Context, state string) (nonce, verifier string, err error) {
+	f, err := s.consumeOAuthFlow(ctx, state)
+	if f.UserID != "" {
 		return "", "", ErrFlowUnavailable
 	}
-	return nonce, verifier, err
+	return f.Nonce, f.Verifier, err
 }

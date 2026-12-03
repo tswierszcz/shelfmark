@@ -37,7 +37,7 @@ export function AccessRequests({ onReviewed }: { onReviewed?: () => Promise<void
       {requests.map(request => <div key={request.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-rule py-3">
         <div><p className="text-sm font-medium">{request.email}</p><p className="text-sm text-ink-faint">{request.status}{request.role ? ` · ${request.role}` : ""}</p></div>
         <div className="flex flex-wrap items-center gap-2">
-          {request.status === "approved" ? <Button variant="destructive" disabled={busy !== null || loading} onClick={() => void review(request, "revoked")}>Revoke access</Button> : <>
+          {request.self_linked ? <p className="text-sm text-ink-faint">Managed by the account owner under Your Google login.</p> : request.status === "approved" ? <Button variant="destructive" disabled={busy !== null || loading} onClick={() => void review(request, "revoked")}>Revoke access</Button> : <>
             <label className="sr-only" htmlFor={`role-${request.id}`}>Role for {request.email}</label>
             <select id={`role-${request.id}`} value={roles[request.id] ?? "viewer"} disabled={busy !== null || loading} onChange={event => setRoles({ ...roles, [request.id]: event.target.value as "viewer" | "architect" })} className="rounded border border-rule bg-bg-soft px-3 py-2 text-sm text-ink">
               <option value="viewer">viewer — read only</option><option value="architect">architect — can make changes</option>
