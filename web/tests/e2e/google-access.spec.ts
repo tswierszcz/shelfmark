@@ -43,3 +43,41 @@ test("Google request, admin approval, viewer access and revocation", async ({ br
     await expect(userPage.getByRole("heading", { name: "Access is not approved" })).toBeVisible();
   } finally { await guest.close(); await admin.close(); }
 });
+
+test("administrator connects Google to the existing account and disconnects active sessions", async ({ browser }) => {
+  const local = await browser.newContext();
+  const google = await browser.newContext();
+  const adminPage = await local.newPage();
+  const googlePage = await google.newPage();
+  const base = process.env.GOOGLE_APPROVAL_URL!;
+  const dashboard = { libraries: { total: 0, by_status: {}, by_ecosystem: [] }, categories: { total: 0, in_use: 0 }, projects: 0, strategic_marks: 0, hotspots: [], unreviewed_hotspots: 0, version_drift: [], version_drift_packages: 0 };
+  for (const page of [adminPage, googlePage]) await page.route("**/api/dashboard", route => route.fulfill({ json: dashboard }));
+  try {
+    await adminPage.goto("/login");
+    await adminPage.getByLabel("Email", { exact: true }).fill("admin@example.test");
+    await adminPage.getByLabel("Password", { exact: true }).fill(process.env.GOOGLE_APPROVAL_PASSWORD!);
+    await adminPage.getByRole("button", { name: "Log in", exact: true }).click();
+    await expect(adminPage).toHaveURL(/\/dashboard$/);
+    await adminPage.goto("/users");
+    await adminPage.getByLabel("Confirm your administrator password").fill(process.env.GOOGLE_APPROVAL_PASSWORD!);
+    await adminPage.getByRole("button", { name: "Connect Google", exact: true }).click();
+    await expect(adminPage.getByText("Google connected. You can now sign in with Google.")).toBeVisible();
+    await expect(adminPage.getByText("Connected Google account: new@example.test")).toBeVisible();
+    expect((await (await local.request.get(`${base}/api/users`)).json()).length).toBe(1);
+
+    await googlePage.goto("/login");
+    await googlePage.getByRole("link", { name: "Continue with Google" }).click();
+    await expect(googlePage).toHaveURL(/\/dashboard$/);
+    expect(await (await google.request.get(`${base}/api/me`)).json()).toEqual({ email: "admin@example.test", role: "admin" });
+    await googlePage.goto("/users");
+    await expect(googlePage.getByText("Sign out and sign in with your administrator password to manage this connection.")).toBeVisible();
+    await expect(googlePage.getByRole("button", { name: "Disconnect Google" })).toHaveCount(0);
+
+    await adminPage.getByLabel("Confirm your administrator password").fill(process.env.GOOGLE_APPROVAL_PASSWORD!);
+    await adminPage.getByRole("button", { name: "Disconnect Google", exact: true }).click();
+    await expect(adminPage.getByText("Google disconnected. Its existing sessions no longer have access.")).toBeVisible();
+    await expect(adminPage.getByRole("button", { name: "Connect Google", exact: true })).toBeVisible();
+    expect((await google.request.get(`${base}/api/me`)).status()).toBe(401);
+    expect((await local.request.get(`${base}/api/me`)).status()).toBe(200);
+  } finally { await local.close(); await google.close(); }
+});
