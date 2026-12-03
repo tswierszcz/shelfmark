@@ -9,6 +9,7 @@ export type AccessRequest = {
   requested_at: string;
   reviewed_at: string | null;
   reviewed_by: string;
+  self_linked?: boolean;
 };
 
 export async function listAccessRequests(): Promise<AccessRequest[]> {

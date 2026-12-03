@@ -5,6 +5,13 @@ import { AccessRequests } from "./access-requests";
 
 const request = { id: "11111111-1111-1111-1111-111111111111", email: "new@example.test", status: "pending", role: "", revision: 3 };
 describe("access request review", () => {
+  test("self-linked admin identity is managed by its owner", async () => {
+    stubFetch({ "/api/access-requests": { body: [{ ...request, status: "approved", role: "admin", self_linked: true }] } });
+    render(<AccessRequests />);
+    expect(await screen.findByText("Managed by the account owner under Your Google login.")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Revoke access" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Approve access" })).toBeNull();
+  });
   test("empty/null lists render safely", async () => {
     stubFetch({ "/api/access-requests": { body: null } });
     render(<AccessRequests />);
