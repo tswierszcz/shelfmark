@@ -55,6 +55,16 @@ async function selectProject(id: string) {
 }
 
 describe("/redundancy report states", () => {
+  test("updates a processing classification without reloading the report", async () => {
+    const response: { body: unknown } = { body: [{ ...LIBRARY, status: "processing", categories: [] }] };
+    renderRedundancy({ "GET /api/projects/p-1/report": response });
+    await screen.findByRole("heading", { name: "Report" });
+    await selectProject("p-1");
+    expect(await screen.findByText(/Classification in progress/)).toBeTruthy();
+    response.body = [LIBRARY];
+    expect(await screen.findByText("JSON", { exact: true }, { timeout: 4000 })).toBeTruthy();
+    expect(screen.queryByText(/Classification in progress/)).toBeNull();
+  });
   test.each(["optional", "excluded"] as const)("keeps %s components visible and qualifies retirement flags", async (scope) => {
     renderRedundancy({ "GET /api/projects/p-1/report": { body: [{ ...LIBRARY, dependency_scope: scope, scope_evidence: "explicit" }] } });
     await screen.findByRole("heading", { name: "Report" });

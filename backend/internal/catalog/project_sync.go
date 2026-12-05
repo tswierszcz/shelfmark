@@ -9,21 +9,30 @@ import (
 )
 
 type ManagedProject struct {
-	ID          string     `json:"id"`
-	ProjectID   string     `json:"project_id"`
-	UUID        string     `json:"uuid"`
-	Name        string     `json:"name"`
-	Version     string     `json:"version"`
-	NextSync    *time.Time `json:"next_sync_at"`
-	Enabled     bool       `json:"enabled"`
-	LastSuccess *time.Time `json:"last_success_at"`
-	Status      string     `json:"status"`
-	ErrorCode   *string    `json:"error_code"`
-	Imported    int        `json:"imported_count"`
-	Skipped     int        `json:"skipped_count"`
-	Unknown     int        `json:"unknown_count"`
-	EmptyDigest *string    `json:"empty_digest,omitempty"`
-	URL         string     `json:"url,omitempty"`
+	Classification ClassificationProgress `json:"classification"`
+	ID             string                 `json:"id"`
+	ProjectID      string                 `json:"project_id"`
+	UUID           string                 `json:"uuid"`
+	Name           string                 `json:"name"`
+	Version        string                 `json:"version"`
+	NextSync       *time.Time             `json:"next_sync_at"`
+	Enabled        bool                   `json:"enabled"`
+	LastSuccess    *time.Time             `json:"last_success_at"`
+	Status         string                 `json:"status"`
+	ErrorCode      *string                `json:"error_code"`
+	Imported       int                    `json:"imported_count"`
+	Skipped        int                    `json:"skipped_count"`
+	Unknown        int                    `json:"unknown_count"`
+	EmptyDigest    *string                `json:"empty_digest,omitempty"`
+	URL            string                 `json:"url,omitempty"`
+}
+
+type ClassificationProgress struct {
+	Pending     int `json:"pending"`
+	Processing  int `json:"processing"`
+	Categorized int `json:"categorized"`
+	NeedsManual int `json:"needs_manual"`
+	Failed      int `json:"failed"`
 }
 type SyncRun struct {
 	ID              string     `json:"id"`
@@ -75,8 +84,15 @@ func (s *Store) SelectManagedProject(ctx context.Context, source, uuid, name, ve
 }
 func (s *Store) ListManagedProjects(ctx context.Context, source string) ([]ManagedProject, error) {
 	rows, err := s.pool.Query(ctx, `SELECT ps.id,ps.project_id,ps.external_uuid,ps.source_name,ps.source_version,ps.enabled,ps.last_success_at,ps.next_sync_at,
- COALESCE(r.status,'not_synced'),r.error_code,ps.imported_count,ps.skipped_count,ps.unknown_count,ps.empty_digest
+ COALESCE(r.status,'not_synced'),r.error_code,ps.imported_count,ps.skipped_count,ps.unknown_count,ps.empty_digest,
+ c.pending,c.processing,c.categorized,c.needs_manual,c.failed
  FROM project_sources ps LEFT JOIN LATERAL(SELECT status,error_code FROM project_sync_runs WHERE project_source_id=ps.id ORDER BY created_at DESC,id DESC LIMIT 1)r ON true
+ CROSS JOIN LATERAL(SELECT count(*) FILTER(WHERE l.status='pending') AS pending,
+ count(*) FILTER(WHERE l.status='processing') AS processing,
+ count(*) FILTER(WHERE l.status='categorized') AS categorized,
+ count(*) FILTER(WHERE l.status='needs_manual') AS needs_manual,
+ count(*) FILTER(WHERE l.status='failed') AS failed
+ FROM project_libraries pl JOIN libraries l ON l.id=pl.library_id WHERE pl.project_id=ps.project_id)c
  WHERE ps.source_id=$1 ORDER BY ps.source_name,ps.source_version,ps.external_uuid`, source)
 	if err != nil {
 		return nil, err
@@ -85,7 +101,8 @@ func (s *Store) ListManagedProjects(ctx context.Context, source string) ([]Manag
 	result := make([]ManagedProject, 0)
 	for rows.Next() {
 		var p ManagedProject
-		if err := rows.Scan(&p.ID, &p.ProjectID, &p.UUID, &p.Name, &p.Version, &p.Enabled, &p.LastSuccess, &p.NextSync, &p.Status, &p.ErrorCode, &p.Imported, &p.Skipped, &p.Unknown, &p.EmptyDigest); err != nil {
+		if err := rows.Scan(&p.ID, &p.ProjectID, &p.UUID, &p.Name, &p.Version, &p.Enabled, &p.LastSuccess, &p.NextSync, &p.Status, &p.ErrorCode, &p.Imported, &p.Skipped, &p.Unknown, &p.EmptyDigest,
+			&p.Classification.Pending, &p.Classification.Processing, &p.Classification.Categorized, &p.Classification.NeedsManual, &p.Classification.Failed); err != nil {
 			return nil, err
 		}
 		result = append(result, p)

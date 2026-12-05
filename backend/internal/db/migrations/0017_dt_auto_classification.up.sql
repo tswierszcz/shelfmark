@@ -1,0 +1,1 @@
+ALTER TABLE libraries ADD COLUMN automatic_classification_requested_at timestamptz;
