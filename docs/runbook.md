@@ -229,3 +229,25 @@ Local E2E: `cd web && CI=1 E2E_PORT=8187 npx playwright test --config playwright
 ## Independent public catalog
 
 Catalog distribution is a separate application and PostgreSQL database. It is built from `backend/cmd/catalog-server` and administered with `backend/cmd/catalogctl`; the existing organization image/deploy target is unchanged. Both migration runners reject databases belonging to the other application. Public proposal import does not approve or publish knowledge. Operational setup, immutable snapshots, out-of-band signing keys, installation token delivery/rotation, TLS, backup and local smoke tests: [Catalog Server runbook](catalog-server.md). Organization-local stage C is available under Knowledge when PUBLIC_CATALOG_* and trust/token files are configured in organization mode. Downloads stage only; admin previews and explicitly activates/rolls back. No production setting or release is activated by this code change. See the organization section of the catalog runbook.
+
+## Project finding reviews
+
+Architects open Redundancy report, select a project and review the Finding reviews section above the inventory table. A finding groups different confirmed direct packages in one capability/ecosystem, or a direct alternative to an active strategic package. Version drift alone does not create functional overlap.
+
+Save To investigate, Both libraries needed, Migration candidate or Migration rejected with a nonblank reason (maximum 4000 characters). Migration candidate records an investigation proposal. Decisions do not alter classifications, strategic marks, inventory, or the automatic retirement flags. Viewers can read decisions, author/time and earlier context snapshots but cannot save.
+
+GET `/api/projects/{projectID}/findings` supplies current findings and previous findings with review history. POST `/api/projects/{projectID}/finding-reviews` requires an architect, JSON content type, same-origin request, observed fingerprint and expected revision. A newer decision or changed context returns 409. Refresh findings, inspect the current context and provide a new reason; do not retry an old payload blindly.
+
+The context fingerprint includes categorized project memberships, exact PURLs, dependency role/source, scope/evidence, effective classification revisions/provenance and active strategic packages/justifications for the capability and ecosystem. An identical reimport preserves applicability. A different current fingerprint displays Needs review again; the latest decision is applicable only to its matching context. If a finding disappears, its history remains under Previous findings. This does not imply a migration completed. The check compares current content; it is not an event log of every intermediate inventory change between reviews.
+
+Migration 0016 is additive. Its downgrade destroys review history and stored context. A binary rollback leaves the table intact but removes the review interface. Account deletion retains review author UUID/email as recorded at decision time; project deletion cascades its reviews. No new settings, external calls or changes to classification mode are required. Verify migrations on an isolated copy of the target database before a pilot rollout.
+
+Opt-in real-browser check, with a disposable Postgres, production mux/SPA and the three pinned public application BOMs:
+
+```sh
+cd web && npm run build
+cd ../backend
+go test ./cmd/shelfmark -run '^TestFindingReviewBrowser$' -v -count=1 -args -finding-review-browser
+```
+
+The fixture checks original BOM hashes and 260 memberships, reuses existing research assignments as local classifications, and adds a clearly counterfactual Ehcache standard. It does not publish to the public catalog or approve organizational policy. Playwright runs save/reload/history, a controlled scope change and re-review, archived findings and viewer access. `-finding-review-artifacts=/absolute/path` retains screenshots (environment aliases `FINDING_REVIEW_BROWSER=1` / `FINDING_REVIEW_ARTIFACTS` also work); otherwise artifacts are temporary. Running `playwright.findings.config.ts` without the Go fixture skips the scenario.

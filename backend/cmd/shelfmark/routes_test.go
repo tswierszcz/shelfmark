@@ -59,6 +59,8 @@ var expectedRoles = map[string][]auth.Role{
 	"POST /api/projects/upload":                                                        {auth.RoleArchitect},
 	"GET /api/projects":                                                                {auth.RoleArchitect, auth.RoleViewer},
 	"DELETE /api/projects/{projectID}":                                                 {auth.RoleArchitect},
+	"GET /api/projects/{projectID}/findings":                                           {auth.RoleArchitect, auth.RoleViewer},
+	"POST /api/projects/{projectID}/finding-reviews":                                   {auth.RoleArchitect},
 	"GET /api/projects/{projectID}/report":                                             {auth.RoleArchitect, auth.RoleViewer},
 }
 

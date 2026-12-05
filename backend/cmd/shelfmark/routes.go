@@ -86,6 +86,8 @@ func routes(d deps) []route {
 		{"POST", "/api/projects/upload", architect, catalog.ProjectUploadHandler(d.Catalog, d.Queue)},
 		{"GET", "/api/projects", architectViewer, catalog.ListProjectsHandler(d.Catalog, d.DependencyTrack.ProjectURL)},
 		{"DELETE", "/api/projects/{projectID}", architect, catalog.DeleteProjectHandler(d.Catalog)},
+		{"GET", "/api/projects/{projectID}/findings", architectViewer, catalog.ProjectFindingsHandler(d.Catalog)},
+		{"POST", "/api/projects/{projectID}/finding-reviews", architect, catalog.ReviewFindingHandler(d.Catalog)},
 		{"GET", "/api/projects/{projectID}/report", architectViewer, catalog.ProjectReportHandler(d.Catalog)},
 		{"GET", "/", nil, spaHandler(d.StaticDir)},
 	}

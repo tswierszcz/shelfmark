@@ -44,7 +44,7 @@ function renderRedundancy(
   renderRoute(Redundancy, {
     path: "/redundancy",
     role,
-    fetch: { "GET /api/projects": { body: PROJECTS }, ...fetch },
+    fetch: { "GET /api/projects": { body: PROJECTS }, "GET /api/projects/p-1/findings": { body: [] }, "GET /api/projects/p-2/findings": { body: [] }, ...fetch },
   });
 }
 
