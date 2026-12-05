@@ -43,9 +43,10 @@ func (s *Store) RequestDTClassifications(ctx context.Context, sourceID string) (
 	return libs, tx.Commit(ctx)
 }
 
-// ResolveKnownLibrary rechecks knowledge just before external work. This also
-// protects intentionally empty local decisions and withdrawn public revisions.
-func (s *Store) ResolveKnownLibrary(ctx context.Context, id string) (bool, error) {
+// ClaimAutomaticClassification rechecks knowledge and atomically claims work.
+// Stale in-memory submissions cannot rerun terminal uncertain/failed attempts.
+// An orphaned processing attempt can be reclaimed after the normal sweep age.
+func (s *Store) ClaimAutomaticClassification(ctx context.Context, id string) (bool, error) {
 	tx, err := s.classificationTx(ctx)
 	if err != nil {
 		return false, err
@@ -59,6 +60,12 @@ func (s *Store) ResolveKnownLibrary(ctx context.Context, id string) (bool, error
 		if _, err := tx.Exec(ctx, `SELECT project_library_classification($1)`, id); err != nil {
 			return false, err
 		}
+		return false, tx.Commit(ctx)
 	}
-	return known, tx.Commit(ctx)
+	tag, err := tx.Exec(ctx, `UPDATE libraries SET status='processing',error_detail=NULL,updated_at=now()
+ WHERE id=$1 AND (status='pending' OR (status='processing' AND updated_at < now()-make_interval(secs=>$2)))`, id, StuckLibraryAge.Seconds())
+	if err != nil {
+		return false, err
+	}
+	return tag.RowsAffected() == 1, tx.Commit(ctx)
 }

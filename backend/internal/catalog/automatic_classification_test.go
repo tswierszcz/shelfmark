@@ -9,11 +9,14 @@ import (
 	"time"
 )
 
-type automaticFinder struct{ calls atomic.Int32 }
+type automaticFinder struct {
+	calls   atomic.Int32
+	missing bool
+}
 
 func (f *automaticFinder) FindRepo(context.Context, string, string, string) (string, bool, error) {
 	f.calls.Add(1)
-	return "example/library", true, nil
+	return "example/library", !f.missing, nil
 }
 
 func TestDTAutomaticClassificationFlow(t *testing.T) {
@@ -144,9 +147,14 @@ func TestDTAutomaticClassificationFlow(t *testing.T) {
 	if err != nil || len(jobs) != 1 {
 		t.Fatal(jobs, err)
 	}
-	uncertain := NewAutomaticQueue(s, []RepoFinder{&fakeRepoFinder{found: false}}, &fakeTopicsFetcher{}, &fakeCategorizer{}, 1)
+	missing := &automaticFinder{missing: true}
+	uncertain := NewAutomaticQueue(s, []RepoFinder{missing}, &fakeTopicsFetcher{}, &fakeCategorizer{}, 1)
 	t.Cleanup(func() { uncertain.Shutdown(context.Background()) })
 	uncertain.process(jobs[0])
+	uncertain.process(jobs[0]) // A delayed duplicate submission must not retry an uncertain result.
+	if missing.calls.Load() != 1 {
+		t.Fatal("stale submission repeated external work")
+	}
 	syncInventory()
 	pollUntilStatus(t, s, unknown.ID, unknown.UploadBatchID, "needs_manual", time.Second)
 	if again, err := s.RequestDTClassifications(ctx, source); err != nil || len(again) != 0 {
@@ -166,4 +174,14 @@ func TestDTAutomaticClassificationFlow(t *testing.T) {
 	}
 	syncInventory()
 	pollUntilStatus(t, s, unknown.ID, unknown.UploadBatchID, "processing", time.Second)
+	if _, err := pool.Exec(ctx, `UPDATE libraries SET updated_at=now()-interval '11 minutes' WHERE id=$1`, unknown.ID); err != nil {
+		t.Fatal(err)
+	}
+	if n, err := uncertain.Sweep(ctx, StuckLibraryAge); err != nil || n != 1 {
+		t.Fatalf("processing recovery = %d, %v", n, err)
+	}
+	pollUntilStatus(t, s, unknown.ID, unknown.UploadBatchID, "needs_manual", 5*time.Second)
+	if missing.calls.Load() != 2 {
+		t.Fatal("orphaned processing job was not recovered")
+	}
 }

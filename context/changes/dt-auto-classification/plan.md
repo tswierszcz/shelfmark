@@ -12,7 +12,9 @@ Tryb `organization` zachowuje działanie bez wywołań zewnętrznych. Nowy jawny
 - [x] Trwałe zgłoszenia i odzyskiwanie, ochrona istniejącej wiedzy, tryb automatic.
 - [x] Postęp klasyfikacji w API i UI integracji DT; raport odświeża się podczas pracy.
 - [x] Testy import → kolejka → wynik, ponownego importu, restartu i zachowania korekt.
-- [ ] Weryfikacja Go/web, PR do shape/shelfmark i przygotowanie demo do użycia.
+- [x] Weryfikacja lokalna Go/web oraz testy race.
+- [x] PR do shape/shelfmark: https://github.com/tswierszcz/shelfmark/pull/45
+- [ ] Zielone CI oraz wdrożenie i włączenie automatic w demo.
 
 ## Weryfikacja
 
@@ -21,3 +23,4 @@ Tryb `organization` zachowuje działanie bez wywołań zewnętrznych. Nowy jawny
 - Test warstwy danych i kolejki: PASS. Równoległe żądania, odzyskanie po przerwaniu między zapisem a enqueue, ochrona decyzji pustych i katalogowych (także wycofanych), zachowanie błędów oraz pending/processing po reimporcie.
 - Web typecheck, 128 testów / 14 plików i build: PASS. Postęp niezależny od sukcesu inventory, odświeżanie klasyfikacji bez przeładowania raportu.
 - Tryb produkcyjny nadal organization do wdrożenia zgodnego obrazu; włączenie automatic na starym obrazie spowodowałoby odmowę startu. Po wdrożeniu nowego obrazu można ustawić automatic, a maintenance podejmie także istniejące braki bez ponownego importu.
+- Testy race obu nowych przepływów: PASS. Końcowy przegląd dodał atomowy claim pending/osieroconego processing, żeby opóźniony duplikat enqueue nie ponawiał zakończonego, niepewnego wyniku. Dedup w pamięci sam nie wystarczał przy wyścigu startowego sweep i maintenance; test odtwarza opóźniony duplikat oraz odzyskuje osierocone processing.

@@ -245,17 +245,20 @@ func (q *Queue) process(lib Library) {
 	}()
 
 	statusCtx, cancelStatus := context.WithTimeout(q.ctx, processAttemptTimeout)
+	var err error
 	if q.resolveFirst {
-		known, err := q.store.ResolveKnownLibrary(statusCtx, lib.ID)
-		if err != nil || known {
+		var claimed bool
+		claimed, err = q.store.ClaimAutomaticClassification(statusCtx, lib.ID)
+		if err != nil || !claimed {
 			cancelStatus()
 			if err != nil {
 				slog.Error("queue: local classification lookup failed", "library_id", lib.ID)
 			}
 			return
 		}
+	} else {
+		err = q.store.UpdateLibraryStatus(statusCtx, lib.ID, "processing", nil, nil)
 	}
-	err := q.store.UpdateLibraryStatus(statusCtx, lib.ID, "processing", nil, nil)
 	cancelStatus()
 	if err != nil {
 		slog.Default().Error("queue: failed to mark library processing",
