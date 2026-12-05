@@ -46,12 +46,14 @@ const StuckLibraryAge = 10 * time.Minute
 // times before giving up to "failed". State does not persist across
 // process restarts; the boot Sweep picks up rows orphaned by a restart.
 type Queue struct {
-	store     *Store
-	finders   []RepoFinder
-	topics    TopicsFetcher
-	llm       Categorizer
-	localOnly bool
-	ch        chan Library
+	store        *Store
+	finders      []RepoFinder
+	topics       TopicsFetcher
+	llm          Categorizer
+	localOnly    bool
+	resolveFirst bool
+	queued       sync.Map
+	ch           chan Library
 
 	// ctx is the parent of every attempt context; cancel aborts in-flight
 	// attempts when Shutdown's deadline expires.
@@ -75,6 +77,13 @@ func NewOrganizationQueue(store *Store, workers int) *Queue {
 // NewQueue starts the existing external classification pipeline.
 func NewQueue(store *Store, finders []RepoFinder, topics TopicsFetcher, llm Categorizer, workers int) *Queue {
 	return newQueue(store, finders, topics, llm, workers, false)
+}
+
+// NewAutomaticQueue uses effective knowledge before the external fallback.
+func NewAutomaticQueue(store *Store, finders []RepoFinder, topics TopicsFetcher, llm Categorizer, workers int) *Queue {
+	q := newQueue(store, finders, topics, llm, workers, false)
+	q.resolveFirst = true
+	return q
 }
 
 func newQueue(store *Store, finders []RepoFinder, topics TopicsFetcher, llm Categorizer, workers int, localOnly bool) *Queue {
@@ -105,13 +114,18 @@ func newQueue(store *Store, finders []RepoFinder, topics TopicsFetcher, llm Cate
 // dropped (the row stays "pending" for the next boot sweep) instead of
 // blocking forever on a channel nobody drains.
 func (q *Queue) Enqueue(lib Library) {
+	if _, loaded := q.queued.LoadOrStore(lib.ID, struct{}{}); loaded {
+		return
+	}
 	if q.stopped() {
+		q.queued.Delete(lib.ID)
 		q.logDropped(lib)
 		return
 	}
 	select {
 	case q.ch <- lib:
 	case <-q.stop:
+		q.queued.Delete(lib.ID)
 		q.logDropped(lib)
 	}
 }
@@ -216,6 +230,7 @@ func (q *Queue) worker() {
 // not retried. A panic is recovered, logged and recorded as "failed" so one
 // bad upstream response cannot crash the server.
 func (q *Queue) process(lib Library) {
+	defer q.queued.Delete(lib.ID)
 	q.inFlight.Add(1)
 	defer q.inFlight.Add(-1)
 
@@ -230,6 +245,16 @@ func (q *Queue) process(lib Library) {
 	}()
 
 	statusCtx, cancelStatus := context.WithTimeout(q.ctx, processAttemptTimeout)
+	if q.resolveFirst {
+		known, err := q.store.ResolveKnownLibrary(statusCtx, lib.ID)
+		if err != nil || known {
+			cancelStatus()
+			if err != nil {
+				slog.Error("queue: local classification lookup failed", "library_id", lib.ID)
+			}
+			return
+		}
+	}
 	err := q.store.UpdateLibraryStatus(statusCtx, lib.ID, "processing", nil, nil)
 	cancelStatus()
 	if err != nil {

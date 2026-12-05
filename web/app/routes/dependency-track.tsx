@@ -66,7 +66,8 @@ function Content() {
       {status && !status.configured && <p className="mt-4">The operator has not configured Dependency-Track.</p>}
       {status?.configured && (
         <>
-          <p className="mt-4 text-sm">Instance: {status.instance_id}. Automatic synchronization is off.</p>
+          <p className="mt-4 text-sm">Instance: {status.instance_id}.</p>
+          <p className="mt-2 text-sm">{status.automatic_classification ? "Automatic classification is enabled. Unknown libraries are classified after import; existing classifications are preserved." : "Local classification only. Libraries missing from local knowledge need review; automatic classification is not enabled."}</p>
           {me?.role === "admin" && status.last_error && <p className="mt-2 text-sm text-destructive">{dtErrorMessage(status.last_error)}.</p>}
           {me?.role === "admin" && <Button className="mt-3" disabled={pending} onClick={() => act(checkDT, "Connection and project read access verified.")}>Check connection</Button>}
           {isArchitect && (
@@ -101,7 +102,8 @@ function Content() {
                       <h3 className="font-medium">{project.name} · {project.version || "No version"}</h3>
                       <p className="text-sm">Inventory: {project.status}. Last success: {project.last_success_at ? new Date(project.last_success_at).toLocaleString() : "Never"}.</p>
                       <p className="text-sm text-ink-faint">{!project.enabled ? "Synchronization stopped." : status.sync_interval_seconds ? `Automatic synchronization every ${status.sync_interval_seconds / 3600} hours. Next: ${project.next_sync_at ? new Date(project.next_sync_at).toLocaleString() : "Waiting for schedule"}.` : "Automatic synchronization is disabled."}</p>
-                      <p className="text-sm text-ink-faint">{project.imported_count} libraries imported; {project.skipped_count} components skipped (only Maven is supported); {project.unknown_count} dependency roles unknown. Classification is a separate step; unknown libraries need local review.</p>
+                      <p className="text-sm text-ink-faint">{project.imported_count} libraries imported; {project.skipped_count} components skipped (only Maven is supported); {project.unknown_count} dependency roles unknown.</p>
+                      {project.classification && <p className="text-sm" aria-live="polite">Classification: {project.classification.categorized} classified; {project.classification.pending + project.classification.processing} pending or processing; {project.classification.needs_manual} need review; {project.classification.failed} failed.</p>}
                       {project.error_code && <p className="text-sm text-destructive">{dtErrorMessage(project.error_code)}. The last successful inventory is retained.</p>}
                       <div className="flex flex-wrap items-center gap-2">
                         <Button disabled={pending || !project.enabled || ["queued", "running"].includes(project.status)} onClick={() => act(() => syncDTProject(project.uuid), "Inventory synchronization queued.")}>Synchronize</Button>

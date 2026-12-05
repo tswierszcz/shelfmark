@@ -9,6 +9,15 @@ const STATUS = { configured: true, instance_id: "test", projects: [PROJECT] };
 const PAGE = { projects: [{ uuid: UUID, name: "Service", version: "1.0" }], total: 1, page: 1, page_size: 25 };
 
 describe("Dependency-Track integration", () => {
+  test("shows classification progress independently of successful inventory", async () => {
+    renderRoute(DependencyTrack, { path: "/dependency-track", role: "architect", fetch: {
+      "GET /api/integrations/dependency-track": { body: { ...STATUS, automatic_classification: true, projects: [{ ...PROJECT, classification: { categorized: 1, pending: 1, processing: 1, needs_manual: 0, failed: 0 } }] } },
+      "GET /api/integrations/dependency-track/projects": { body: PAGE },
+    } });
+    expect(await screen.findByText(/Automatic classification is enabled/)).toBeTruthy();
+    expect(screen.getByText(/Classification: 1 classified; 2 pending or processing; 0 need review; 0 failed/)).toBeTruthy();
+    expect(screen.getByText(/Inventory: succeeded/)).toBeTruthy();
+  });
   test("disabled integration explains the configuration state", async () => {
     renderRoute(DependencyTrack, { path: "/dependency-track", role: "architect", fetch: {
       "GET /api/integrations/dependency-track": { body: { configured: false, projects: [] } },

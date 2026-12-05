@@ -57,6 +57,27 @@ function RedundancyContent() {
   const pollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pollToken = useRef(0);
   const reportToken = useRef(0);
+  const classificationPending = report.some((library) => ["pending", "processing"].includes(library.status));
+
+  useEffect(() => {
+    if (!selectedProjectId || !classificationPending) return;
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const token = reportToken.current;
+    async function pollClassification() {
+      try {
+        const result = await getProjectReport(selectedProjectId);
+        if (cancelled || token !== reportToken.current) return;
+        setReport(result ?? []);
+        setReportRevision((revision) => revision + 1);
+      } catch {
+        // Keep the last successful report and retry while work is pending.
+      }
+      if (!cancelled) timer = setTimeout(pollClassification, POLL_INTERVAL_MS);
+    }
+    timer = setTimeout(pollClassification, POLL_INTERVAL_MS);
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [selectedProjectId, classificationPending]);
 
   async function refreshProjects() {
     try {
@@ -348,6 +369,7 @@ function RedundancyContent() {
             {source.url && <a className="text-accent underline" href={source.url} target="_blank" rel="noreferrer">Open source project</a>}
           </div> : null;
         })()}
+        {classificationPending && <p role="status" className="mt-3 text-sm">Classification in progress. This report updates automatically.</p>}
         {report.some((library) => library.role_source === "legacy") && <p className="mt-3 text-sm text-ink-faint">Dependency roles in this report come from a legacy import and may have been assumed. Import the SBOM again to verify the graph.</p>}
         {deleteError && <p className="mt-2 text-destructive text-sm">{deleteError}</p>}
         {selectedProjectId && <FindingReviews key={selectedProjectId} projectId={selectedProjectId} canReview={isArchitect} refreshVersion={reportRevision} />}
