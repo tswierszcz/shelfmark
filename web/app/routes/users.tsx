@@ -4,7 +4,7 @@ import { createUser, deleteUser, listUsers, type User } from "../lib/users";
 import { useAuth } from "../lib/auth";
 import { RequireAuth } from "../lib/require-auth";
 import { Button } from "../components/button";
-import { Nav } from "../components/nav";
+import { AppShell } from "../components/app-shell";
 import { AccessRequests } from "../components/access-requests";
 import { GoogleAccountLink } from "../components/google-account-link";
 
@@ -77,8 +77,8 @@ function UsersContent() {
   }
 
   return (
-    <main className="mx-auto max-w-4xl p-6">
-      <Nav />
+    <AppShell>
+
       <h1 className="font-serif text-xl font-semibold">Users</h1>
 
       <GoogleAccountLink />
@@ -88,7 +88,7 @@ function UsersContent() {
       <section className="mt-6 rounded-lg border border-rule bg-bg-soft p-4">
         <h2 className="font-serif text-lg font-medium">Add user</h2>
         <form onSubmit={handleCreate} className="mt-3 flex flex-wrap items-end gap-3">
-          <div className="space-y-1">
+          <div className="min-w-0 max-w-full space-y-1">
             <label htmlFor="email" className="block text-sm font-medium">
               Email
             </label>
@@ -102,7 +102,7 @@ function UsersContent() {
             />
           </div>
 
-          <div className="space-y-1">
+          <div className="min-w-0 max-w-full space-y-1">
             <label htmlFor="password" className="block text-sm font-medium">
               Password
             </label>
@@ -116,7 +116,7 @@ function UsersContent() {
             />
           </div>
 
-          <div className="space-y-1">
+          <div className="min-w-0 max-w-full space-y-1">
             <label htmlFor="role" className="block text-sm font-medium">
               Role
             </label>
@@ -189,7 +189,7 @@ function UsersContent() {
           </table>
         </div>
       </section>
-    </main>
+    </AppShell>
   );
 }
 

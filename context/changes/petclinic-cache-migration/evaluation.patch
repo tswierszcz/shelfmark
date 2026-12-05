@@ -1,0 +1,60 @@
+--- a/pom.xml
++++ b/pom.xml
+@@ -81,3 +81,4 @@
+-      <groupId>com.github.ben-manes.caffeine</groupId>
+-      <artifactId>caffeine</artifactId>
+-      <scope>runtime</scope>
++      <groupId>org.ehcache</groupId>
++      <artifactId>ehcache</artifactId>
++      <version>3.10.8</version>
++      <classifier>jakarta</classifier>
+--- a/src/main/java/org/springframework/samples/petclinic/system/CacheConfiguration.java
++++ b/src/main/java/org/springframework/samples/petclinic/system/CacheConfiguration.java
+@@ -19 +19 @@
+-import org.springframework.boot.cache.autoconfigure.JCacheManagerCustomizer;
++import org.ehcache.jsr107.EhcacheCachingProvider;
+@@ -24 +24,6 @@
+-import javax.cache.configuration.MutableConfiguration;
++import java.time.Duration;
++import org.springframework.beans.factory.annotation.Value;
++import org.ehcache.config.builders.CacheConfigurationBuilder;
++import org.ehcache.config.builders.ExpiryPolicyBuilder;
++import org.ehcache.config.builders.ResourcePoolsBuilder;
++import org.ehcache.jsr107.Eh107Configuration;
+@@ -28,2 +33 @@
+- * creates the used cache for the application and enables statistics that become
+- * accessible via JMX.
++ * creates the application cache with an explicit research-only TTL and heap limit.
+@@ -35,3 +39,11 @@
+-	@Bean
+-	public JCacheManagerCustomizer petclinicCacheConfigurationCustomizer() {
+-		return cm -> cm.createCache("vets", cacheConfiguration());
++	@Value("${study.cache.ttl-seconds:3600}")
++	private long ttlSeconds;
++
++	@Value("${study.cache.max-entries:1000}")
++	private long maxEntries;
++
++	@Bean(destroyMethod = "close")
++	public javax.cache.CacheManager petclinicCacheManager() {
++		var manager = new EhcacheCachingProvider().getCacheManager();
++		manager.createCache("vets", cacheConfiguration());
++		return manager;
+@@ -40,9 +52 @@
+-	/**
+-	 * Create a simple configuration that enable statistics via the JCache programmatic
+-	 * configuration API.
+-	 * <p>
+-	 * Within the configuration object that is provided by the JCache API standard, there
+-	 * is only a very limited set of configuration options. The really relevant
+-	 * configuration options (like the size limit) must be set via a configuration
+-	 * mechanism that is provided by the selected JCache implementation.
+-	 */
++	/** Research contract; native heap storage preserves object references. */
+@@ -50 +54,5 @@
+-		return new MutableConfiguration<>().setStatisticsEnabled(true);
++		return Eh107Configuration.fromEhcacheCacheConfiguration(
++			CacheConfigurationBuilder.newCacheConfigurationBuilder(Object.class, Object.class,
++				ResourcePoolsBuilder.heap(maxEntries))
++				.withExpiry(ExpiryPolicyBuilder.timeToLiveExpiration(Duration.ofSeconds(ttlSeconds)))
++				.build());

@@ -1,4 +1,5 @@
 export type ManagedProject = {
+  classification?: { pending: number; processing: number; categorized: number; needs_manual: number; failed: number };
   id: string;
   project_id: string;
   uuid: string;
@@ -15,7 +16,7 @@ export type ManagedProject = {
   empty_digest?: string;
   url?: string;
 };
-export type DTStatus = { configured: boolean; sync_interval_seconds?: number; instance_id?: string; last_error?: string | null; projects: ManagedProject[] };
+export type DTStatus = { configured: boolean; automatic_classification?: boolean; sync_interval_seconds?: number; instance_id?: string; last_error?: string | null; projects: ManagedProject[] };
 export type DTProject = { uuid: string; name: string; version: string };
 export type DTPage = { projects: DTProject[]; total: number; page: number; page_size: number };
 

@@ -40,8 +40,8 @@ func main() {
 	if err != nil {
 		fatal("DT configuration invalid", err)
 	}
-	if dtConfig.APIURL != "" && envOr("CLASSIFICATION_MODE", "legacy") != "organization" {
-		fatal("DT requires local organization classification mode", errors.New("set CLASSIFICATION_MODE=organization"))
+	if dtConfig.APIURL != "" && !supportsIntegrations(envOr("CLASSIFICATION_MODE", "legacy")) {
+		fatal("DT requires organization or automatic classification mode", errors.New("set CLASSIFICATION_MODE=organization or automatic"))
 	}
 	dt, err := integrations.NewDependencyTrack(context.Background(), catalog.NewStore(pool), dtConfig)
 	if err != nil {
@@ -51,8 +51,8 @@ func main() {
 	if err != nil {
 		fatal("public catalog configuration invalid", err)
 	}
-	if catalogConfig.URL != "" && envOr("CLASSIFICATION_MODE", "legacy") != "organization" {
-		fatal("public catalog requires organization mode", errors.New("set CLASSIFICATION_MODE=organization"))
+	if catalogConfig.URL != "" && !supportsIntegrations(envOr("CLASSIFICATION_MODE", "legacy")) {
+		fatal("public catalog requires organization or automatic mode", errors.New("set CLASSIFICATION_MODE=organization or automatic"))
 	}
 	publicCatalog, err := integrations.NewPublicCatalog(context.Background(), catalog.NewStore(pool), catalogConfig)
 	if err != nil {
@@ -74,6 +74,9 @@ func main() {
 	catalogQueue, err := newCatalogQueue(catalogStore, envOr("CLASSIFICATION_MODE", "legacy"))
 	if err != nil {
 		fatal("catalog: invalid classification configuration", err)
+	}
+	if envOr("CLASSIFICATION_MODE", "legacy") == "automatic" {
+		dt.ClassificationQueue = catalogQueue
 	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)

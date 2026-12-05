@@ -62,7 +62,11 @@ func importProjectTx(ctx context.Context, tx pgx.Tx, id, name string, inventory 
 			return result, err
 		}
 		if localOnly {
-			if _, err = tx.Exec(ctx, `SELECT project_library_classification($1)`, l.ID); err != nil {
+			// An inventory refresh must not settle or reset an automatic job
+			// that is already queued/running (or erase its terminal error).
+			if _, err = tx.Exec(ctx, `SELECT project_library_classification(id,
+ NOT (automatic_classification_requested_at IS NOT NULL AND status IN ('pending','processing','failed')))
+ FROM libraries WHERE id=$1`, l.ID); err != nil {
 				return result, err
 			}
 		} else if l.Status == "pending" {

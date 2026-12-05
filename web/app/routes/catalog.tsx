@@ -20,7 +20,7 @@ import {
 import { RequireAuth } from "../lib/require-auth";
 import { ClassificationEditor } from "../components/classification-editor";
 import { Button } from "../components/button";
-import { Nav } from "../components/nav";
+import { AppShell } from "../components/app-shell";
 
 function CatalogContent() {
   const [editing, setEditing] = useState<Library | null>(null);
@@ -177,14 +177,14 @@ function CatalogContent() {
   }
 
   return (
-    <main className="mx-auto max-w-4xl p-6">
-      <Nav />
+    <AppShell>
+
       <h1 className="font-serif text-xl font-semibold">Catalog</h1>
 
       <section className="mt-6 rounded-lg border border-rule bg-bg-soft p-4">
         <h2 className="font-serif text-lg font-medium">Upload</h2>
         <form onSubmit={handleUpload} className="mt-3 flex flex-wrap items-end gap-3">
-          <div className="space-y-1">
+          <div className="min-w-0 max-w-full space-y-1">
             <label htmlFor="kind" className="block text-sm font-medium">
               Kind
             </label>
@@ -199,7 +199,7 @@ function CatalogContent() {
             </select>
           </div>
 
-          <div className="space-y-1">
+          <div className="min-w-0 max-w-full space-y-1">
             <label htmlFor="file" className="block text-sm font-medium">
               File
             </label>
@@ -259,7 +259,7 @@ function CatalogContent() {
         <h2 className="font-serif text-lg font-medium">Libraries</h2>
 
         <div className="mt-3 flex flex-wrap gap-3">
-          <div className="space-y-1">
+          <div className="min-w-0 max-w-full space-y-1">
             <label htmlFor="status-filter" className="block text-sm font-medium">
               Status
             </label>
@@ -278,7 +278,7 @@ function CatalogContent() {
             </select>
           </div>
 
-          <div className="space-y-1">
+          <div className="min-w-0 max-w-full space-y-1">
             <label htmlFor="category-filter" className="block text-sm font-medium">
               Category
             </label>
@@ -297,7 +297,7 @@ function CatalogContent() {
             </select>
           </div>
 
-          <div className="space-y-1">
+          <div className="min-w-0 max-w-full space-y-1">
             <label htmlFor="ecosystem-filter" className="block text-sm font-medium">
               Ecosystem
             </label>
@@ -400,7 +400,7 @@ function CatalogContent() {
           </table>
         </div>
       </section>
-    </main>
+    </AppShell>
   );
 }
 

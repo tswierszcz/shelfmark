@@ -1,0 +1,1 @@
+ALTER TABLE libraries DROP COLUMN automatic_classification_requested_at;

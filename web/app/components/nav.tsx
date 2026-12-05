@@ -34,44 +34,27 @@ export function Nav() {
   const links = LINKS.filter((link) => me && link.roles.includes(me.role));
 
   return (
-    <nav className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-rule pb-4">
-      <Link to="/dashboard" aria-label="Dashboard">
-        <Logo />
-      </Link>
-
+    <nav aria-label="Main navigation" className="mb-8 space-y-4 border-b border-rule pb-4">
+      <div className="flex items-center justify-between gap-2 sm:gap-4">
+        <Link to="/dashboard" aria-label="Dashboard" className="shrink-0">
+          <Logo />
+        </Link>
+        <div className="flex min-w-0 items-center justify-end gap-3 text-sm text-ink-dim">
+          <span className="hidden min-w-0 max-w-64 truncate sm:block" title={me?.email}>{me?.email}</span>
+          <Button type="button" variant="secondary" onClick={handleLogout} className="shrink-0 whitespace-nowrap px-3 py-1.5 text-sm">Log out</Button>
+        </div>
+      </div>
+      {logoutError && <p role="alert" className="text-sm text-destructive">Log out failed.</p>}
       <div className="flex flex-wrap items-center gap-1">
         {links.map((link) => {
           const active = location.pathname === link.to;
           return (
-            <Link
-              key={link.to}
-              to={link.to}
-              aria-current={active ? "page" : undefined}
-              className={
-                active
-                  ? "rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-bg"
-                  : "rounded-full px-3 py-1.5 text-sm text-ink-dim hover:text-ink"
-              }
-            >
+            <Link key={link.to} to={link.to} aria-current={active ? "page" : undefined}
+              className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium ${active ? "bg-accent text-bg" : "text-ink-dim hover:text-ink"}`}>
               {link.label}
             </Link>
           );
         })}
-      </div>
-
-      <div className="flex items-center gap-3 text-sm text-ink-dim">
-        {logoutError && (
-          <span className="text-destructive">Log out failed.</span>
-        )}
-        <span className="hidden sm:inline">{me?.email}</span>
-        <Button
-          type="button"
-          variant="secondary"
-          onClick={handleLogout}
-          className="px-3 py-1.5 text-sm"
-        >
-          Log out
-        </Button>
       </div>
     </nav>
   );

@@ -20,10 +20,12 @@ import {
 } from "../lib/projects";
 import { useAuth } from "../lib/auth";
 import { RequireAuth } from "../lib/require-auth";
-import { Nav } from "../components/nav";
+import { AppShell } from "../components/app-shell";
 import { Button } from "../components/button";
 import { Badge } from "../components/badge";
 import { LibraryStatusBadge } from "../components/library-status-badge";
+
+import { FindingReviews } from "../components/finding-reviews";
 
 function RedundancyContent() {
   const [searchParams] = useSearchParams();
@@ -47,6 +49,7 @@ function RedundancyContent() {
   const [report, setReport] = useState<ProjectReportLibrary[]>([]);
   const [reportError, setReportError] = useState<string | null>(null);
   const [reportLoading, setReportLoading] = useState(false);
+  const [reportRevision, setReportRevision] = useState(0);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -54,6 +57,27 @@ function RedundancyContent() {
   const pollTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pollToken = useRef(0);
   const reportToken = useRef(0);
+  const classificationPending = report.some((library) => ["pending", "processing"].includes(library.status));
+
+  useEffect(() => {
+    if (!selectedProjectId || !classificationPending) return;
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const token = reportToken.current;
+    async function pollClassification() {
+      try {
+        const result = await getProjectReport(selectedProjectId);
+        if (cancelled || token !== reportToken.current) return;
+        setReport(result ?? []);
+        setReportRevision((revision) => revision + 1);
+      } catch {
+        // Keep the last successful report and retry while work is pending.
+      }
+      if (!cancelled) timer = setTimeout(pollClassification, POLL_INTERVAL_MS);
+    }
+    timer = setTimeout(pollClassification, POLL_INTERVAL_MS);
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [selectedProjectId, classificationPending]);
 
   async function refreshProjects() {
     try {
@@ -85,6 +109,7 @@ function RedundancyContent() {
       const result = await getProjectReport(projectId);
       if (reportToken.current !== token) return;
       setReport(result ?? []);
+      setReportRevision((revision) => revision + 1);
     } catch (err) {
       if (reportToken.current !== token) return;
       setReport([]);
@@ -207,15 +232,15 @@ function RedundancyContent() {
   }
 
   return (
-    <main className="mx-auto max-w-4xl p-6">
-      <Nav />
+    <AppShell>
+
       <h1 className="text-xl font-semibold font-serif">Redundancy report</h1>
 
       {isArchitect && (
         <section className="mt-6 rounded-lg border border-rule bg-bg-soft p-4">
           <h2 className="text-lg font-semibold font-serif">Upload project SBOM</h2>
           <form onSubmit={handleUpload} className="mt-3 flex flex-wrap items-end gap-3">
-            <div className="space-y-1">
+            <div className="min-w-0 max-w-full space-y-1">
               <label htmlFor="project-name" className="block text-sm font-medium">
                 Project name
               </label>
@@ -230,7 +255,7 @@ function RedundancyContent() {
               />
             </div>
 
-            <div className="space-y-1">
+            <div className="min-w-0 max-w-full space-y-1">
               <label htmlFor="file" className="block text-sm font-medium">
                 File
               </label>
@@ -344,8 +369,10 @@ function RedundancyContent() {
             {source.url && <a className="text-accent underline" href={source.url} target="_blank" rel="noreferrer">Open source project</a>}
           </div> : null;
         })()}
+        {classificationPending && <p role="status" className="mt-3 text-sm">Classification in progress. This report updates automatically.</p>}
         {report.some((library) => library.role_source === "legacy") && <p className="mt-3 text-sm text-ink-faint">Dependency roles in this report come from a legacy import and may have been assumed. Import the SBOM again to verify the graph.</p>}
         {deleteError && <p className="mt-2 text-destructive text-sm">{deleteError}</p>}
+        {selectedProjectId && <FindingReviews key={selectedProjectId} projectId={selectedProjectId} canReview={isArchitect} refreshVersion={reportRevision} />}
 
         {selectedProjectId && (
           <div className="mt-4 overflow-x-auto">
@@ -387,7 +414,7 @@ function RedundancyContent() {
                         {categories.length === 0 ? (
                           <LibraryStatusBadge status={library.status} />
                         ) : (
-                          <ul className="space-y-1">
+                          <ul className="min-w-0 max-w-full space-y-1">
                             {categories.map((category) => (
                               <li
                                 key={category.category_id}
@@ -434,7 +461,7 @@ function RedundancyContent() {
           </div>
         )}
       </section>
-    </main>
+    </AppShell>
   );
 }
 

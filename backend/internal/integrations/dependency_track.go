@@ -19,10 +19,14 @@ import (
 )
 
 type DependencyTrack struct {
-	Store    *catalog.Store
-	Client   *dependencytrack.Client
-	Config   dependencytrack.Config
-	SourceID string
+	Store               *catalog.Store
+	Client              *dependencytrack.Client
+	Config              dependencytrack.Config
+	SourceID            string
+	ClassificationQueue interface {
+		Enqueue(catalog.Library)
+		Sweep(context.Context, time.Duration) (int, error)
+	}
 }
 
 func NewDependencyTrack(ctx context.Context, store *catalog.Store, config dependencytrack.Config) (*DependencyTrack, error) {
@@ -100,6 +104,13 @@ func (d *DependencyTrack) maintain(parent context.Context, now time.Time) {
 	} else if n > 0 {
 		slog.Info("DT history pruned", "source_id", d.SourceID, "count", n)
 	}
+	if d.ClassificationQueue != nil {
+		d.enqueueClassifications(ctx)
+		if _, err := d.ClassificationQueue.Sweep(ctx, catalog.StuckLibraryAge); err != nil {
+			slog.Warn("DT automatic classification recovery unavailable")
+		}
+		return
+	}
 	libs, err := d.Store.ListStuckLibraries(ctx, catalog.StuckLibraryAge)
 	if err != nil {
 		slog.Warn("DT classification recovery unavailable")
@@ -110,6 +121,23 @@ func (d *DependencyTrack) maintain(parent context.Context, now time.Time) {
 			slog.Warn("DT local classification recovery unavailable")
 			return
 		}
+	}
+}
+
+func (d *DependencyTrack) enqueueClassifications(ctx context.Context) {
+	if d.ClassificationQueue == nil {
+		return
+	}
+	libs, err := d.Store.RequestDTClassifications(ctx, d.SourceID)
+	if err != nil {
+		slog.Warn("DT automatic classification scheduling unavailable", "source_id", d.SourceID)
+		return // Maintenance retries durable selection independently of inventory.
+	}
+	for _, lib := range libs {
+		if ctx.Err() != nil {
+			return // Committed pending rows are recovered by Sweep.
+		}
+		d.ClassificationQueue.Enqueue(lib)
 	}
 }
 func (d *DependencyTrack) process(ctx context.Context, r catalog.SyncRun) {
@@ -161,6 +189,7 @@ func (d *DependencyTrack) process(ctx context.Context, r catalog.SyncRun) {
 		logger.Warn("DT sync failed", "error_code", code, "duration_ms", time.Since(started).Milliseconds())
 		return
 	}
+	d.enqueueClassifications(ctx)
 	logger.Info("DT sync succeeded", "duration_ms", time.Since(started).Milliseconds(), "component_count", inventory.ComponentCount, "imported_count", len(inventory.Libraries), "skipped_count", len(inventory.Skipped), "unknown_count", inventory.UnknownCount)
 }
 func jsonResponse(w http.ResponseWriter, status int, value any) {
@@ -194,7 +223,7 @@ func (d *DependencyTrack) Status(w http.ResponseWriter, r *http.Request) {
 			jsonResponse(w, 500, map[string]string{"error": "status_unavailable"})
 			return
 		}
-		jsonResponse(w, 200, map[string]any{"configured": true, "instance_id": d.Config.InstanceID, "compatibility": "unverified", "sync_interval_seconds": int64(d.Config.SyncInterval / time.Second), "last_error": code, "projects": []catalog.ManagedProject{}})
+		jsonResponse(w, 200, map[string]any{"configured": true, "automatic_classification": d.ClassificationQueue != nil, "instance_id": d.Config.InstanceID, "compatibility": "unverified", "sync_interval_seconds": int64(d.Config.SyncInterval / time.Second), "last_error": code, "projects": []catalog.ManagedProject{}})
 		return
 	}
 	projects, err := d.Store.ListManagedProjects(r.Context(), d.SourceID)
@@ -205,7 +234,7 @@ func (d *DependencyTrack) Status(w http.ResponseWriter, r *http.Request) {
 	for i := range projects {
 		projects[i].URL = d.Config.ProjectURL(projects[i].UUID)
 	}
-	jsonResponse(w, 200, map[string]any{"configured": true, "instance_id": d.Config.InstanceID, "compatibility": "unverified", "sync_interval_seconds": int64(d.Config.SyncInterval / time.Second), "projects": projects})
+	jsonResponse(w, 200, map[string]any{"configured": true, "automatic_classification": d.ClassificationQueue != nil, "instance_id": d.Config.InstanceID, "compatibility": "unverified", "sync_interval_seconds": int64(d.Config.SyncInterval / time.Second), "projects": projects})
 }
 func (d *DependencyTrack) Handler(action string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
