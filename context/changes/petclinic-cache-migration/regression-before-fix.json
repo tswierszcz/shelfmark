@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-03",
+  "candidate": "historical migration.patch, before lifecycle fix",
+  "patch_sha256": "834b98acd40d91db732cfd675cb3f98d1baf78ef9e67c5372d0be6de585c2fdb",
+  "variants": {
+    "caffeine": {
+      "tests": 77,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "ehcache": {
+      "tests": 77,
+      "failures": 0,
+      "errors": 4,
+      "skipped": 0
+    }
+  },
+  "cause": "Four Ehcache test errors: multiple Spring application contexts use the provider default manager; repeated creation of vets fails with Cache named [vets] already exists.",
+  "resolution": "Evaluation candidate creates a provider/manager owned by each context and explicitly closes the manager when the context closes. No conditional reuse of another context cache."
+}
