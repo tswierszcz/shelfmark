@@ -5,7 +5,7 @@ import { useAuth, type Me } from "../lib/auth";
 import { getDashboardStats, type DashboardStats } from "../lib/dashboard";
 import { RequireAuth } from "../lib/require-auth";
 import { Badge } from "../components/badge";
-import { Nav } from "../components/nav";
+import { AppShell } from "../components/app-shell";
 
 const LINK_CLASSES = "text-accent underline underline-offset-2";
 
@@ -193,8 +193,8 @@ function DashboardContent() {
   }, []);
 
   return (
-    <main className="mx-auto max-w-4xl p-6">
-      <Nav />
+    <AppShell>
+
       <h1 className="font-serif text-xl font-semibold">Dashboard</h1>
       <p className="mt-1 text-sm text-ink-faint">
         Logged in as <span className="text-ink-dim">{me?.email}</span> ({me?.role})
@@ -217,7 +217,7 @@ function DashboardContent() {
       ) : (
         me && <Statistics role={me.role} stats={stats} />
       )}
-    </main>
+    </AppShell>
   );
 }
 

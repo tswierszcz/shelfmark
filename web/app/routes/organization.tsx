@@ -11,7 +11,7 @@ import {
 import { RequireAuth } from "../lib/require-auth";
 import { Badge } from "../components/badge";
 import { Button } from "../components/button";
-import { Nav } from "../components/nav";
+import { AppShell } from "../components/app-shell";
 
 function OrganizationContent() {
   const { me } = useAuth();
@@ -120,15 +120,15 @@ function OrganizationContent() {
   }
 
   return (
-    <main className="mx-auto max-w-4xl p-6">
-      <Nav />
+    <AppShell>
+
       <h1 className="font-serif text-xl font-semibold">Organization</h1>
 
       <section className="mt-6 rounded-lg border border-rule bg-bg-soft p-4">
         <h2 className="font-serif text-lg font-medium">Libraries</h2>
 
         <div className="mt-3 flex flex-wrap gap-3">
-          <div className="space-y-1">
+          <div className="min-w-0 max-w-full space-y-1">
             <label htmlFor="status-filter" className="block text-sm font-medium">
               Status
             </label>
@@ -147,7 +147,7 @@ function OrganizationContent() {
             </select>
           </div>
 
-          <div className="space-y-1">
+          <div className="min-w-0 max-w-full space-y-1">
             <label htmlFor="category-filter" className="block text-sm font-medium">
               Category
             </label>
@@ -166,7 +166,7 @@ function OrganizationContent() {
             </select>
           </div>
 
-          <div className="space-y-1">
+          <div className="min-w-0 max-w-full space-y-1">
             <label htmlFor="ecosystem-filter" className="block text-sm font-medium">
               Ecosystem
             </label>
@@ -180,7 +180,7 @@ function OrganizationContent() {
             />
           </div>
 
-          <div className="space-y-1">
+          <div className="min-w-0 max-w-full space-y-1">
             <label htmlFor="strategic-filter" className="block text-sm font-medium">
               Strategic
             </label>
@@ -328,7 +328,7 @@ function OrganizationContent() {
           </table>
         </div>
       </section>
-    </main>
+    </AppShell>
   );
 }
 

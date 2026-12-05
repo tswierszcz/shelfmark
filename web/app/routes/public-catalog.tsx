@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Nav } from "../components/nav";
+import { AppShell } from "../components/app-shell";
 import { Button } from "../components/button";
 import { useAuth } from "../lib/auth";
 import { RequireAuth } from "../lib/require-auth";
@@ -20,8 +20,8 @@ function Content() {
   async function download() { setPending(true); setError(null); setNotice(null); setPreview(null); try { await fetchCatalog(); await refresh(); setNotice("Verified snapshot retained for preview. Reports have not been changed."); } catch (e) { setError(e instanceof Error ? e.message : "Download failed."); await refresh().catch(() => {}); } finally { setPending(false); } }
   async function inspect(id: string) { setPending(true); setError(null); setNotice(null); setPreview(null); setReason(""); try { const p = await previewCatalog(id); setPreview({ ...p, changes: p.changes ?? [] }); } catch (e) { setError(e instanceof Error ? e.message : "Preview failed."); } finally { setPending(false); } }
   async function activate() { if (!preview || !reason.trim()) return; setPending(true); setError(null); setNotice(null); try { await activateCatalog(preview, reason); await refresh(); setPreview(null); setReason(""); setNotice("Catalog activated. Local overrides are retained; suspended standards require architect review."); } catch (e) { setError(e instanceof Error ? e.message : "Activation failed."); setPreview(null); } finally { setPending(false); } }
-  return <main className="mx-auto max-w-5xl p-6">
-    <Nav /><h1 className="font-serif text-xl font-semibold">Public knowledge catalog</h1>
+  return <AppShell>
+    <h1 className="font-serif text-xl font-semibold">Public knowledge catalog</h1>
     <p className="mt-2 text-sm text-ink-faint">Verified public knowledge is separate from project inventories. Downloads wait for administrator activation; local corrections take precedence.</p>
     {error && <p role="alert" className="mt-4 text-destructive">{error}</p>}
     {notice && <p role="status" className="mt-4 text-accent">{notice}</p>}
@@ -48,6 +48,6 @@ function Content() {
         {admin && <div className="mt-4 space-y-2"><label htmlFor="catalog-reason" className="block text-sm font-medium">Activation reason</label><textarea id="catalog-reason" className="w-full rounded border border-rule bg-bg p-2 text-ink" value={reason} onChange={(e) => setReason(e.target.value)} maxLength={2000} /><Button disabled={pending || !reason.trim()} onClick={activate}>{preview.rollback ? "Confirm rollback" : "Activate release"}</Button></div>}
       </section>}
     </>}
-  </main>;
+  </AppShell>;
 }
 export default function PublicCatalog() { return <RequireAuth role={["admin", "architect", "viewer"]}><Content /></RequireAuth>; }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 
-import { Nav } from "../components/nav";
+import { AppShell } from "../components/app-shell";
 import { Button } from "../components/button";
 import { useAuth } from "../lib/auth";
 import { RequireAuth } from "../lib/require-auth";
@@ -56,8 +56,8 @@ function Content() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl p-6">
-      <Nav />
+    <AppShell>
+
       <h1 className="font-serif text-xl font-semibold">Dependency-Track</h1>
       <p className="mt-2 text-sm text-ink-faint">Import inventories from selected projects. Library classifications and architectural choices stay in Shelfmark.</p>
       {error && <p role="alert" className="mt-3 text-destructive">{error}</p>}
@@ -123,7 +123,7 @@ function Content() {
           )}
         </>
       )}
-    </main>
+    </AppShell>
   );
 }
 export default function DependencyTrack() {

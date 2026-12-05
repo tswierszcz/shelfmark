@@ -1,0 +1,547 @@
+{
+  "date": "2026-12-05",
+  "widths": [
+    320,
+    375,
+    768,
+    1440
+  ],
+  "role_page_checks": 56,
+  "before": {
+    "architect": [
+      {
+        "viewport_width": 375,
+        "pages": [
+          {
+            "path": "dashboard",
+            "x": 24,
+            "width": 327,
+            "height": 231
+          },
+          {
+            "path": "public-catalog",
+            "x": 24,
+            "width": 327,
+            "height": 231
+          },
+          {
+            "path": "dependency-track",
+            "x": 24,
+            "width": 327,
+            "height": 231
+          },
+          {
+            "path": "organization",
+            "x": 24,
+            "width": 327,
+            "height": 231
+          },
+          {
+            "path": "redundancy",
+            "x": 24,
+            "width": 327,
+            "height": 231
+          }
+        ]
+      },
+      {
+        "viewport_width": 768,
+        "pages": [
+          {
+            "path": "dashboard",
+            "x": 24,
+            "width": 720,
+            "height": 159
+          },
+          {
+            "path": "public-catalog",
+            "x": 24,
+            "width": 720,
+            "height": 159
+          },
+          {
+            "path": "dependency-track",
+            "x": 24,
+            "width": 720,
+            "height": 159
+          },
+          {
+            "path": "organization",
+            "x": 24,
+            "width": 720,
+            "height": 159
+          },
+          {
+            "path": "redundancy",
+            "x": 24,
+            "width": 720,
+            "height": 159
+          }
+        ]
+      },
+      {
+        "viewport_width": 1440,
+        "pages": [
+          {
+            "path": "dashboard",
+            "x": 296,
+            "width": 848,
+            "height": 111
+          },
+          {
+            "path": "public-catalog",
+            "x": 232,
+            "width": 976,
+            "height": 111
+          },
+          {
+            "path": "dependency-track",
+            "x": 232,
+            "width": 976,
+            "height": 111
+          },
+          {
+            "path": "organization",
+            "x": 296,
+            "width": 848,
+            "height": 111
+          },
+          {
+            "path": "redundancy",
+            "x": 296,
+            "width": 848,
+            "height": 111
+          }
+        ]
+      }
+    ],
+    "viewer": [
+      {
+        "viewport_width": 375,
+        "pages": [
+          {
+            "path": "dashboard",
+            "x": 24,
+            "width": 327,
+            "height": 195
+          },
+          {
+            "path": "public-catalog",
+            "x": 24,
+            "width": 327,
+            "height": 195
+          },
+          {
+            "path": "organization",
+            "x": 24,
+            "width": 327,
+            "height": 195
+          },
+          {
+            "path": "redundancy",
+            "x": 24,
+            "width": 327,
+            "height": 195
+          }
+        ]
+      },
+      {
+        "viewport_width": 768,
+        "pages": [
+          {
+            "path": "dashboard",
+            "x": 24,
+            "width": 720,
+            "height": 111
+          },
+          {
+            "path": "public-catalog",
+            "x": 24,
+            "width": 720,
+            "height": 111
+          },
+          {
+            "path": "organization",
+            "x": 24,
+            "width": 720,
+            "height": 111
+          },
+          {
+            "path": "redundancy",
+            "x": 24,
+            "width": 720,
+            "height": 111
+          }
+        ]
+      },
+      {
+        "viewport_width": 1440,
+        "pages": [
+          {
+            "path": "dashboard",
+            "x": 296,
+            "width": 848,
+            "height": 111
+          },
+          {
+            "path": "public-catalog",
+            "x": 232,
+            "width": 976,
+            "height": 57
+          },
+          {
+            "path": "organization",
+            "x": 296,
+            "width": 848,
+            "height": 111
+          },
+          {
+            "path": "redundancy",
+            "x": 296,
+            "width": 848,
+            "height": 111
+          }
+        ]
+      }
+    ],
+    "admin": [
+      {
+        "viewport_width": 375,
+        "pages": [
+          {
+            "path": "dashboard",
+            "x": 24,
+            "width": 327,
+            "height": 195
+          },
+          {
+            "path": "catalog",
+            "x": 24,
+            "width": 327,
+            "height": 195
+          },
+          {
+            "path": "public-catalog",
+            "x": 24,
+            "width": 327,
+            "height": 195
+          },
+          {
+            "path": "dependency-track",
+            "x": 24,
+            "width": 327,
+            "height": 195
+          },
+          {
+            "path": "users",
+            "x": 24,
+            "width": 327,
+            "height": 195
+          }
+        ]
+      },
+      {
+        "viewport_width": 768,
+        "pages": [
+          {
+            "path": "dashboard",
+            "x": 24,
+            "width": 720,
+            "height": 111
+          },
+          {
+            "path": "catalog",
+            "x": 24,
+            "width": 720,
+            "height": 111
+          },
+          {
+            "path": "public-catalog",
+            "x": 24,
+            "width": 720,
+            "height": 111
+          },
+          {
+            "path": "dependency-track",
+            "x": 24,
+            "width": 720,
+            "height": 111
+          },
+          {
+            "path": "users",
+            "x": 24,
+            "width": 720,
+            "height": 111
+          }
+        ]
+      },
+      {
+        "viewport_width": 1440,
+        "pages": [
+          {
+            "path": "dashboard",
+            "x": 296,
+            "width": 848,
+            "height": 111
+          },
+          {
+            "path": "catalog",
+            "x": 296,
+            "width": 848,
+            "height": 111
+          },
+          {
+            "path": "public-catalog",
+            "x": 232,
+            "width": 976,
+            "height": 111
+          },
+          {
+            "path": "dependency-track",
+            "x": 232,
+            "width": 976,
+            "height": 111
+          },
+          {
+            "path": "users",
+            "x": 296,
+            "width": 848,
+            "height": 111
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "architect": [
+      {
+        "viewport_width": 320,
+        "pages": [
+          "dashboard",
+          "public-catalog",
+          "dependency-track",
+          "organization",
+          "redundancy"
+        ],
+        "nav": {
+          "x": 16,
+          "y": 24,
+          "width": 273,
+          "height": 177
+        },
+        "maximum_nav_delta_px": 0,
+        "maximum_link_delta_px": 0,
+        "overflow": false
+      },
+      {
+        "viewport_width": 375,
+        "pages": [
+          "dashboard",
+          "public-catalog",
+          "dependency-track",
+          "organization",
+          "redundancy"
+        ],
+        "nav": {
+          "x": 16,
+          "y": 24,
+          "width": 328,
+          "height": 177
+        },
+        "maximum_nav_delta_px": 0,
+        "maximum_link_delta_px": 0,
+        "overflow": false
+      },
+      {
+        "viewport_width": 768,
+        "pages": [
+          "dashboard",
+          "public-catalog",
+          "dependency-track",
+          "organization",
+          "redundancy"
+        ],
+        "nav": {
+          "x": 24,
+          "y": 24,
+          "width": 705,
+          "height": 105
+        },
+        "maximum_nav_delta_px": 0,
+        "maximum_link_delta_px": 0,
+        "overflow": false
+      },
+      {
+        "viewport_width": 1440,
+        "pages": [
+          "dashboard",
+          "public-catalog",
+          "dependency-track",
+          "organization",
+          "redundancy"
+        ],
+        "nav": {
+          "x": 224.5,
+          "y": 24,
+          "width": 976,
+          "height": 105
+        },
+        "maximum_nav_delta_px": 0.0,
+        "maximum_link_delta_px": 0.0,
+        "overflow": false
+      }
+    ],
+    "viewer": [
+      {
+        "viewport_width": 320,
+        "pages": [
+          "dashboard",
+          "public-catalog",
+          "organization",
+          "redundancy"
+        ],
+        "nav": {
+          "x": 16,
+          "y": 24,
+          "width": 273,
+          "height": 141
+        },
+        "maximum_nav_delta_px": 0,
+        "maximum_link_delta_px": 0,
+        "overflow": false
+      },
+      {
+        "viewport_width": 375,
+        "pages": [
+          "dashboard",
+          "public-catalog",
+          "organization",
+          "redundancy"
+        ],
+        "nav": {
+          "x": 16,
+          "y": 24,
+          "width": 328,
+          "height": 141
+        },
+        "maximum_nav_delta_px": 0,
+        "maximum_link_delta_px": 0,
+        "overflow": false
+      },
+      {
+        "viewport_width": 768,
+        "pages": [
+          "dashboard",
+          "public-catalog",
+          "organization",
+          "redundancy"
+        ],
+        "nav": {
+          "x": 24,
+          "y": 24,
+          "width": 705,
+          "height": 105
+        },
+        "maximum_nav_delta_px": 0,
+        "maximum_link_delta_px": 0,
+        "overflow": false
+      },
+      {
+        "viewport_width": 1440,
+        "pages": [
+          "dashboard",
+          "public-catalog",
+          "organization",
+          "redundancy"
+        ],
+        "nav": {
+          "x": 224.5,
+          "y": 24,
+          "width": 976,
+          "height": 105
+        },
+        "maximum_nav_delta_px": 0.0,
+        "maximum_link_delta_px": 0.0,
+        "overflow": false
+      }
+    ],
+    "admin": [
+      {
+        "viewport_width": 320,
+        "pages": [
+          "dashboard",
+          "catalog",
+          "public-catalog",
+          "dependency-track",
+          "users"
+        ],
+        "nav": {
+          "x": 16,
+          "y": 24,
+          "width": 273,
+          "height": 177
+        },
+        "maximum_nav_delta_px": 0,
+        "maximum_link_delta_px": 0,
+        "overflow": false
+      },
+      {
+        "viewport_width": 375,
+        "pages": [
+          "dashboard",
+          "catalog",
+          "public-catalog",
+          "dependency-track",
+          "users"
+        ],
+        "nav": {
+          "x": 16,
+          "y": 24,
+          "width": 328,
+          "height": 141
+        },
+        "maximum_nav_delta_px": 0,
+        "maximum_link_delta_px": 0,
+        "overflow": false
+      },
+      {
+        "viewport_width": 768,
+        "pages": [
+          "dashboard",
+          "catalog",
+          "public-catalog",
+          "dependency-track",
+          "users"
+        ],
+        "nav": {
+          "x": 24,
+          "y": 24,
+          "width": 705,
+          "height": 105
+        },
+        "maximum_nav_delta_px": 0,
+        "maximum_link_delta_px": 0,
+        "overflow": false
+      },
+      {
+        "viewport_width": 1440,
+        "pages": [
+          "dashboard",
+          "catalog",
+          "public-catalog",
+          "dependency-track",
+          "users"
+        ],
+        "nav": {
+          "x": 224.5,
+          "y": 24,
+          "width": 976,
+          "height": 105
+        },
+        "maximum_nav_delta_px": 0.0,
+        "maximum_link_delta_px": 0.0,
+        "overflow": false
+      }
+    ]
+  }
+}

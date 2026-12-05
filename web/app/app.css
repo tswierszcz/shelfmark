@@ -14,6 +14,10 @@
   --color-destructive: #c75146;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 html,
 body {
   @apply bg-bg text-ink;
